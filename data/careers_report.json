@@ -1,11 +1,11 @@
 {
- "found": 96,
+ "found": 97,
  "by_platform": {
   "oracle": 1,
   "workday": 49,
   "greenhouse": 29,
   "lever": 6,
-  "ashby": 8,
+  "ashby": 9,
   "smartrecruiters": 3
  },
  "not_found (searched on LinkedIn by name instead)": [
@@ -104,7 +104,6 @@
   "Canaccord Genuity Wealth",
   "Charles Stanley",
   "Killik & Co",
-  "Hargreaves Lansdown",
   "AJ Bell",
   "Interactive Investor",
   "iShares",

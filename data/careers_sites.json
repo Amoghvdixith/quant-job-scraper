@@ -175,6 +175,11 @@
   "institution": "Global Payments"
  },
  {
+  "platform": "ashby",
+  "id": "hargreaves-lansdown",
+  "institution": "Hargreaves Lansdown"
+ },
+ {
   "platform": "workday",
   "id": "hl.wd1/Campus",
   "institution": "Houlihan Lokey"
