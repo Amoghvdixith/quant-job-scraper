@@ -12,45 +12,6 @@
    "sources": {
     "Careers sites": {
      "errors": 51,
-     "found": 4265
-    },
-    "Indeed": {
-     "errors": 0,
-     "found": 53
-    },
-    "LinkedIn": {
-     "errors": 4,
-     "found": 3105
-    },
-    "NHS Jobs": {
-     "errors": 0,
-     "found": 3447
-    },
-    "eFinancialCareers": {
-     "errors": 0,
-     "found": 4235
-    }
-   },
-   "summary": {
-    "emailed": true,
-    "jobs_in_email": 300,
-    "new_jobs": 6,
-    "raw_results": 15105
-   },
-   "utc": "2026-11-19T11:28:36+00:00"
-  },
-  {
-   "events": [
-    {
-     "action": "not counted towards resting them; they are tried again next run",
-     "area": "Careers sites",
-     "kind": "problem",
-     "what": "51 sites failed in the same run (likely an outage or block at their hosting platform)"
-    }
-   ],
-   "sources": {
-    "Careers sites": {
-     "errors": 51,
      "found": 4245
     },
     "Indeed": {
@@ -1589,6 +1550,45 @@
     "raw_results": 15124
    },
    "utc": "2026-11-29T05:40:38+00:00"
+  },
+  {
+   "events": [
+    {
+     "action": "not counted towards resting them; they are tried again next run",
+     "area": "Careers sites",
+     "kind": "problem",
+     "what": "51 sites failed in the same run (likely an outage or block at their hosting platform)"
+    }
+   ],
+   "sources": {
+    "Careers sites": {
+     "errors": 51,
+     "found": 4255
+    },
+    "Indeed": {
+     "errors": 0,
+     "found": 381
+    },
+    "LinkedIn": {
+     "errors": 0,
+     "found": 4901
+    },
+    "NHS Jobs": {
+     "errors": 0,
+     "found": 3556
+    },
+    "eFinancialCareers": {
+     "errors": 0,
+     "found": 4220
+    }
+   },
+   "summary": {
+    "emailed": true,
+    "jobs_in_email": 265,
+    "new_jobs": 13,
+    "raw_results": 17313
+   },
+   "utc": "2026-11-29T11:14:22+00:00"
   }
  ],
  "sites": {
