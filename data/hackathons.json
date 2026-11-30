@@ -2253,17 +2253,17 @@
     }
    },
    "https://quantchallenges.com/challenges/optiver-and-imperial-trading-academy-2026-qc-2795": {
-    "checked": "2026-11-27",
+    "checked": "2026-11-30",
     "hackathon": {
      "category": "Trading systems",
-     "dates": "13 Apr 2026",
-     "deadline": "2026-04-13",
+     "dates": "",
+     "deadline": null,
      "eligibility": "",
-     "eligibility_text": "Imperial College London participants; see official event rules",
+     "eligibility_text": "Registered Imperial College London students with strong math aptitude and basic Python proficiency; no prior finance background required",
      "first_seen": "",
-     "format": "See official rules",
+     "format": "In person",
      "organiser": "Optiver / Imperial College London",
-     "prize": "$100K",
+     "prize": "$20K",
      "quant_link": "",
      "source": "Quant Challenges",
      "status": "Entries closed \u00b7 Entries closed \u00b7 check next cycle",
