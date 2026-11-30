@@ -7,51 +7,6 @@
      "area": "Careers sites",
      "kind": "problem",
      "what": "51 sites failed in the same run (likely an outage or block at their hosting platform)"
-    },
-    {
-     "action": "likely blocked or the site changed its page layout; the run carried on with the other sources. If it repeats next run, its scraper in jobscraper/sources needs a fix",
-     "area": "Indeed",
-     "kind": "problem",
-     "what": "found 12 jobs; it usually finds about 66"
-    }
-   ],
-   "sources": {
-    "Careers sites": {
-     "errors": 51,
-     "found": 4241
-    },
-    "Indeed": {
-     "errors": 0,
-     "found": 12
-    },
-    "LinkedIn": {
-     "errors": 1,
-     "found": 4242
-    },
-    "NHS Jobs": {
-     "errors": 0,
-     "found": 3566
-    },
-    "eFinancialCareers": {
-     "errors": 0,
-     "found": 4248
-    }
-   },
-   "summary": {
-    "emailed": true,
-    "jobs_in_email": 284,
-    "new_jobs": 4,
-    "raw_results": 16309
-   },
-   "utc": "2026-11-20T05:21:15+00:00"
-  },
-  {
-   "events": [
-    {
-     "action": "not counted towards resting them; they are tried again next run",
-     "area": "Careers sites",
-     "kind": "problem",
-     "what": "51 sites failed in the same run (likely an outage or block at their hosting platform)"
     }
    ],
    "sources": {
@@ -1589,6 +1544,51 @@
     "raw_results": 14155
    },
    "utc": "2026-11-29T23:41:24+00:00"
+  },
+  {
+   "events": [
+    {
+     "action": "not counted towards resting them; they are tried again next run",
+     "area": "Careers sites",
+     "kind": "problem",
+     "what": "51 sites failed in the same run (likely an outage or block at their hosting platform)"
+    },
+    {
+     "action": "likely blocked or the site changed its page layout; the run carried on with the other sources. If it repeats next run, its scraper in jobscraper/sources needs a fix",
+     "area": "Indeed",
+     "kind": "problem",
+     "what": "found 17 jobs; it usually finds about 100"
+    }
+   ],
+   "sources": {
+    "Careers sites": {
+     "errors": 51,
+     "found": 4239
+    },
+    "Indeed": {
+     "errors": 0,
+     "found": 17
+    },
+    "LinkedIn": {
+     "errors": 12,
+     "found": 2342
+    },
+    "NHS Jobs": {
+     "errors": 0,
+     "found": 3305
+    },
+    "eFinancialCareers": {
+     "errors": 0,
+     "found": 4200
+    }
+   },
+   "summary": {
+    "emailed": true,
+    "jobs_in_email": 205,
+    "new_jobs": 0,
+    "raw_results": 14103
+   },
+   "utc": "2026-11-30T05:39:52+00:00"
   }
  ],
  "sites": {
