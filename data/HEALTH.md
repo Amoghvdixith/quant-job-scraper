@@ -2,13 +2,13 @@
 
 Written by the problem solver (`jobscraper/healer.py`) at the end of every run. Sync this file into the Performance Analizer Claude project to track it there.
 
-Last run: 2026-11-30T23:44:38+00:00
+Last run: 2026-12-01T05:39:32+00:00
 
 ## Status
 
 1 problem(s) need a look, 0 handled automatically.
 
-Jobs in email: 233, new: 12, raw results: 15261, emailed: True.
+Jobs in email: 134, new: 0, raw results: 15209, emailed: True.
 
 ## Needs a look
 
@@ -24,13 +24,13 @@ Jobs in email: 233, new: 12, raw results: 15261, emailed: True.
 
 ## Jobs found per source, last runs (oldest first)
 
-| Source | 11-28 17:40 | 11-28 23:39 | 11-29 05:40 | 11-29 11:14 | 11-29 17:38 | 11-29 23:41 | 11-30 05:39 | 11-30 11:40 | 11-30 17:43 | 11-30 23:44 |
+| Source | 11-28 23:39 | 11-29 05:40 | 11-29 11:14 | 11-29 17:38 | 11-29 23:41 | 11-30 05:39 | 11-30 11:40 | 11-30 17:43 | 11-30 23:44 | 12-01 05:39 |
 |---|---|---|---|---|---|---|---|---|---|---|
-| Careers sites | 4274 (50 err) | 4254 (51 err) | 4254 (51 err) | 4255 (51 err) | 4258 (51 err) | 4257 (51 err) | 4239 (51 err) | 4247 (51 err) | 4271 (51 err) | 4286 (51 err) |
-| Indeed | 28 | 13 | 42 | 381 | 53 | 115 | 17 | 10 | 104 | 231 |
-| LinkedIn | 2073 (14 err) | 2694 (10 err) | 3051 (10 err) | 4901 | 3158 (10 err) | 2037 (14 err) | 2342 (12 err) | 3099 (6 err) | 2136 (11 err) | 2991 (9 err) |
-| NHS Jobs | 3653 | 3650 | 3556 | 3556 | 3555 | 3551 | 3305 | 3345 | 3522 | 3537 |
-| eFinancialCareers | 4226 | 4212 | 4221 | 4220 | 4203 | 4195 | 4200 | 4185 | 4204 (1 err) | 4216 |
+| Careers sites | 4254 (51 err) | 4254 (51 err) | 4255 (51 err) | 4258 (51 err) | 4257 (51 err) | 4239 (51 err) | 4247 (51 err) | 4271 (51 err) | 4286 (51 err) | 4278 (51 err) |
+| Indeed | 13 | 42 | 381 | 53 | 115 | 17 | 10 | 104 | 231 | 77 |
+| LinkedIn | 2694 (10 err) | 3051 (10 err) | 4901 | 3158 (10 err) | 2037 (14 err) | 2342 (12 err) | 3099 (6 err) | 2136 (11 err) | 2991 (9 err) | 3317 (9 err) |
+| NHS Jobs | 3650 | 3556 | 3556 | 3555 | 3551 | 3305 | 3345 | 3522 | 3537 | 3302 |
+| eFinancialCareers | 4212 | 4221 | 4220 | 4203 | 4195 | 4200 | 4185 | 4204 (1 err) | 4216 | 4235 |
 
 ## Most frequent problems, last 40 runs
 
