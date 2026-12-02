@@ -67,9 +67,29 @@ apply profile. It stops before Submit, so you review and submit yourself. Setup 
 `apply_profile.example.yaml`. This repo is public, so keep your real answers in the private
 apply-assistant skill.
 
-Each email holds every matching job from the last 5 days. Jobs that weren't in
-any earlier email are marked **NEW** and listed first. `data/jobs.json` remembers
-what was already sent; the workflow commits it back after each run.
+Each email and Excel file holds **only new listings**: matching jobs from the last 5 days that no
+earlier email showed. Every job and startup role that was emailed is remembered in
+`data/seen_listings.json` (kept for good, committed back after each run), and a later run leaves
+out anything that duplicates one of them (`jobscraper/dedup.py`):
+
+- **Same listing:** the same link once tracking parameters (`utm_*`, `refId`, `trk`...), `www.` and
+  country subdomains are removed; the same listing ID (LinkedIn job number, Indeed `jk`,
+  eFinancialCareers id, Greenhouse, Lever, Workday, Oracle, NHS and Civil Service references); or the
+  same title, company and location.
+- **Same listing written differently:** the title differs only in case, punctuation, word order,
+  abbreviations ("Sr", "Quant"), a "(m/f/d)" tag or a trailing city, at the same company and place, with
+  the same seniority and employment type. The site and the posting date don't matter, so a job on
+  LinkedIn and eFinancialCareers is one listing.
+- **Kept apart:** a different company, city, seniority (Junior / Senior / II...), employment type
+  (internship, contract, part-time), a different ID on the same site, or the same title posted again
+  more than 60 days later.
+
+Of several copies in one run, the most complete is kept (dated, most recent, employer's apply link,
+description read) and the others' sources are added to it. When nothing is new, the email says only:
+"No new unique items found. All results were duplicates of previously identified listings."
+Hackathons and startup roles follow the same rule. A test run without email (`--no-email`) doesn't
+count as shown. To fill the file from older output: `python -m jobscraper.dedup seed --git --jobs-json
+--excel old.xlsx`.
 
 ## Problem solver and health report
 

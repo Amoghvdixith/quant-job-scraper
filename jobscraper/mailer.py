@@ -7,6 +7,7 @@ import smtplib
 from email.message import EmailMessage
 from pathlib import Path
 
+from .dedup import NO_NEW_MESSAGE
 from .models import Job
 
 
@@ -14,11 +15,17 @@ def build_email(jobs: list[Job], new_keys: set[str], stats: dict, attachment: Pa
                 max_age_days: int = 5, hackathons: list | None = None,
                 new_hackathons: set[str] | None = None, startups: list | None = None,
                 new_startups: set[str] | None = None, health_html: str = "") -> EmailMessage:
+    # main.py passes only listings no earlier email showed (see dedup.py), so every job here is new.
     new_jobs = [j for j in jobs if j.key in new_keys]
     msg = EmailMessage()
-    msg["Subject"] = f"Quant jobs: {len(new_jobs)} new, {len(jobs)} in the last {max_age_days} days"
     msg["From"] = sender
     msg["To"] = to
+    if not jobs and not hackathons and not startups:
+        msg["Subject"] = "Quant jobs: no new listings"
+        msg.set_content(NO_NEW_MESSAGE)
+        msg.add_alternative(f"<p>{NO_NEW_MESSAGE}</p>{health_html}", subtype="html")
+        return msg
+    msg["Subject"] = f"Quant jobs: {len(new_jobs)} new"
 
     source_line = ", ".join(
         f"{name} {s['found']}" + (f" ({s['errors']} failed requests)" if s["errors"] else "")
@@ -34,8 +41,9 @@ def build_email(jobs: list[Job], new_keys: set[str], stats: dict, attachment: Pa
     gov_top = sorted(gov, key=lambda j: (j.key not in new_keys, -(j.posted or date.min).toordinal()))[:15]
     top = sorted(new_jobs, key=lambda j: (j.sponsorship != "Yes", not j.employer_sponsor.startswith("Yes"), j.tier))[:15]
     text = [
-        f"{len(new_jobs)} new jobs since the last email, {len(jobs)} matching jobs posted in the last {max_age_days} days.",
-        "The full list is in the attached Excel file (new ones are marked NEW).",
+        f"{len(new_jobs)} new jobs since the last email (posted in the last {max_age_days} days). "
+        "Jobs shown in an earlier email, or the same job on another site, are left out.",
+        "The full list is in the attached Excel file.",
         f"Found this run: {source_line}.",
         "",
     ]
@@ -70,37 +78,38 @@ def build_email(jobs: list[Job], new_keys: set[str], stats: dict, attachment: Pa
     table = _table(top) if top else "<p>No new jobs this time.</p>"
     remote_table = (
         f"<p><b>{len(remote)}</b> remote jobs (all in the 'Remote Jobs' sheet):</p>{_table(remote_top)}"
-        if remote else "<p>No remote jobs this time.</p>"
+        if remote else "<p>No new remote jobs this time.</p>"
     )
     grads_table = (
         f"<p><b>{len(grads)}</b> graduate schemes (all in the 'Graduate Schemes' sheet):</p>{_table(grads_top)}"
-        if grads else "<p>No graduate schemes this time.</p>"
+        if grads else "<p>No new graduate schemes this time.</p>"
     )
     interns_table = (
         f"<p><b>{len(interns)}</b> internships (all in the 'Internships' sheet):</p>{_table(interns_top)}"
-        if interns else "<p>No internships this time.</p>"
+        if interns else "<p>No new internships this time.</p>"
     )
     gov_table = (
         f"<p><b>{len(gov)}</b> UK government jobs, NHS and Civil Service (all in the 'Government Jobs' sheet):</p>"
-        f"{_table(gov_top)}" if gov else "<p>No UK government jobs passed the rules this time.</p>"
+        f"{_table(gov_top)}" if gov else "<p>No new UK government jobs passed the rules this time.</p>"
     )
     hack_table = ""
     if hackathons is not None:
         hack_table = (
             f"<p><b>{len(hacks)}</b> quant finance hackathons graduates can enter "
             f"(all in the 'Hackathons' sheet):</p>{_hackathon_table(hacks_top, new_hackathons)}"
-            if hacks else "<p>No quant finance hackathons open to graduates this time.</p>"
+            if hacks else "<p>No new quant finance hackathons open to graduates this time.</p>"
         )
     startup_table = ""
     if startups is not None:
         startup_table = (
             f"<p><b>{len(opps)}</b> graduate roles at quant/fintech startups and boutique firms "
             f"(all in the 'Startups & Boutiques' sheet):</p>{_startup_table(opps_top, new_startups)}"
-            if opps else "<p>No startup roles open to graduates this time.</p>"
+            if opps else "<p>No new startup roles open to graduates this time.</p>"
         )
     msg.add_alternative(
-        f"<p><b>{len(new_jobs)}</b> new jobs since the last email, <b>{len(jobs)}</b> matching jobs posted in the last {max_age_days} days.</p>"
-        f"<p>The full list is in the attached Excel file (new ones are marked NEW).</p>"
+        f"<p><b>{len(new_jobs)}</b> new jobs since the last email (posted in the last {max_age_days} days). "
+        "Jobs shown in an earlier email, or the same job on another site, are left out.</p>"
+        f"<p>The full list is in the attached Excel file.</p>"
         f"{'<p>Top new jobs:</p>' if top else ''}{table}{remote_table}{grads_table}{interns_table}{gov_table}{hack_table}{startup_table}{health_html}"
         f"<p style='color:#666;font-size:12px'>Found this run: {html.escape(source_line)}.</p>"
         "<p style='color:#666;font-size:12px'>People sponsored: UK figures are certificates of sponsorship "

@@ -13,7 +13,7 @@ from pathlib import Path
 
 import yaml
 
-from . import filters, institutions
+from . import dedup, filters, institutions
 from .excel import write_workbook
 from .healer import Healer
 from .mailer import build_email, send
@@ -495,19 +495,38 @@ def main() -> None:
             job.description = descriptions.get(key, "")
             current.append(job)
     log.info("Dropped from the saved list: %s", dropped)
-    new_keys = {j.key for j in current if not store[j.key].get("emailed")}
+    # Only listings no earlier email or Excel file showed: one copy of each (the most complete),
+    # checked against every listing shown before (data/seen_listings.json, see dedup.py).
+    seen = dedup.SeenStore()
+    if not len(seen):
+        for rec in store.values():  # first run with the seen-listings file: start from what was emailed
+            if rec.get("emailed"):
+                seen.add(Job.from_dict(rec), "job", rec.get("first_seen", ""))
+    current = dedup.collapse(current)
+    current = [j for j in current if not store[j.key].get("emailed")]
+    current, repeats = dedup.only_new(current, seen)
+    dropped["already shown in an earlier run"] = repeats
+    log.info("%d new unique jobs; %d were duplicates of listings shown before", len(current), repeats)
+    new_keys = {j.key for j in current}
     current.sort(key=lambda j: (
         j.key not in new_keys, j.recruiter, j.sponsorship != "Yes", not j.employer_sponsor.startswith("Yes"),
         j.tier, -(j.posted or date.min).toordinal(),
     ))
 
+    if hacks is not None:
+        hacks = [h for h in hacks if h.key in new_hacks]
+    if opps is not None:
+        opps = [o for o in dedup.collapse(opps, "startup") if o.key in new_opps]
+        opps, startup_repeats = dedup.only_new(opps, seen, "startup")
+        # Startup roles already shown (as a startup role or as a job on another site) are left out.
+        new_opps = {o.key for o in opps}
     for o in opps or []:
         o.employer_sponsor = registers.status(o.company, o.location)
         _sponsor_record(o, registers)
 
     stamp = datetime.now(timezone.utc).replace(tzinfo=None).strftime("%Y-%m-%d_%H%M")
     path = write_workbook(current, new_keys, stats, ROOT / "out" / f"quant_jobs_{stamp}.xlsx",
-                          hacks, new_hacks, opps, new_opps)
+                          hacks, new_hacks, opps, new_opps, repeats)
     log.info("Wrote %s: %d jobs, %d new", path, len(current), len(new_keys))
 
     emailed = False
@@ -522,6 +541,12 @@ def main() -> None:
             (ROOT / "data" / "last_email_utc").write_text(datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ") + "\n")
             for key in new_keys:
                 store[key]["emailed"] = True
+            # Remember everything this email showed, so no later run shows it again.
+            for job in current:
+                seen.add(job, "job", now)
+            for o in opps or []:
+                seen.add(o, "startup", now)
+            seen.save()
     save_store(store)
     save_descriptions({j.key: descriptions[j.key] for j in current if descriptions.get(j.key)})
     if hack_store is not None and emailed:
