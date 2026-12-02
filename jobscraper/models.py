@@ -47,9 +47,10 @@ class Job:
 
     @property
     def key(self) -> str:
-        # Country included so the same title at the same firm in London and New York stays two jobs.
-        from .sponsor_registers import country_of
-        return f"{_norm(self.title)}|{_company_key(self.company)}|{country_of(self.location)}"
+        # Location included (country and city) so the same title at the same firm in London and
+        # New York, or London and Edinburgh, stays two jobs. Looser matches are in dedup.py.
+        from .dedup import location_key
+        return f"{_norm(self.title)}|{_company_key(self.company)}|{location_key(self.location)}"
 
     @property
     def graduate_scheme(self) -> bool:

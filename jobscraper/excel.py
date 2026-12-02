@@ -7,6 +7,7 @@ from openpyxl import Workbook
 from openpyxl.styles import Alignment, Font, PatternFill
 from openpyxl.utils import get_column_letter
 
+from .dedup import NO_NEW_MESSAGE
 from .models import Job
 
 COLUMNS = [
@@ -40,9 +41,14 @@ STARTUP_COLUMNS = [
 
 def write_workbook(jobs: list[Job], new_keys: set[str], stats: dict, path: Path,
                    hackathons: list | None = None, new_hackathons: set[str] | None = None,
-                   startups: list | None = None, new_startups: set[str] | None = None) -> Path:
+                   startups: list | None = None, new_startups: set[str] | None = None,
+                   repeats: int | None = None) -> Path:
+    """Only new listings are passed in (main.py leaves out everything shown in an earlier run)."""
     wb = Workbook()
     _jobs_sheet(wb.active, "Jobs", jobs, new_keys)
+    nothing_new = not jobs and not hackathons and not startups
+    if not jobs:
+        wb.active.append([NO_NEW_MESSAGE if nothing_new else "No new jobs this run."])
     _jobs_sheet(wb.create_sheet("Remote Jobs"), "Remote Jobs", [j for j in jobs if j.remote], new_keys)
     _jobs_sheet(wb.create_sheet("Graduate Schemes"), "Graduate Schemes", [j for j in jobs if j.graduate_scheme], new_keys)
     _jobs_sheet(wb.create_sheet("Internships"), "Internships", [j for j in jobs if j.internship], new_keys)
@@ -52,7 +58,11 @@ def write_workbook(jobs: list[Job], new_keys: set[str], stats: dict, path: Path,
     if startups is not None:
         _startups_sheet(wb.create_sheet("Startups & Boutiques"), startups, new_startups or set())
     _sponsor_finder_sheet(wb.create_sheet("Sponsor Finder"), jobs, new_keys, startups or [])
-    _summary_sheet(wb, jobs, new_keys, stats, hackathons, startups)
+    _summary_sheet(wb, jobs, new_keys, stats, hackathons, startups, repeats)
+    if nothing_new:
+        wb["Run Summary"].insert_rows(1)
+        wb["Run Summary"]["A1"] = NO_NEW_MESSAGE
+        wb["Run Summary"]["A1"].font = Font(bold=True)
     path.parent.mkdir(parents=True, exist_ok=True)
     wb.save(path)
     return path
@@ -240,14 +250,14 @@ def _sponsor_finder_sheet(ws, jobs: list[Job], new_keys: set[str], startups: lis
 
 
 def _summary_sheet(wb, jobs: list[Job], new_keys: set[str], stats: dict, hackathons: list | None = None,
-                   startups: list | None = None) -> None:
+                   startups: list | None = None, repeats: int | None = None) -> None:
     summary = wb.create_sheet("Run Summary")
     summary.column_dimensions["A"].width = 34
     summary.column_dimensions["B"].width = 18
     rows = [
         ("Run time (UTC)", datetime.now(timezone.utc).replace(tzinfo=None).strftime("%Y-%m-%d %H:%M")),
-        ("Jobs in this sheet", len(jobs)),
-        ("New since last email", len(new_keys)),
+        ("New jobs in this file", len(jobs)),
+        ("Duplicates of earlier runs (left out)", repeats if repeats is not None else ""),
         ("Offer visa sponsorship", sum(j.sponsorship == "Yes" for j in jobs)),
         ("At your target institutions", sum(bool(j.target_firm) for j in jobs)),
         ("Remote", sum(j.remote for j in jobs)),
