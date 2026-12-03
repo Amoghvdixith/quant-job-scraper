@@ -1854,6 +1854,25 @@
      "url": "https://quantchallenges.com/challenges/iran-and-energy-challenge-qc-2970"
     }
    },
+   "https://quantchallenges.com/challenges/istc-2027-indian-strategy-and-trading-conclave-qc-3000": {
+    "checked": "2026-12-03",
+    "hackathon": {
+     "category": "Trading systems",
+     "dates": "",
+     "deadline": null,
+     "eligibility": "",
+     "eligibility_text": "Undergraduate students across all 23 IITs (India campuses), BITSP, BITSH, BITSG, IIITH, IISc, and ISI-Kolkata",
+     "first_seen": "",
+     "format": "Hybrid",
+     "organiser": "ISTC (backed by Jane Street, Optiver, and Jump Trading)",
+     "prize": "",
+     "quant_link": "",
+     "source": "Quant Challenges",
+     "status": "Registration open \u00b7 Accepting entries",
+     "title": "ISTC 2027: Indian Strategy & Trading Conclave",
+     "url": "https://quantchallenges.com/challenges/istc-2027-indian-strategy-and-trading-conclave-qc-3000"
+    }
+   },
    "https://quantchallenges.com/challenges/jane-street-protocol-emulator-asic-competition-qc-2977": {
     "checked": "2026-12-03",
     "hackathon": {
@@ -2481,6 +2500,25 @@
      "url": "https://quantchallenges.com/challenges/quantalytics-prometeo-2026-qc-2786"
     }
    },
+   "https://quantchallenges.com/challenges/quantathon-26-iit-madras-mse-qc-3002": {
+    "checked": "2026-12-03",
+    "hackathon": {
+     "category": "Alpha research",
+     "dates": "",
+     "deadline": null,
+     "eligibility": "",
+     "eligibility_text": "Undergraduate and postgraduate students at recognized Indian institutions across Engineering, Economics, Mathematics, Statistics, Finance, and Data Science",
+     "first_seen": "",
+     "format": "Online",
+     "organiser": "Pareto (IIT Madras) \u00d7 Giffen Club (Madras School of Economics)",
+     "prize": "$25K",
+     "quant_link": "",
+     "source": "Quant Challenges",
+     "status": "Registration open \u00b7 Accepting entries",
+     "title": "Quantathon '26 (IIT Madras \u00d7 MSE)",
+     "url": "https://quantchallenges.com/challenges/quantathon-26-iit-madras-mse-qc-3002"
+    }
+   },
    "https://quantchallenges.com/challenges/quantiacs-contests-qc-2611": {
     "checked": "2026-12-02",
     "hackathon": {
@@ -2802,6 +2840,25 @@
      "status": "Ongoing \u00b7 Accepting entries",
      "title": "Synth: Synthetic Price Data",
      "url": "https://quantchallenges.com/challenges/synth-synthetic-price-data-qc-2612"
+    }
+   },
+   "https://quantchallenges.com/challenges/tauras-by-revat-crypto-trading-hackathon-qc-3001": {
+    "checked": "2026-12-03",
+    "hackathon": {
+     "category": "Trading systems",
+     "dates": "",
+     "deadline": null,
+     "eligibility": "",
+     "eligibility_text": "Open to participants aged 18+ across Systematic, MM/HFT, Arbitrage, DEX/On-Chain, and Discretionary segments",
+     "first_seen": "",
+     "format": "Online",
+     "organiser": "Revat Crypto Fund \u00d7 HUMB.io",
+     "prize": "$5K",
+     "quant_link": "",
+     "source": "Quant Challenges",
+     "status": "Registration open \u00b7 Accepting entries",
+     "title": "Tauras by Revat: Crypto Trading Hackathon",
+     "url": "https://quantchallenges.com/challenges/tauras-by-revat-crypto-trading-hackathon-qc-3001"
     }
    },
    "https://quantchallenges.com/challenges/texas-energy-trading-case-competition-2026-qc-2873": {
@@ -3403,6 +3460,7 @@
   "syntaxsummit": "2026-11-11T23:07:39",
   "synthsyntheticpricedata": "2026-11-11T23:07:39",
   "taskforge": "2026-11-11T23:07:39",
+  "taurasbyrevatcryptotradinghackathon": "2026-12-03T16:45:45",
   "theleapsponsoredbycmegroupnovember2026": "2026-11-25T16:45:45",
   "thepredictionscup": "2026-11-29T16:45:14",
   "theretroopenseason1": "2026-12-02T22:45:47",
