@@ -929,7 +929,7 @@
     }
    },
    "https://quantchallenges.com/challenges/catalyst-2027-the-algo-trading-challenge-qc-2988": {
-    "checked": "2026-12-02",
+    "checked": "2026-12-05",
     "hackathon": {
      "category": "Trading systems",
      "dates": "",
@@ -3322,6 +3322,25 @@
      "url": "https://quantchallenges.com/challenges/virtuals-arena-qc-2847"
     }
    },
+   "https://quantchallenges.com/challenges/voloridge-quantitative-research-fellowship-2027-qc-3006": {
+    "checked": "2026-12-05",
+    "hackathon": {
+     "category": "Alpha research",
+     "dates": "",
+     "deadline": null,
+     "eligibility": "",
+     "eligibility_text": "Recently completed a PhD in physics, mathematics, computer science, statistics, or another quantitative field; Python proficiency and onsite work in Jupiter, FL required",
+     "first_seen": "",
+     "format": "In person",
+     "organiser": "Voloridge Investment Management",
+     "prize": "$25K",
+     "quant_link": "",
+     "source": "Quant Challenges",
+     "status": "Applications open \u00b7 Accepting entries",
+     "title": "Voloridge Quantitative Research Fellowship 2027",
+     "url": "https://quantchallenges.com/challenges/voloridge-quantitative-research-fellowship-2027-qc-3006"
+    }
+   },
    "https://quantchallenges.com/challenges/waterloo-trading-competition-2026-qc-2728": {
     "checked": "2026-12-03",
     "hackathon": {
@@ -3511,6 +3530,7 @@
   "uchicagotradingcompetition2027": "2026-11-24T16:45:57",
   "uscxibmqiskitfallfest2026": "2026-11-13T23:05:43",
   "virtualsarena": "2026-11-11T23:07:39",
+  "voloridgequantitativeresearchfellowship2027": "2026-12-05T16:45:41",
   "womenindata2026": "2026-11-28T16:45:50",
   "worldquantbrainalpharesearchchallenges": "2026-11-11T23:07:39",
   "worldquantbrainconsultantprogram": "2026-11-11T23:07:39",
