@@ -762,6 +762,25 @@
      "url": "https://quantchallenges.com/challenges/berkeley-trading-competition-2027-btc-qc-2954"
     }
    },
+   "https://quantchallenges.com/challenges/bgc-finance-strategy-competition-qc-2915": {
+    "checked": "2026-12-06",
+    "hackathon": {
+     "category": "Financial ML",
+     "dates": "",
+     "deadline": null,
+     "eligibility": "",
+     "eligibility_text": "Second-year students recruiting for summer 2028 internships and third-year students recruiting for upcoming analyst opportunities; team challenge",
+     "first_seen": "",
+     "format": "In person",
+     "organiser": "University of Chicago Career Advancement / BGC Group",
+     "prize": "",
+     "quant_link": "",
+     "source": "Quant Challenges",
+     "status": "Registration open \u00b7 Accepting entries",
+     "title": "BGC Finance Strategy Competition",
+     "url": "https://quantchallenges.com/challenges/bgc-finance-strategy-competition-qc-2915"
+    }
+   },
    "https://quantchallenges.com/challenges/bitget-agent-hub-skills-challenge-qc-2902": {
     "checked": "2026-12-03",
     "hackathon": {
