@@ -1798,6 +1798,25 @@
      "url": "https://quantchallenges.com/challenges/grvt-x-elfa-agent-arena-trading-competition-qc-2852"
     }
    },
+   "https://quantchallenges.com/challenges/gsa-capital-spark-2026-digital-competition-qc-3008": {
+    "checked": "2026-12-08",
+    "hackathon": {
+     "category": "Trading systems",
+     "dates": "",
+     "deadline": null,
+     "eligibility": "",
+     "eligibility_text": "Students competing individually; sign up on GSA Capital's official Greenhouse competition listing",
+     "first_seen": "",
+     "format": "Online",
+     "organiser": "GSA Capital",
+     "prize": "$5K",
+     "quant_link": "",
+     "source": "Quant Challenges",
+     "status": "Open (21-day contest) \u00b7 Accepting entries",
+     "title": "GSA Capital SPARK 2026 Digital Competition",
+     "url": "https://quantchallenges.com/challenges/gsa-capital-spark-2026-digital-competition-qc-3008"
+    }
+   },
    "https://quantchallenges.com/challenges/gwdc-2026-pharos-prediction-market-challenge-qc-2755": {
     "checked": "2026-12-08",
     "hackathon": {
@@ -2273,6 +2292,25 @@
      "url": "https://quantchallenges.com/challenges/moccm-black-box-signal-hunt-2026-qc-2880"
     }
    },
+   "https://quantchallenges.com/challenges/munich-quant-championship-2026-27-qc-3010": {
+    "checked": "2026-12-08",
+    "hackathon": {
+     "category": "Trading systems",
+     "dates": "",
+     "deadline": null,
+     "eligibility": "",
+     "eligibility_text": "University students from any institution worldwide (no prior finance experience required)",
+     "first_seen": "",
+     "format": "Hybrid",
+     "organiser": "muniQuant (TU Munich)",
+     "prize": "",
+     "quant_link": "",
+     "source": "Quant Challenges",
+     "status": "Registration open \u00b7 Accepting entries",
+     "title": "Munich Quant Championship 2026/27",
+     "url": "https://quantchallenges.com/challenges/munich-quant-championship-2026-27-qc-3010"
+    }
+   },
    "https://quantchallenges.com/challenges/national-intelligent-quantitative-trading-challenge-2026-qc-2874": {
     "checked": "2026-11-21",
     "hackathon": {
@@ -2670,6 +2708,25 @@
      "status": "Submissions open \u00b7 Accepting entries",
      "title": "Quantpedia Awards 2027",
      "url": "https://quantchallenges.com/challenges/quantpedia-awards-2027-qc-2959"
+    }
+   },
+   "https://quantchallenges.com/challenges/right-said-fred-q1-2027-finance-and-economics-challenge-qc-3011": {
+    "checked": "2026-12-08",
+    "hackathon": {
+     "category": "Economic forecasting",
+     "dates": "",
+     "deadline": null,
+     "eligibility": "",
+     "eligibility_text": "Good Judgment Open account; forecast on at least 12 of 14 questions to qualify for top-three badges",
+     "first_seen": "",
+     "format": "Online",
+     "organiser": "Good Judgment Open",
+     "prize": "$7.5K",
+     "quant_link": "",
+     "source": "Quant Challenges",
+     "status": "Forecasting open \u00b7 Accepting entries",
+     "title": "Right! said FRED: Q1 2027 Finance and Economics Challenge",
+     "url": "https://quantchallenges.com/challenges/right-said-fred-q1-2027-finance-and-economics-challenge-qc-3011"
     }
    },
    "https://quantchallenges.com/challenges/right-said-fred-q4-2026-finance-and-economics-challenge-qc-2952": {
@@ -3550,6 +3607,7 @@
   "qrtdatachallengeassetallocationperformanceforecasting": "2026-11-11T23:07:39",
   "quantpediaawards2027": "2026-11-23T04:48:29",
   "ramhackmini2026": "2026-11-16T17:05:42",
+  "rightsaidfredq12027financeandeconomicschallenge": "2026-12-08T16:45:54",
   "rightsaidfredq42026financeandeconomicschallenge": "2026-11-11T23:07:39",
   "scquantathonv4": "2026-11-11T23:07:39",
   "setcryptotradingcompetition": "2026-11-24T16:45:57",
