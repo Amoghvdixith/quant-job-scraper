@@ -6,45 +6,6 @@
      "action": "not counted towards resting them; they are tried again next run",
      "area": "Careers sites",
      "kind": "problem",
-     "what": "51 sites failed in the same run (likely an outage or block at their hosting platform)"
-    }
-   ],
-   "sources": {
-    "Careers sites": {
-     "errors": 51,
-     "found": 4254
-    },
-    "Indeed": {
-     "errors": 0,
-     "found": 140
-    },
-    "LinkedIn": {
-     "errors": 9,
-     "found": 2516
-    },
-    "NHS Jobs": {
-     "errors": 0,
-     "found": 3655
-    },
-    "eFinancialCareers": {
-     "errors": 0,
-     "found": 4209
-    }
-   },
-   "summary": {
-    "emailed": true,
-    "jobs_in_email": 320,
-    "new_jobs": 1,
-    "raw_results": 14774
-   },
-   "utc": "2026-11-28T11:38:12+00:00"
-  },
-  {
-   "events": [
-    {
-     "action": "not counted towards resting them; they are tried again next run",
-     "area": "Careers sites",
-     "kind": "problem",
      "what": "50 sites failed in the same run (likely an outage or block at their hosting platform)"
     }
    ],
@@ -1613,16 +1574,48 @@
     "raw_results": 13302
    },
    "utc": "2026-12-08T05:39:37+00:00"
+  },
+  {
+   "events": [
+    {
+     "action": "not counted towards resting them; they are tried again next run",
+     "area": "Careers sites",
+     "kind": "problem",
+     "what": "49 sites failed in the same run (likely an outage or block at their hosting platform)"
+    }
+   ],
+   "sources": {
+    "Careers sites": {
+     "errors": 49,
+     "found": 4419
+    },
+    "Indeed": {
+     "errors": 0,
+     "found": 85
+    },
+    "LinkedIn": {
+     "errors": 22,
+     "found": 1465
+    },
+    "NHS Jobs": {
+     "errors": 0,
+     "found": 3492
+    },
+    "eFinancialCareers": {
+     "errors": 0,
+     "found": 4256
+    }
+   },
+   "summary": {
+    "emailed": true,
+    "jobs_in_email": 9,
+    "new_jobs": 9,
+    "raw_results": 13717
+   },
+   "utc": "2026-12-08T11:39:47+00:00"
   }
  ],
  "sites": {
-  "AIG": {
-   "last_error": "HTTPError: 429 Too Many Requests: Workday is refusing this run (https://aig.wd1.myworkdayjobs.com not tried)"
-  },
-  "Accenture": {
-   "failed_runs": 2,
-   "last_error": "HTTPError: 429 Too Many Requests: Workday is refusing this run (https://accenture.wd103.myworkdayjobs.com not tried)"
-  },
   "Apollo Global Management": {
    "failed_runs": 0,
    "last_error": "HTTPError: 429 Too Many Requests: Workday is refusing this run (https://athene.wd5.myworkdayjobs.com not tried)",
