@@ -1589,6 +1589,25 @@
      "url": "https://quantchallenges.com/challenges/finmmeval-lab-2026-qc-2842"
     }
    },
+   "https://quantchallenges.com/challenges/flucasting-tournament-2026-27-qc-3012": {
+    "checked": "2026-12-09",
+    "hackathon": {
+     "category": "Time-series forecasting",
+     "dates": "",
+     "deadline": null,
+     "eligibility": "",
+     "eligibility_text": "Metaculus participants; Metaculus Pro Forecasters contribute reasoning but are ineligible for cash prizes",
+     "first_seen": "",
+     "format": "Online",
+     "organiser": "Metaculus \u00d7 University of Virginia Biocomplexity Institute",
+     "prize": "$7.5K",
+     "quant_link": "",
+     "source": "Quant Challenges",
+     "status": "Forecasting open \u00b7 Accepting entries",
+     "title": "Flucasting Tournament 2026/27",
+     "url": "https://quantchallenges.com/challenges/flucasting-tournament-2026-27-qc-3012"
+    }
+   },
    "https://quantchallenges.com/challenges/forgealpha-challenge-qc-2908": {
     "checked": "2026-12-08",
     "hackathon": {
