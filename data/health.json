@@ -12,45 +12,6 @@
    "sources": {
     "Careers sites": {
      "errors": 51,
-     "found": 4271
-    },
-    "Indeed": {
-     "errors": 0,
-     "found": 104
-    },
-    "LinkedIn": {
-     "errors": 11,
-     "found": 2136
-    },
-    "NHS Jobs": {
-     "errors": 0,
-     "found": 3522
-    },
-    "eFinancialCareers": {
-     "errors": 1,
-     "found": 4204
-    }
-   },
-   "summary": {
-    "emailed": true,
-    "jobs_in_email": 221,
-    "new_jobs": 10,
-    "raw_results": 14237
-   },
-   "utc": "2026-11-30T17:43:36+00:00"
-  },
-  {
-   "events": [
-    {
-     "action": "not counted towards resting them; they are tried again next run",
-     "area": "Careers sites",
-     "kind": "problem",
-     "what": "51 sites failed in the same run (likely an outage or block at their hosting platform)"
-    }
-   ],
-   "sources": {
-    "Careers sites": {
-     "errors": 51,
      "found": 4286
     },
     "Indeed": {
@@ -1613,9 +1574,51 @@
     "raw_results": 13523
    },
    "utc": "2026-12-10T11:44:06+00:00"
+  },
+  {
+   "events": [
+    {
+     "action": "not counted towards resting them; they are tried again next run",
+     "area": "Careers sites",
+     "kind": "problem",
+     "what": "51 sites failed in the same run (likely an outage or block at their hosting platform)"
+    }
+   ],
+   "sources": {
+    "Careers sites": {
+     "errors": 51,
+     "found": 4334
+    },
+    "Indeed": {
+     "errors": 0,
+     "found": 52
+    },
+    "LinkedIn": {
+     "errors": 13,
+     "found": 2244
+    },
+    "NHS Jobs": {
+     "errors": 0,
+     "found": 3518
+    },
+    "eFinancialCareers": {
+     "errors": 0,
+     "found": 4240
+    }
+   },
+   "summary": {
+    "emailed": true,
+    "jobs_in_email": 12,
+    "new_jobs": 12,
+    "raw_results": 14388
+   },
+   "utc": "2026-12-10T17:44:12+00:00"
   }
  ],
  "sites": {
+  "AIG": {
+   "last_error": "HTTPError: 429 Too Many Requests: Workday is refusing this run (https://aig.wd1.myworkdayjobs.com not tried)"
+  },
   "Accenture": {
    "last_error": "HTTPError: 429 Too Many Requests: Workday is refusing this run (https://accenture.wd103.myworkdayjobs.com not tried)"
   },
