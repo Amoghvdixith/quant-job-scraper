@@ -62,8 +62,8 @@
     "who": "Above legal age of majority in country of residence; Team required: 4 to 6 members; All countries/territories, excluding; standard exceptions"
    },
    "https://devwoc.devpost.com/": {
-    "checked": "2026-12-08",
-    "page_text": "Dev Winter of Creativity: Developers Winter of Creativity !! - Devpost Log in Sign up Join a hackathon Devpost Participate in our public hackathons Hackathons Projects Devpost for Teams Access your company's private hackathons Login Host a hackathon Devpost Grow your developer ecosystem and promote your platform Host a public hackathon Devpost for Teams Drive innovation, collaboration, and retention within your organization Host an internal hackathon By use case AI hackathons Customer hackathons Employee hackathons Public hackathons Resources Blog Insights into hackathon planning and participation Customer stories Inspiration from peers and other industry leaders Planning guides Best practices for planning online and in-person hackathons Webinars & events Upcoming events and on-demand recordings Help desk Common questions and support documentation Join a hackathon Devpost Participate in our public hackathons Hackathons Projects Devpost for Teams Access your company's private hackathons Login Host a hackathon Devpost Grow your developer ecosystem and promote your platform Host a public hackathon Devpost for Teams Drive innovation, collaboration, and retention within your organization Host an internal hackathon By use case AI hackathons Customer hackathons Employee hackathons Public hackathons Resources Blog Insights into hackathon planning and participation Customer stories Inspiration from peers and other industry leaders Planning guides Best practices for planning online and in-person hackathons Webinars & events Upcoming events and on-demand recordings Help desk Common questions and support documentation Log in Sign up Dev Winter of Creativity Deadline: Dec 9, 2026 @ 5:00pm EST Join hackathon Descend Overview My projects Participants (80) Resources Rules Project gallery Updates Discussions Dev Winter of Creativity Developers Winter of Creativity !! Join hackathon Who can participate Above legal age of majority in country of residence Students only Companies/professional organizations excluded from participation All countries/territories, excluding standard exceptions View full rules December 09 at 5:00pm EST to deadline View schedule Deadline: Dec 9, 2026 @ 5:00pm EST Apple Google Outlook Online Public 7 non-cash prizes 80 participants Hackspire AI Enterprise Low/No Code Productivity Dev Winter of Creativity A Global Multidisciplinary Innovation Hackathon Welcome to Dev Winter of Creativity , a multidisciplinary innovation hackathon designed to bring together creative thinkers, developers, engineers, designers, entrepreneurs, researchers, students, and problem-solvers from around the world. Innovation does not belong to a single industry, profession, or area of expertise. Some of the most meaningful ideas emerge when technology meets creativity, business meets research, and different perspectives come together to solve real-world challenges. Dev Winter of Creativity is built around this philosophy: encouraging participants to explore new possib",
+    "checked": "2026-12-11",
+    "page_text": "Dev Winter of Creativity: Developers Winter of Creativity !! - Devpost Log in Sign up Join a hackathon Devpost Participate in our public hackathons Hackathons Projects Devpost for Teams Access your company's private hackathons Login Host a hackathon Devpost Grow your developer ecosystem and promote your platform Host a public hackathon Devpost for Teams Drive innovation, collaboration, and retention within your organization Host an internal hackathon By use case AI hackathons Customer hackathons Employee hackathons Public hackathons Resources Blog Insights into hackathon planning and participation Customer stories Inspiration from peers and other industry leaders Planning guides Best practices for planning online and in-person hackathons Webinars & events Upcoming events and on-demand recordings Help desk Common questions and support documentation Join a hackathon Devpost Participate in our public hackathons Hackathons Projects Devpost for Teams Access your company's private hackathons Login Host a hackathon Devpost Grow your developer ecosystem and promote your platform Host a public hackathon Devpost for Teams Drive innovation, collaboration, and retention within your organization Host an internal hackathon By use case AI hackathons Customer hackathons Employee hackathons Public hackathons Resources Blog Insights into hackathon planning and participation Customer stories Inspiration from peers and other industry leaders Planning guides Best practices for planning online and in-person hackathons Webinars & events Upcoming events and on-demand recordings Help desk Common questions and support documentation Log in Sign up Dev Winter of Creativity Deadline: Dec 12, 2026 @ 5:00pm EST Join hackathon Descend Overview My projects Participants (126) Resources Rules Project gallery Updates Discussions Dev Winter of Creativity Developers Winter of Creativity !! Join hackathon Who can participate Above legal age of majority in country of residence Students only Companies/professional organizations excluded from participation All countries/territories, excluding standard exceptions View full rules December 12 at 5:00pm EST to deadline View schedule Deadline: Dec 12, 2026 @ 5:00pm EST Apple Google Outlook Online Public 7 non-cash prizes 126 participants Hackspire AI Enterprise Low/No Code Productivity Dev Winter of Creativity A Global Multidisciplinary Innovation Hackathon Welcome to Dev Winter of Creativity , a multidisciplinary innovation hackathon designed to bring together creative thinkers, developers, engineers, designers, entrepreneurs, researchers, students, and problem-solvers from around the world. Innovation does not belong to a single industry, profession, or area of expertise. Some of the most meaningful ideas emerge when technology meets creativity, business meets research, and different perspectives come together to solve real-world challenges. Dev Winter of Creativity is built around this philosophy: encouraging participants to explore new po",
     "who": "Above legal age of majority in country of residence; Students only; Companies/professional organizations excluded from participation; All countries/territories, excluding; standard exceptions"
    },
    "https://econet-e-novate-hackathon-2026.devpost.com/": {
@@ -305,6 +305,25 @@
      "status": "Applications open \u00b7 Accepting entries",
      "title": "2027 Stevens High Frequency Trading Competition",
      "url": "https://quantchallenges.com/challenges/2027-stevens-high-frequency-trading-competition-qc-2951"
+    }
+   },
+   "https://quantchallenges.com/challenges/2027-uchicago-ai-enabled-investing-competition-qc-3016": {
+    "checked": "2026-12-11",
+    "hackathon": {
+     "category": "Financial ML",
+     "dates": "",
+     "deadline": null,
+     "eligibility": "",
+     "eligibility_text": "University students graduating 2027\u20132030 across all experience levels; finalists must travel to New York on 17 Sep 2027",
+     "first_seen": "",
+     "format": "In person",
+     "organiser": "University of Chicago Career Advancement",
+     "prize": "",
+     "quant_link": "",
+     "source": "Quant Challenges",
+     "status": "Registration open \u00b7 Accepting entries",
+     "title": "2027 UChicago AI-Enabled Investing Competition",
+     "url": "https://quantchallenges.com/challenges/2027-uchicago-ai-enabled-investing-competition-qc-3016"
     }
    },
    "https://quantchallenges.com/challenges/a-challenge-of-interest-2027-qc-2964": {
@@ -1958,6 +1977,25 @@
      "status": "Entries closed \u00b7 Entries closed \u00b7 check next cycle",
      "title": "Hull Tactical - Market Prediction",
      "url": "https://quantchallenges.com/challenges/hull-tactical-market-prediction-qc-2725"
+    }
+   },
+   "https://quantchallenges.com/challenges/imc-2027-launchpad-quant-trading-program-qc-3015": {
+    "checked": "2026-12-11",
+    "hackathon": {
+     "category": "Trading systems",
+     "dates": "",
+     "deadline": null,
+     "eligibility": "",
+     "eligibility_text": "Second-year / penultimate-year-by-Summer-2028 undergraduates graduating Sept 2028 \u2013 July 2029 in Math, Physics, CS, or Economics",
+     "first_seen": "",
+     "format": "In person",
+     "organiser": "IMC Trading",
+     "prize": "",
+     "quant_link": "",
+     "source": "Quant Challenges",
+     "status": "Applications open \u00b7 Accepting entries",
+     "title": "IMC 2027 Launchpad Quant Trading Program",
+     "url": "https://quantchallenges.com/challenges/imc-2027-launchpad-quant-trading-program-qc-3015"
     }
    },
    "https://quantchallenges.com/challenges/imc-prosperity-4-global-trading-challenge-qc-2713": {
@@ -3659,6 +3697,7 @@
   "gresearchmelbournequantchallenge2026": "2026-11-25T16:45:45",
   "hackout2027": "2026-11-11T23:07:39",
   "ibmqiskithackathonbangladesh": "2026-11-11T23:07:39",
+  "imc2027launchpadquanttradingprogram": "2026-12-11T16:45:51",
   "janestreetprotocolemulatorasiccompetition": "2026-11-24T04:46:19",
   "keanuhackthis2027": "2026-11-11T23:07:39",
   "lancasterfinancialeconometricsprizefinec2027": "2026-11-11T23:07:39",

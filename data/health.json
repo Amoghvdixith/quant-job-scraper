@@ -6,51 +6,6 @@
      "action": "not counted towards resting them; they are tried again next run",
      "area": "Careers sites",
      "kind": "problem",
-     "what": "50 sites failed in the same run (likely an outage or block at their hosting platform)"
-    },
-    {
-     "action": "likely blocked or the site changed its page layout; the run carried on with the other sources. If it repeats next run, its scraper in jobscraper/sources needs a fix",
-     "area": "Indeed",
-     "kind": "problem",
-     "what": "found 9 jobs; it usually finds about 77"
-    }
-   ],
-   "sources": {
-    "Careers sites": {
-     "errors": 50,
-     "found": 4329
-    },
-    "Indeed": {
-     "errors": 0,
-     "found": 9
-    },
-    "LinkedIn": {
-     "errors": 10,
-     "found": 3027
-    },
-    "NHS Jobs": {
-     "errors": 0,
-     "found": 3531
-    },
-    "eFinancialCareers": {
-     "errors": 0,
-     "found": 4202
-    }
-   },
-   "summary": {
-    "emailed": true,
-    "jobs_in_email": 160,
-    "new_jobs": 8,
-    "raw_results": 15098
-   },
-   "utc": "2026-12-01T17:40:55+00:00"
-  },
-  {
-   "events": [
-    {
-     "action": "not counted towards resting them; they are tried again next run",
-     "area": "Careers sites",
-     "kind": "problem",
      "what": "51 sites failed in the same run (likely an outage or block at their hosting platform)"
     }
    ],
@@ -1613,12 +1568,48 @@
     "raw_results": 14378
    },
    "utc": "2026-12-11T11:39:21+00:00"
+  },
+  {
+   "events": [
+    {
+     "action": "not counted towards resting them; they are tried again next run",
+     "area": "Careers sites",
+     "kind": "problem",
+     "what": "50 sites failed in the same run (likely an outage or block at their hosting platform)"
+    }
+   ],
+   "sources": {
+    "Careers sites": {
+     "errors": 50,
+     "found": 4349
+    },
+    "Indeed": {
+     "errors": 0,
+     "found": 25
+    },
+    "LinkedIn": {
+     "errors": 14,
+     "found": 2020
+    },
+    "NHS Jobs": {
+     "errors": 0,
+     "found": 3612
+    },
+    "eFinancialCareers": {
+     "errors": 0,
+     "found": 4242
+    }
+   },
+   "summary": {
+    "emailed": true,
+    "jobs_in_email": 12,
+    "new_jobs": 12,
+    "raw_results": 14248
+   },
+   "utc": "2026-12-11T17:44:35+00:00"
   }
  ],
  "sites": {
-  "AIG": {
-   "last_error": "HTTPError: 429 Too Many Requests: Workday is refusing this run (https://aig.wd1.myworkdayjobs.com not tried)"
-  },
   "Accenture": {
    "last_error": "HTTPError: 429 Too Many Requests: Workday is refusing this run (https://accenture.wd103.myworkdayjobs.com not tried)"
   },
