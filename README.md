@@ -32,6 +32,10 @@ GitHub Actions and the email is the only output.
   For countries without a public list (e.g. Singapore), an employer on any of those lists
   counts. Postings that say "no sponsorship" are always dropped. Change this with
   `sponsorship_filter` in `config.yaml`.
+  Job ads often name an employer differently from the lists ("PwC" vs "PricewaterhouseCoopers",
+  "Brevan Howard" vs "Brevan Howard Asset Management"). Office and division words ("PwC Singapore",
+  "BNP Paribas CIB") are taken off before matching, and `sponsor_aliases.yaml` maps the rest. If a
+  firm you know sponsors shows as not on a list, add a line there.
 
 **How many people each employer has sponsored** is in three columns of every jobs sheet and in
 short form under "Visa sponsorship" in the email. Numbers come only from published government data;

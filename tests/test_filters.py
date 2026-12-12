@@ -345,3 +345,13 @@ def test_internships():
     j = Job(source="x", title="Market Risk Intern", company="c", location="London", url="u")
     assert j.internship
     assert not Job(source="x", title="Market Risk Analyst", company="c", location="London", url="u").internship
+
+
+def test_it_desks_are_not_trading_desks():
+    m = filters.RoleMatcher(ROLES)
+    for title in ["Help Desk Analyst", "IT Service Desk Analyst", "Agentic Workplace Experience Service Desk Analyst",
+                  "Deal Desk Analyst", "Help-Desk Analyst I"]:
+        found = m.match(title)
+        assert not found or found[0]["id"] != "T2-6", title
+    for title in ["Desk Analyst - Rates", "Trading Desk Analyst", "Desk Quant Analyst", "Desk Strategist"]:
+        assert m.match(title)[0]["id"] == "T2-6", title

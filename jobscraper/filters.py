@@ -27,6 +27,14 @@ LOOSE_WORDS = {"credit", "options", "rates", "bond", "margin", "collateral", "ex
                "pricing", "valuation", "trading", "volatility"}
 
 
+# "Desk" in these titles is an IT or office desk, not a trading desk: "Help Desk Analyst",
+# "Service Desk Analyst", "IT Desk Support", or a sales "Deal Desk Analyst". They never count as a
+# desk analyst or desk strategist.
+_NON_TRADING_DESK = re.compile(
+    r"\b(?:help|service|it|support|front|reception|customer|technical|tech|travel|hot|cash|information|info|deals?|bid|lock|first|"
+    r"user|client\s+service|deskside)\s*[-/]?\s*desk\b|\bdesk\s*(?:side|top|support|technician|engineer)\b", re.I)
+
+
 def tokens(text: str) -> list[str]:
     text = (text or "").lower().replace("p&l", " pnl ").replace("p & l", " pnl ")
     words = re.findall(r"[a-z0-9]+", text)
@@ -112,8 +120,11 @@ class RoleMatcher:
         title_list = tokens(title)
         title_tokens = set(title_list)
         title_text = " " + " ".join(title_list) + " "
+        it_desk = bool(_NON_TRADING_DESK.search(title or ""))
         for core, role, kw in self._rules:
             if not core <= title_tokens:
+                continue
+            if it_desk and "desk" in core:
                 continue
             # A few one-word keywords ("Credit Analyst", "Options Analyst") are too loose on
             # their own, so for those the whole phrase has to appear in the title.
