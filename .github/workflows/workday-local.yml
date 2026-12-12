@@ -20,7 +20,10 @@ permissions:
 
 concurrency:
   group: workday-local
-  cancel-in-progress: true   # if your computer was off, only the newest waiting run is kept
+  # A run in progress is never stopped by a newer one (a second press of Run workflow, or the
+  # next scheduled run). GitHub keeps at most one waiting run, so runs don't pile up while the
+  # computer is off.
+  cancel-in-progress: false
 
 env:
   PYTHONUTF8: "1"   # Windows: read and write files as UTF-8 ("é", "–" in job titles)

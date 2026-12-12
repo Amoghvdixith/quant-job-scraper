@@ -11,7 +11,7 @@ so a small job on your computer reads them and hands them to the digest.
    (`.github/workflows/workday-local.yml`).
 2. Your computer reads each Workday site's newest postings, keeps the ones whose title fits your
    target roles, reads their full job ads, and saves them to `data/workday_jobs.json` in the repo.
-   This takes about 5 to 10 minutes.
+   This takes about 20 minutes.
 3. The digest run on GitHub uses that file while it is less than 8 hours old, and doesn't ask
    Workday itself. If the file is older (your computer was off), the digest does what it did
    before: it searches those banks on LinkedIn instead.
@@ -36,6 +36,12 @@ so a small job on your computer reads them and hands them to the digest.
    few minutes it should be green, and the repo should have a new `data/workday_jobs.json`.
 
 ## Good to know
+
+- **Windows:** the runner service uses its own limited account, which doesn't see your PATH. Add
+  Git Bash and Python for it in `C:\actions-runner\.env`, for example
+  `PATH=C:\Program Files\Git\bin;C:\Program Files\Python314;...`, then restart the runner service.
+  Python must be installed "for all users" (or somewhere that account can read).
+- Press **Run workflow** once. A second press waits for the first run to finish.
 
 - The computer must be switched on and awake at run times. If it is asleep or off, that run waits
   and is replaced by the next one; the digest falls back to LinkedIn for those banks.
