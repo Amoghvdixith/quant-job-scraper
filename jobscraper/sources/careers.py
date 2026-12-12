@@ -81,7 +81,7 @@ def _workday_post(s, api: str, body: dict, sleep=time.sleep, clock=time.monotoni
 
 
 def load_sites() -> list[dict]:
-    return json.loads(SITES_FILE.read_text()) if SITES_FILE.exists() else []
+    return json.loads(SITES_FILE.read_text(encoding="utf-8")) if SITES_FILE.exists() else []
 
 
 

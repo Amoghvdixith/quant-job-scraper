@@ -31,8 +31,8 @@ MAX_DESCRIPTIONS = 150
 
 
 def run() -> dict:
-    cfg = yaml.safe_load((ROOT / "config.yaml").read_text())
-    roles = yaml.safe_load((ROOT / "roles.yaml").read_text())["roles"]
+    cfg = yaml.safe_load((ROOT / "config.yaml").read_text(encoding="utf-8"))
+    roles = yaml.safe_load((ROOT / "roles.yaml").read_text(encoding="utf-8"))["roles"]
     matcher = filters.RoleMatcher(roles)
     careers.WORKDAY_GAP = LOCAL_GAP
     sites = [x for x in careers.load_sites() if x["platform"] == "workday"]
@@ -61,7 +61,7 @@ def run() -> dict:
         "jobs": [{**j.to_dict(), "description": j.description} for j in wanted],
     }
     FILE.parent.mkdir(parents=True, exist_ok=True)
-    FILE.write_text(json.dumps(out, indent=0, sort_keys=True, ensure_ascii=False))
+    FILE.write_text(json.dumps(out, indent=0, sort_keys=True, ensure_ascii=False), encoding="utf-8")
     log.info("Saved %d matching postings from %d sites (%d failed) to %s",
              len(wanted), len(sites) - len(errors), len(errors), FILE)
     return out

@@ -56,7 +56,7 @@ def workday_from_file(now: datetime | None = None, path: Path | None = None) -> 
     there is no such file or it is older than WORKDAY_FILE_MAX_AGE_HOURS."""
     path = path or WORKDAY_FILE
     try:
-        data = json.loads(path.read_text())
+        data = json.loads(path.read_text(encoding="utf-8"))
         fetched = datetime.fromisoformat(data["fetched_utc"])
     except (FileNotFoundError, ValueError, KeyError):
         return None
