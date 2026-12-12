@@ -34,6 +34,10 @@ DESCRIPTION_CHARS = 4000
 STARTUP_STORE = ROOT / "data" / "startups.json"
 HEALTH_STORE = ROOT / "data" / "health.json"
 MAX_DESCRIPTION_FETCHES = 400
+# Workday postings read from your own computer (see workday_local.py). Used instead of asking
+# Workday from GitHub while they are at most this old.
+WORKDAY_FILE = ROOT / "data" / "workday_jobs.json"
+WORKDAY_FILE_MAX_AGE_HOURS = 8
 KEEP_STORE_DAYS = 30
 
 
@@ -47,10 +51,36 @@ def rotate(items: list, per_run: int, slot: int) -> list:
     return (items + items)[start:start + per_run]
 
 
-def plan(cfg: dict, roles: list[dict], slot: int, workday_blocked: bool = False) -> dict[str, list]:
+def workday_from_file(now: datetime | None = None, path: Path | None = None) -> list[Job] | None:
+    """Workday postings your computer read for this run (data/workday_jobs.json), or None when
+    there is no such file or it is older than WORKDAY_FILE_MAX_AGE_HOURS."""
+    path = path or WORKDAY_FILE
+    try:
+        data = json.loads(path.read_text())
+        fetched = datetime.fromisoformat(data["fetched_utc"])
+    except (FileNotFoundError, ValueError, KeyError):
+        return None
+    now = now or datetime.now(timezone.utc)
+    if now - fetched > timedelta(hours=WORKDAY_FILE_MAX_AGE_HOURS):
+        log.info("Workday file from your computer is from %s: too old, not used", data["fetched_utc"])
+        return None
+    jobs = []
+    for rec in data.get("jobs", []):
+        job = Job.from_dict(rec)
+        job.description = rec.get("description", "")
+        jobs.append(job)
+    return jobs
+
+
+def plan(cfg: dict, roles: list[dict], slot: int, workday_blocked: bool = False,
+         workday_local: list[Job] | None = None) -> dict[str, list]:
     """Every search this run will make, grouped by site. Each site's searches run one after another.
     workday_blocked: Workday refused the last run, so the banks on Workday get LinkedIn company
-    searches instead (they are normally left out because their own careers site is read)."""
+    searches instead (they are normally left out because their own careers site is read).
+    workday_local: Workday postings your computer read (workday_from_file). When given, the
+    Workday sites aren't asked from GitHub and need no LinkedIn stand-ins."""
+    if workday_local is not None:
+        workday_blocked = False
     tasks: dict[str, list] = {}
     sources = cfg["sources"]
     if "linkedin" in sources:
@@ -107,9 +137,17 @@ def plan(cfg: dict, roles: list[dict], slot: int, workday_blocked: bool = False)
             for kw in cfg.get("government", {}).get("nhs_keywords", [])
         ]
     if "careers" in sources:
+        sites = careers.load_sites()
+        if workday_local is not None:
+            sites = [x for x in sites if x["platform"] != "workday"]
         tasks["Careers sites"] = [
-            (site["institution"], lambda st, site=site: careers.fetch_site(site, cfg)) for site in careers.load_sites()]
+            (site["institution"], lambda st, site=site: careers.fetch_site(site, cfg)) for site in sites]
+        if workday_local is not None:
+            tasks["Careers sites"].append((WORKDAY_LOCAL_TASK, lambda st: list(workday_local)))
     return tasks
+
+
+WORKDAY_LOCAL_TASK = "Workday sites (read from your computer)"
 
 
 def scrape(cfg: dict, roles: list[dict], slot: int, healer: Healer | None = None) -> tuple[list[Job], dict]:
@@ -119,7 +157,13 @@ def scrape(cfg: dict, roles: list[dict], slot: int, healer: Healer | None = None
         errs = [healer.state["sites"].get(x["institution"], {}).get("last_error", "")
                 for x in careers.load_sites() if x["platform"] == "workday"]
         blocked = bool(errs) and sum("429" in e for e in errs) > len(errs) / 2
-    tasks = plan(cfg, roles, slot, workday_blocked=blocked)
+    local = workday_from_file() if "careers" in cfg.get("sources", []) else None
+    if local is not None:
+        log.info("Using %d Workday postings read from your computer", len(local))
+        # Nothing is asked of Workday from GitHub this run, job ads included: an ad your computer
+        # couldn't read is left as it is instead of waiting on a refusal.
+        careers._workday_blocked.set()
+    tasks = plan(cfg, roles, slot, workday_blocked=blocked, workday_local=local)
     stats = {label: {"found": 0, "errors": 0} for label in tasks}
 
     budget = cfg.get("source_time_budget_minutes", 40) * 60
@@ -161,7 +205,8 @@ def scrape(cfg: dict, roles: list[dict], slot: int, healer: Healer | None = None
         with ThreadPoolExecutor(max_workers=8) as pool:
             slow = pool.submit(lambda: [j for item in workday for j in one(item)])
             out = [j for batch in pool.map(one, others) for j in batch] + slow.result()
-        healer.state["workday_blocked"] = careers._workday_blocked.is_set()  # read by the next run's plan
+        if workday:  # Workday was asked from GitHub this run (not when your computer read it)
+            healer.state["workday_blocked"] = careers._workday_blocked.is_set()  # read by the next run's plan
         stats[label]["found"] = len(out)
         return out
 
