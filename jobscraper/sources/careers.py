@@ -194,17 +194,26 @@ def _workday(s, site, cfg):
     tenant = host_part.split(".")[0]
     base = f"https://{host_part}.myworkdayjobs.com"
     api = f"{base}/wday/cxs/{tenant}/{path}/jobs"
-    r = _workday_post(s, api, {"appliedFacets": {}, "limit": WORKDAY_LIMIT, "offset": 0, "searchText": ""})
     jobs: dict[str, Job] = {}
-    for p in r.json().get("jobPostings", []):
-        posted = _workday_posted(p.get("postedOn", ""))
-        if posted and (date.today() - posted).days > cfg["max_age_days"]:
-            continue
-        if posted is None and p.get("postedOn"):
-            log.info("%s: unreadable Workday date %r", site["institution"], p.get("postedOn"))
-        url = f"{base}/{path}{p.get('externalPath', '')}"
-        # No date if it couldn't be read: undated postings are dropped rather than shown as fresh.
-        jobs.setdefault(url, _job(site, p.get("title"), p.get("locationsText"), url, posted))
+    # Workday returns at most 20 postings a request. GitHub's runs read one page (newest first);
+    # the run on your own computer (workday_local.py) reads a few, stopping at the age limit.
+    for page in range(max(1, cfg.get("workday_pages", 1))):
+        r = _workday_post(s, api, {"appliedFacets": {}, "limit": WORKDAY_LIMIT, "offset": page * WORKDAY_LIMIT,
+                                   "searchText": ""})
+        postings = r.json().get("jobPostings", [])
+        old = 0
+        for p in postings:
+            posted = _workday_posted(p.get("postedOn", ""))
+            if posted and (date.today() - posted).days > cfg["max_age_days"]:
+                old += 1
+                continue
+            if posted is None and p.get("postedOn"):
+                log.info("%s: unreadable Workday date %r", site["institution"], p.get("postedOn"))
+            url = f"{base}/{path}{p.get('externalPath', '')}"
+            # No date if it couldn't be read: undated postings are dropped rather than shown as fresh.
+            jobs.setdefault(url, _job(site, p.get("title"), p.get("locationsText"), url, posted))
+        if len(postings) < WORKDAY_LIMIT or old == len(postings):
+            break
     return list(jobs.values())
 
 

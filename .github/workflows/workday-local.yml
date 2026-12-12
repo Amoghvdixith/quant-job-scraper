@@ -1,0 +1,61 @@
+name: Workday from my computer
+
+# Workday refuses GitHub's servers, so this job runs on your own computer (a self-hosted runner,
+# see docs/WORKDAY_RUNNER.md) and saves the banks' Workday postings to data/workday_jobs.json.
+# The digest run on GitHub uses that file while it is less than 8 hours old. If your computer is
+# off, nothing breaks: the digest falls back to the LinkedIn searches for those banks.
+#
+# Safety: this repo is public. This workflow only starts on its schedule or by hand, never from a
+# pull request, so nobody else's code runs on your computer through it.
+
+on:
+  schedule:
+    # Every 3 hours, so a fresh file is ready before each digest run (they start 75 minutes
+    # before 00:00, 06:00, 12:00 and 18:00 UK time).
+    - cron: "40 */3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: workday-local
+  cancel-in-progress: true   # if your computer was off, only the newest waiting run is kept
+
+defaults:
+  run:
+    shell: bash   # on Windows this is Git Bash, which comes with Git for Windows
+
+jobs:
+  workday:
+    runs-on: self-hosted
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Python packages (kept in your home folder, not installed system-wide)
+        run: |
+          PY=$(command -v python3 || command -v python || command -v py)
+          VENV="$HOME/.quant-job-scraper-venv"
+          [ -d "$VENV" ] || "$PY" -m venv "$VENV"
+          if [ -f "$VENV/Scripts/python.exe" ]; then VPY="$VENV/Scripts/python.exe"; else VPY="$VENV/bin/python"; fi
+          "$VPY" -m pip install -q -r requirements.txt
+          echo "VPY=$VPY" >> "$GITHUB_ENV"
+
+      - name: Read the Workday careers sites
+        run: '"$VPY" -m jobscraper.workday_local'
+
+      - name: Save the postings
+        run: |
+          git config user.name "job-digest-bot"
+          git config user.email "job-digest-bot@users.noreply.github.com"
+          git add data/workday_jobs.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Update Workday jobs [skip ci]"
+          for i in 1 2 3 4; do
+            if git pull --rebase -X theirs origin main && git push origin HEAD:main; then exit 0; fi
+            git rebase --abort 2>/dev/null || true
+            sleep $((i * 10))
+          done
+          echo "::error::Could not save the Workday postings"
+          exit 1
