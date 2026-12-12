@@ -24,10 +24,13 @@ import io
 import json
 import logging
 import re
+import unicodedata
 from bisect import bisect_left
+from functools import lru_cache
 from pathlib import Path
 
 import requests
+import yaml
 from bs4 import BeautifulSoup
 
 log = logging.getLogger(__name__)
@@ -55,13 +58,59 @@ _SUFFIXES = re.compile(
 COUNTRIES = ("UK", "US", "NL")
 
 
+def _fold(name: str) -> str:
+    """Lower case with accents removed, so "Deutsche Börse" compares as "deutsche borse"."""
+    name = unicodedata.normalize("NFKD", name or "")
+    return "".join(ch for ch in name if not unicodedata.combining(ch)).lower()
+
+
 def clean(name: str) -> str:
-    """Company name reduced to a comparable key: "JPMORGAN CHASE BANK, N.A." -> "jpmorganchase"."""
-    name = (name or "").lower().replace("&", " and ")
+    """Company name reduced to a comparable key: "JPMORGAN CHASE BANK, N.A." -> "jpmorganchase".
+    A name made only of generic words ("Bank of America") keeps them: "bankofamerica"."""
+    name = _fold(name).replace("&", " and ")
     name = re.sub(r"\([^)]*\)", " ", name)
     name = re.sub(r"[^a-z0-9 ]+", " ", name)
-    name = _SUFFIXES.sub(" ", name)
-    return re.sub(r"\s+", "", name)
+    short = re.sub(r"\s+", "", _SUFFIXES.sub(" ", name))
+    if len(short) >= 3:
+        return short
+    return re.sub(r"\s+", "", re.sub(r"\b(?:n a|na|the)\b", " ", name))
+
+
+# How job sites write an employer versus its legal name on the registers. Kept in
+# sponsor_aliases.yaml at the repo root, so new ones can be added without touching code.
+ALIASES_FILE = Path(__file__).resolve().parent.parent / "sponsor_aliases.yaml"
+
+
+@lru_cache(maxsize=1)
+def aliases() -> dict[str, list[str]]:
+    try:
+        raw = yaml.safe_load(ALIASES_FILE.read_text()) or {}
+    except FileNotFoundError:
+        return {}
+    return {clean(brand): [clean(n) for n in names] for brand, names in raw.items()}
+
+
+# Words after the firm's name that only say which office or division posted the job:
+# "PwC Singapore", "ING Nederland", "BNP Paribas CIB", "AXA en France".
+_PLACE_WORDS = re.compile(
+    r"(?:\s+(?:en|in|of|-|–|\|))?\s+(?:singapore|italy|italia|polska|poland|nederland|netherlands|nl|deutschland|germany|"
+    r"japan|brasil|brazil|mexico|switzerland|schweiz|suisse|austria|osterreich|china|hong kong|macau|south africa|"
+    r"luxembourg|belgium|belgique|france|ireland|uk|us|usa|canada|australia|spain|espana|portugal|nordics?|sweden|"
+    r"denmark|norway|finland|emea|americas|america|asia|apac|europe|global|cib|sgcib|corporate (?:and |& )?investment banking|"
+    r"technology|insurance|reinsurance|agency|investors|financial)\s*$"
+)
+
+
+def name_variants(company: str) -> list[str]:
+    """The name as written, then with trailing office or division words taken off one at a time."""
+    name = _fold(company).strip()
+    out = [name]
+    while True:
+        shorter = _PLACE_WORDS.sub("", name).strip(" ,-–|")
+        if shorter == name or len(shorter) < 2:
+            return out
+        name = shorter
+        out.append(name)
 
 
 # Copy of the same Home Office register kept by the visa-sponsor-finder project
@@ -271,8 +320,16 @@ def _merge_years(into: dict, data: dict) -> None:
 def _nl() -> set[str]:
     url = "https://ind.nl/en/public-register-recognised-sponsors/public-register-regular-labour-and-highly-skilled-migrants"
     soup = BeautifulSoup(requests.get(url, headers=HEADERS, timeout=60).text, "html.parser")
-    names = {clean(td.get_text(" ", strip=True)) for tr in soup.select("table tr") for td in tr.select("td")[:1]}
-    return {n for n in names if n}
+    names = set()
+    for tr in soup.select("table tr"):
+        # The organisation's name, not its KvK (Chamber of Commerce) number: the register's first
+        # cell is the number, so take the first cell that has letters in it.
+        for cell in tr.select("th, td"):
+            text = cell.get_text(" ", strip=True)
+            if re.search(r"[A-Za-z]", text):
+                names.add(clean(text))
+                break
+    return {n for n in names if n and not n.isdigit()}
 
 
 def update() -> None:
@@ -286,6 +343,8 @@ def update() -> None:
             names = sorted(n for n in names if len(n) >= 3)
             if len(names) < 100:
                 raise ValueError(f"only {len(names)} names")
+            if _mostly_numbers(names):
+                raise ValueError("the list holds registration numbers, not names")
             out[country] = names
             if extra:
                 details[country] = extra
@@ -304,6 +363,40 @@ def update() -> None:
         log.warning("%s", e)
 
 
+# A register name may run on past the job ad's name by a legal tail of any length when the tail
+# reads like a fund or firm structure: "brevanhoward" -> "brevanhowardassetmanagement",
+# "marshallwace" -> "marshallwaceassetmanagement". Other long tails are a different firm
+# ("nationwide" is not "nationwidechildrenshospital").
+_LEGAL_TAILS = ("assetmanagement", "investmentmanagement", "investmentmgt", "investmentmanagers", "capitalmanagement",
+                "management", "partners", "corporateinvestment", "financialsolutions", "administration",
+                "securities", "capitalmarkets", "investments")
+
+
+def _close_prefix(key: str, name: str) -> bool:
+    tail = name[len(key):]
+    return len(tail) <= 12 or (len(key) >= 8 and tail.startswith(_LEGAL_TAILS))
+
+
+def _mostly_numbers(names) -> bool:
+    sample = list(names)[:500]
+    return bool(sample) and sum(n.isdigit() for n in sample) > len(sample) / 2
+
+
+def _institution_of(company: str) -> str:
+    """The target institution (institutions.csv) whose name this employer's name starts with:
+    "Marsh Agency" -> "Marsh". Recruitment agencies are left out ("Paragon Alpha - Hedge Fund
+    Talent Business" is not Paragon Banking Group)."""
+    from . import institutions
+    from .filters import is_recruiter
+    if is_recruiter(company):
+        return ""
+    inst = institutions.match(_fold(company))
+    if not inst:
+        return ""
+    words, start = institutions.norm(_fold(company)).split(), institutions.norm(_fold(inst)).split()
+    return inst if start and words[:len(start)] == start else ""
+
+
 class SponsorRegisters:
     def __init__(self, data: dict | None = None, details: dict | None = None, uk_cos: dict | None = None) -> None:
         if data is None:
@@ -314,7 +407,9 @@ class SponsorRegisters:
             uk_cos = json.loads(UK_COS_FILE.read_text()) if UK_COS_FILE.exists() else {}
         self.uk_cos = uk_cos
         self.lists = {c: set(data.get(c, [])) for c in COUNTRIES}
-        self.loaded = {c: bool(self.lists[c]) for c in COUNTRIES}
+        # A list saved as registration numbers instead of names (the Netherlands list until Dec 2026)
+        # can't match any employer, so it counts as not loaded: that country's jobs aren't dropped.
+        self.loaded = {c: bool(self.lists[c]) and not _mostly_numbers(self.lists[c]) for c in COUNTRIES}
         self.details = details
 
     def _on(self, country: str, key: str) -> bool:
@@ -335,17 +430,33 @@ class SponsorRegisters:
         names = sorted_lists[country]
         i = bisect_left(names, key)
         while i < len(names) and names[i].startswith(key):
-            if len(names[i]) - len(key) <= 12:
+            if _close_prefix(key, names[i]):
                 return names[i]
             i += 1
         return None
 
     def _keys(self, company: str) -> list[str]:
-        key = clean(company)
-        if len(key) < 3:
-            return []
-        # NHS Jobs often writes "X NHS Trust" for the register's "X NHS Foundation Trust".
-        return [key, key.replace("nhsfoundationtrust", "nhstrust"), key.replace("nhstrust", "nhsfoundationtrust")]
+        """Names to look up for this employer, best first: known legal names (sponsor_aliases.yaml),
+        the name as written, then without office or division words ("PwC Singapore" -> "PwC"),
+        then the target institution it belongs to (institutions.csv)."""
+        cache = self.__dict__.setdefault("_keys_cache", {})
+        if company in cache:
+            return cache[company]
+        names = name_variants(company)
+        inst = _institution_of(company)
+        if inst:
+            names.append(inst)
+        cleaned = [k for k in (clean(n) for n in names) if len(k) >= 2]
+        table = aliases()
+        keys = [a for k in cleaned for a in table.get(k, [])]
+        keys += [k for k in cleaned if len(k) >= 3]
+        if keys and cleaned:
+            # NHS Jobs often writes "X NHS Trust" for the register's "X NHS Foundation Trust".
+            keys += [cleaned[0].replace("nhsfoundationtrust", "nhstrust"),
+                     cleaned[0].replace("nhstrust", "nhsfoundationtrust")]
+        out = [k for k in dict.fromkeys(keys) if len(k) >= 3]
+        cache[company] = out
+        return out
 
     def record(self, company: str) -> dict:
         """What the government lists say about this employer's sponsorship. Numbers only where published.
@@ -401,10 +512,12 @@ class SponsorRegisters:
             return key
         if len(key) < 6:
             return None
-        sorted_keys = self.__dict__.setdefault("_sorted_cos", sorted(table))
+        if "_sorted_cos" not in self.__dict__:  # sorted once, not on every lookup
+            self._sorted_cos = sorted(table)
+        sorted_keys = self._sorted_cos
         i = bisect_left(sorted_keys, key)
         while i < len(sorted_keys) and sorted_keys[i].startswith(key):
-            if len(sorted_keys[i]) - len(key) <= 12:
+            if _close_prefix(key, sorted_keys[i]):
                 return sorted_keys[i]
             i += 1
         return None
@@ -452,7 +565,7 @@ class SponsorRegisters:
         keys = self._keys(company)
         if not keys:
             return ""
-        key = keys[0]
+        key = tuple(keys)
         cache = self.__dict__.setdefault("_cache", {})  # same answer for every job at this employer
         if key not in cache:
             cache[key] = [c for c in COUNTRIES if self.lists[c] and any(self._on(c, k) for k in set(keys))]
