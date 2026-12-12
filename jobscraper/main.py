@@ -287,6 +287,7 @@ def enrich(job: Job, text: str) -> None:
     job.description_checked = len(text) >= 200
     job.years_required = filters.years_required(text)
     job.experience = filters.experience_asked(text) if job.description_checked else None
+    job.experience_preferred = filters.experience_preferred(text) if job.description_checked else ""
     job.qualification = filters.qualification_asked(text, job.title) if job.description_checked \
         else filters.qualification_asked("", job.title) or None
     job.sponsorship, job.sponsorship_evidence = filters.sponsorship(text) if text else ("Not checked", "")

@@ -179,10 +179,12 @@ senior_title_words:
   - iv
 
 # Drop postings whose description asks for more than this many years of experience
-# (0: any "N years of experience" figure drops the job; "0-1 years" is kept).
-max_years_experience: 0
+# (1: "1 year" and "1-2 years" are kept, "2+ years" is dropped). Years the ad only prefers
+# ("2+ years preferred", "ideally 3 years") never drop a job; they show in "Experience Preferred".
+max_years_experience: 1
 # any:        also drop postings that ask for experience in words ("proven experience in...",
-#             "you have experience with..."). Internship or university experience is fine.
+#             "you have experience with..."). Internship or university experience is fine, and so is
+#             experience the ad marks as preferred, desirable or a plus.
 # years_only: only the years figure above counts.
 experience_filter: any
 

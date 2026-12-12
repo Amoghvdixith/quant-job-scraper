@@ -28,6 +28,7 @@ class Job:
     sponsorship_evidence: str = ""
     years_required: int | None = None
     experience: str | None = None  # wording that asks for work experience; None = not checked yet
+    experience_preferred: str = ""  # experience the ad would like but doesn't require, e.g. "2+ years preferred"
     remote: bool = False
     government: str = ""  # "NHS" or "Civil Service" for UK public-sector jobs
     qualification: str | None = None  # qualification the posting asks for, e.g. "CFA"; None = not checked yet

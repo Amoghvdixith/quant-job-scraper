@@ -170,17 +170,49 @@ def is_excluded_location(location: str, excluded: list[str]) -> bool:
 
 _YEARS = re.compile(r"(\d{1,2})\s*\+?\s*(?:(?:-|to|–)\s*\d{1,2}\s*\+?\s*)?(?:years?|yrs?)\b", re.I)
 _EXPERIENCE = re.compile(r"experience|exp\b|background|track record", re.I)
+# Not a request: an age ("18 years of age"), a contract length ("2 year programme"), or the
+# employer talking about itself ("we have over 20 years of experience", "our 18 years in pharma").
+_NOT_ASKED = re.compile(r"years? old|years? of age|year (?:programme|program|contract|scheme|rotation)", re.I)
+_ABOUT_EMPLOYER = re.compile(
+    r"\b(?:we|we've|we're|we have|our|us|has|have been|founded|established|history|heritage|legacy|decades|"
+    r"celebrat\w*|serving|trusted|since|leader|leading|pioneer\w*)\b", re.I)
+_ABOUT_YOU = re.compile(r"\b(?:you|your|you'll|candidates?|applicants?|minimum|min\.?|at least|required|requires?|must)\b", re.I)
+# Experience the employer would like but doesn't require. Such jobs are kept and flagged.
+_PREFERRED = re.compile(
+    r"\b(?:preferred|preferable|preferably|desirable|desired|nice[- ]to[- ]have|a plus|an advantage|advantageous|"
+    r"beneficial|bonus|ideally|ideal candidate|not (?:essential|required|mandatory)|would be helpful|helpful but)\b", re.I)
+
+
+def _sentences(text: str) -> list[str]:
+    return re.split(r"(?<=[.;!?•·▪●])\s+|\s[-*]\s|\n", text or "")
+
+
+def _year_mentions(description: str) -> list[tuple[int, bool]]:
+    """Every 'N years (of) experience' the ad asks of the applicant: (N, only preferred?)."""
+    found = []
+    for sentence in _sentences(description):
+        for m in _YEARS.finditer(sentence):
+            n = int(m.group(1))
+            window = sentence[max(0, m.start() - 60): m.end() + 60]
+            if not 1 <= n <= 20 or not _EXPERIENCE.search(window) or _NOT_ASKED.search(window):
+                continue
+            before = sentence[max(0, m.start() - 50): m.start()]
+            if _ABOUT_EMPLOYER.search(before) and not _ABOUT_YOU.search(before):
+                continue
+            found.append((n, bool(_PREFERRED.search(sentence))))
+    return found
 
 
 def years_required(description: str) -> int | None:
-    """Smallest 'N years (of) experience' figure in the description, if any."""
-    text = description or ""
-    found = []
-    for m in _YEARS.finditer(text):
-        n = int(m.group(1))
-        window = text[max(0, m.start() - 60): m.end() + 60]
-        if 1 <= n <= 20 and _EXPERIENCE.search(window) and not re.search(r"years? old|year (?:programme|program|contract)", window, re.I):
-            found.append(n)
+    """Smallest 'N years (of) experience' figure the ad requires, if any. Figures only marked
+    as preferred or desirable don't count (see years_preferred)."""
+    found = [n for n, preferred in _year_mentions(description) if not preferred]
+    return min(found) if found else None
+
+
+def years_preferred(description: str) -> int | None:
+    """Smallest 'N years' figure the ad only prefers ("2+ years preferred")."""
+    found = [n for n, preferred in _year_mentions(description) if preferred]
     return min(found) if found else None
 
 
@@ -312,11 +344,25 @@ _EXPERIENCE_FINE = re.compile(
 
 
 def experience_asked(description: str) -> str:
-    """The phrase where the posting asks for work experience (e.g. "proven experience"), or ""."""
-    for sentence in re.split(r"(?<=[.;!?•·▪●])\s+|\s[-*]\s|\n", description or ""):
+    """The phrase where the posting asks for work experience (e.g. "proven experience"), or "".
+    Experience only marked as preferred or desirable doesn't count (see experience_preferred)."""
+    for sentence in _sentences(description):
         m = _EXPERIENCE_ASKED.search(sentence)
-        if m and not _EXPERIENCE_FINE.search(sentence):
+        if m and not _EXPERIENCE_FINE.search(sentence) and not _PREFERRED.search(sentence):
             return re.sub(r"\s+", " ", m.group(0))
+    return ""
+
+
+def experience_preferred(description: str) -> str:
+    """A short note when the ad would like experience but doesn't require it, e.g.
+    "2+ years preferred" or "relevant experience preferred"; "" otherwise."""
+    years = years_preferred(description)
+    if years:
+        return f"{years}+ years preferred"
+    for sentence in _sentences(description):
+        m = _EXPERIENCE_ASKED.search(sentence)
+        if m and not _EXPERIENCE_FINE.search(sentence) and _PREFERRED.search(sentence):
+            return re.sub(r"\s+", " ", m.group(0)) + " preferred"
     return ""
 
 
