@@ -122,7 +122,7 @@ def test_excel_and_email(tmp_path):
     path = write_workbook(jobs, {jobs[0].key}, stats, tmp_path / "t.xlsx")
     ws = load_workbook(path)["Jobs"]
     assert ws["A2"].value == "NEW" and ws["E2"].value == "Market Risk Analyst"
-    assert ws["T2"].hyperlink.target == "https://x/1"
+    assert ws["U2"].hyperlink.target == "https://x/1"
     msg = build_email(jobs, {jobs[0].key}, stats, path, "a@gmail.com", "b@gmail.com")
     assert msg["To"] == "b@gmail.com"
     assert "1 new" in msg["Subject"]
@@ -169,7 +169,7 @@ def test_rules_rechecked_on_saved_jobs():
         (dict(sponsorship="No"), "no sponsorship"),
         (dict(qualification="CFA"), "asks for a professional qualification"),
         (dict(experience="proven experience"), "asks for work experience"),
-        (dict(years_required=1), "asks for 1+ years"),
+        (dict(years_required=2), "asks for 2+ years"),
         (dict(posted=date.today() - timedelta(days=9)), "older than the age limit"),
         (dict(title="Software Engineer"), "title doesn't match a target role"),
     ]:
@@ -226,9 +226,9 @@ def test_apply_links(tmp_path):
     assert job.apply_on == "Employer website" and easy.apply_on == "LinkedIn"
     path = write_workbook([job, easy], set(), {}, tmp_path / "a.xlsx")
     ws = load_workbook(path)["Jobs"]
-    assert ws["T2"].hyperlink.target == "https://barclays.example/apply" and ws["T2"].value == "https://barclays.example/apply"
-    assert ws["T3"].hyperlink.target == easy.url
-    assert ws["V2"].hyperlink.target == job.url
+    assert ws["U2"].hyperlink.target == "https://barclays.example/apply" and ws["U2"].value == "https://barclays.example/apply"
+    assert ws["U3"].hyperlink.target == easy.url
+    assert ws["W2"].hyperlink.target == job.url
     assert needs_reread({"url": "https://www.linkedin.com/jobs/view/1"})
     assert needs_reread({"url": "https://www.linkedin.com/jobs/view/1", "apply_url": ""})
     assert not needs_reread({"url": "https://www.linkedin.com/jobs/view/1", "apply_url": "", "easy_apply": True, "experience": "",
@@ -355,3 +355,22 @@ def test_it_desks_are_not_trading_desks():
         assert not found or found[0]["id"] != "T2-6", title
     for title in ["Desk Analyst - Rates", "Trading Desk Analyst", "Desk Quant Analyst", "Desk Strategist"]:
         assert m.match(title)[0]["id"] == "T2-6", title
+
+
+def test_years_about_the_employer_dont_count():
+    assert filters.years_required("LEO Pharma has over 18 years of experience developing medicines.") is None
+    assert filters.years_required("Our firm, with 20 years experience in markets, hires graduates.") is None
+    assert filters.years_required("Minimum 3 years experience. We have 30 years of history.") == 3
+    assert filters.years_required("With over 3 years of experience in Python, you will lead...") == 3
+    assert filters.years_required("You must be 18 years of age or over.") is None
+
+
+def test_preferred_experience_is_kept_and_flagged():
+    text = "Degree in finance. 2+ years of experience preferred."
+    assert filters.years_required(text) is None
+    assert filters.experience_preferred(text) == "2+ years preferred"
+    text = "Prior work experience in banking would be a plus."
+    assert filters.experience_asked(text) == ""
+    assert filters.experience_preferred(text) == "Prior work experience preferred"
+    assert filters.experience_asked("Proven experience in market risk is required.") == "Proven experience"
+    assert filters.experience_preferred("Proven experience in market risk is required.") == ""
