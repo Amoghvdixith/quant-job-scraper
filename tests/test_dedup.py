@@ -53,20 +53,15 @@ def test_near_duplicates():
 def test_genuinely_different_listings_are_kept():
     a = job("Quant Analyst", url="https://a/1")
     assert not same(a, job("Quant Analyst", company="HSBC", url="https://b/1"))                 # company
-    assert not same(a, job("Quant Analyst", location="Edinburgh, Scotland, United Kingdom", url="https://b/2"))
     assert not same(a, job("Quant Analyst", location="New York, NY", url="https://b/3"))        # country
     assert not same(a, job("Senior Quant Analyst", url="https://b/4"))                          # seniority
     assert not same(a, job("Quant Analyst II", url="https://b/5"))
     assert not same(a, job("Quant Analyst Internship", url="https://b/6"))                      # employment type
     assert not same(a, job("Quant Analyst (12 month contract)", url="https://b/7"))
-    assert not same(a, job("Quant Analyst", url="https://b/8", posted=TODAY - timedelta(days=120)))  # reposted
+    assert not same(a, job("Quant Analyst", url="https://b/8", posted=TODAY - timedelta(days=200)))  # reposted
     assert not same(a, job("Quant Analyst, Credit Risk", url="https://b/9"))                    # different role
     assert not same(job("Debt Capital Markets Placement Analyst 2027", url="https://a/1"),
                     job("Equity Capital Markets Placement Analyst 2027", url="https://a/2"))
-    # Same title on the same site with a different listing ID: two postings.
-    li1 = job("Quant Analyst", url="https://www.linkedin.com/jobs/view/1111111111")
-    li2 = job("Quant Analyst", url="https://www.linkedin.com/jobs/view/2222222222")
-    assert not same(li1, li2)
     assert not same(job("Graduate Programme 2026", url="https://a/1"), job("Graduate Programme 2027", url="https://a/2"))
 
 
@@ -97,10 +92,45 @@ def test_seen_store_across_runs(tmp_path):
         job("QUANT ANALYST", "Barclays Bank PLC", "London", url="https://www.efinancialcareers.com/j.id25009999",
             source="eFinancialCareers"),
         job("Risk Analyst", "HSBC", url="https://www.linkedin.com/jobs/view/4406717649?refId=abc"),
-        job("Quant Analyst", "Barclays", "Glasgow, Scotland, United Kingdom", url="https://x/new"),
+        job("Quant Analyst", "Barclays", "Glasgow, Scotland, United Kingdom", url="https://x/glasgow"),
+        job("Quant Analyst", "Barclays", "Dublin, Ireland", url="https://x/new"),
     ]
     new, repeats = only_new(run2, seen)
-    assert [j.location for j in new] == ["Glasgow, Scotland, United Kingdom"] and repeats == 3
+    assert [j.location for j in new] == ["Dublin, Ireland"] and repeats == 4
+
+
+def test_same_job_in_several_cities_of_one_country_is_one_job():
+    a = job("Quant Analyst", url="https://www.linkedin.com/jobs/view/1111111111")
+    # One posting per city, each with its own LinkedIn ID: still one job.
+    assert same(a, job("Quant Analyst", location="Edinburgh, Scotland, United Kingdom",
+                       url="https://www.linkedin.com/jobs/view/2222222222"))
+    assert same(a, job("Quant Analyst", location="2 Locations", url="https://x/2"))
+    # Spellings of one city, and a street address.
+    assert same(job("Analyst", "Deutsche Bank", "Madrid Paseo Castellana 18", url="https://a/1"),
+                job("Analyst", "Deutsche Bank", "Madrid, Community of Madrid, Spain", url="https://a/2"))
+    assert same(job("Analyst", "Verisk", "München, Bavaria, Germany", url="https://a/1"),
+                job("Analyst", "Verisk", "Munich, Germany", url="https://a/2"))
+    assert dedup.location_key("Frankfurt am Main, HE, Germany") == dedup.location_key("Frankfurt, Germany")
+    # Another country is another job (a different visa).
+    assert not same(a, job("Quant Analyst", location="Dublin, Ireland", url="https://x/3"))
+    out = collapse([a, job("Quant Analyst", location="Edinburgh, Scotland, United Kingdom", url="https://x/4"),
+                    job("Quant Analyst", location="Stirling, Scotland, United Kingdom", url="https://x/5")])
+    assert len(out) == 1
+    assert out[0].where.endswith("(also Edinburgh, Stirling)")
+
+
+def test_all_jobs_so_far_sheet(tmp_path):
+    seen = SeenStore(tmp_path / "seen.json")
+    seen.add(job("Risk Analyst", "HSBC", url="https://a/1"), "job", "2026-12-01T06:00:00")
+    # An older duplicate kept from before the looser rules: shown once in the sheet.
+    seen.listings.append(Listing.of(job("Risk Analyst", "HSBC", "Leeds, England, United Kingdom",
+                                        url="https://a/2"), "job", "2026-12-02T06:00:00"))
+    new = job("Quant Analyst", url="https://b/1")
+    path = write_workbook([new], {new.key}, {}, tmp_path / "x.xlsx", history=seen.listings)
+    ws = load_workbook(path)["All Jobs So Far"]
+    rows = [[c.value for c in r] for r in ws.iter_rows(min_row=2)]
+    assert [(r[0], r[2]) for r in rows] == [("NEW", "Quant Analyst"), ("Shown before", "Risk Analyst")]
+    assert rows[1][4].endswith("(also Leeds)")
 
 
 def test_no_new_items_message(tmp_path):

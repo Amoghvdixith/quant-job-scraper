@@ -53,15 +53,15 @@ def build_email(jobs: list[Job], new_keys: set[str], stats: dict, attachment: Pa
         f"Found this run: {source_line}.",
         "",
     ]
-    text += [f"- {j.title} | {j.company} | {j.location} | sponsorship: {j.sponsorship} | apply: {j.apply_link}" for j in top]
+    text += [f"- {j.title} | {j.company} | {j.where} | sponsorship: {j.sponsorship} | apply: {j.apply_link}" for j in top]
     text += ["", f"{len(remote)} remote jobs (all in the 'Remote Jobs' sheet):"]
-    text += [f"- {j.title} | {j.company} | {j.location} | apply: {j.apply_link}" for j in remote_top]
+    text += [f"- {j.title} | {j.company} | {j.where} | apply: {j.apply_link}" for j in remote_top]
     text += ["", f"{len(grads)} graduate schemes (all in the 'Graduate Schemes' sheet):"]
-    text += [f"- {j.title} | {j.company} | {j.location} | apply: {j.apply_link}" for j in grads_top]
+    text += [f"- {j.title} | {j.company} | {j.where} | apply: {j.apply_link}" for j in grads_top]
     text += ["", f"{len(interns)} internships (all in the 'Internships' sheet):"]
-    text += [f"- {j.title} | {j.company} | {j.location} | apply: {j.apply_link}" for j in interns_top]
+    text += [f"- {j.title} | {j.company} | {j.where} | apply: {j.apply_link}" for j in interns_top]
     text += ["", f"{len(gov)} UK government jobs, NHS and Civil Service (all in the 'Government Jobs' sheet):"]
-    text += [f"- {j.title} | {j.company} | {j.location} | apply: {j.apply_link}" for j in gov_top]
+    text += [f"- {j.title} | {j.company} | {j.where} | apply: {j.apply_link}" for j in gov_top]
     hacks = hackathons or []
     new_hackathons = new_hackathons or set()
     hacks_top = sorted(hacks, key=lambda h: (h.key not in new_hackathons, h.deadline is None,
@@ -137,7 +137,7 @@ def build_email(jobs: list[Job], new_keys: set[str], stats: dict, attachment: Pa
 def _table(jobs: list[Job]) -> str:
     rows = "".join(
         f"<tr><td><a href='{html.escape(j.url)}'>{html.escape(j.title)}</a></td>"
-        f"<td>{html.escape(j.company)}</td><td>{html.escape(j.location)}</td>"
+        f"<td>{html.escape(j.company)}</td><td>{html.escape(j.where)}</td>"
         f"<td>{html.escape(j.sponsorship)}"
         + (f"<br><small><b>{html.escape(j.visa_route)}</b></small>" if j.visa_route else "")
         + (f"<br><small>{html.escape(j.sponsor_summary)}</small>" if j.sponsor_summary else "")

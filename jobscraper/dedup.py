@@ -12,9 +12,13 @@ Two listings are the same when they share:
     employment type. The platform and the posting date don't matter, so the same job on
     LinkedIn and eFinancialCareers is one listing.
 
-Listings are kept apart, even with similar titles, when the company, location (city),
-seniority or employment type differ, when both have an ID on the same platform and the IDs
-differ, or when one was posted more than REPOST_DAYS after the other (a new opening).
+The same title at the same company in several cities of one country (London, Edinburgh and
+Stirling), or with several listing IDs (one LinkedIn posting per city), is one job: you apply
+once. Its other cities are kept in also_in and shown next to the location.
+
+Listings are kept apart, even with similar titles, when the company, country, seniority or
+employment type differ, or when one was posted more than REPOST_DAYS after the other (a new
+opening).
 
 Of several copies of one listing, the most complete is kept (see completeness()).
 
@@ -28,6 +32,7 @@ import json
 import logging
 import re
 import subprocess
+import unicodedata
 from dataclasses import dataclass, field
 from datetime import date, datetime, timezone
 from difflib import SequenceMatcher
@@ -42,7 +47,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SEEN_STORE = ROOT / "data" / "seen_listings.json"
 NO_NEW_MESSAGE = "No new unique items found. All results were duplicates of previously identified listings."
 # Two sightings of the same title more than this many days apart are two openings.
-REPOST_DAYS = 60
+REPOST_DAYS = 180
 TITLE_SIMILARITY = 0.88
 
 # ---------------------------------------------------------------- links and IDs
@@ -199,7 +204,13 @@ _COUNTRY_ALIASES = {
 }
 _CITY_NOISE = re.compile(r"\b(?:greater|metropolitan|metro|area|city of|region|county|district|borough)\b")
 _CITY_ALIASES = {"new york city": "new york", "nyc": "new york", "city london": "london",
-                 "london city": "london", "frankfurt am main": "frankfurt", "zürich": "zurich"}
+                 "london city": "london", "frankfurt am main": "frankfurt", "frankfurt main": "frankfurt",
+                 "zurich": "zurich", "munchen": "munich", "muenchen": "munich", "koln": "cologne",
+                 "koeln": "cologne", "wien": "vienna", "geneve": "geneva", "den haag": "the hague",
+                 "s gravenhage": "the hague", "milano": "milan", "roma": "rome", "praha": "prague",
+                 "warszawa": "warsaw", "lisboa": "lisbon", "bruxelles": "brussels", "brussel": "brussels",
+                 "dusseldorf": "dusseldorf", "duesseldorf": "dusseldorf", "gothenburg": "goteborg",
+                 "kobenhavn": "copenhagen", "luxemburg": "luxembourg"}
 _REMOTE = re.compile(r"\b(?:remote|anywhere|worldwide|work from home|wfh)\b", re.I)
 
 
@@ -221,12 +232,19 @@ def _country(location: str) -> str:
     return _norm(segs[-1]) if len(segs) > 1 else ""
 
 
+def _fold(text: str) -> str:
+    """München -> Munchen, Zürich -> Zurich."""
+    return unicodedata.normalize("NFKD", text or "").encode("ascii", "ignore").decode()
+
+
 @lru_cache(maxsize=65536)
 def _city(location: str) -> str:
     segs = _segments(location)
     if not segs:
         return ""
-    first = _norm(segs[0])
+    first = _norm(_fold(segs[0]))
+    # "Madrid Paseo Castellana 18": a street address after the city name.
+    first = re.sub(r"^(\D+?)\s+(?:paseo|calle|via|rue|avenue|ave|street|st|strasse|platz|road|rd)\b.*$", r"\1", first)
     if first in _COUNTRY_ALIASES or _REMOTE.search(first):
         return ""  # only a country, or "Remote"
     first = _CITY_ALIASES.get(first, first)
@@ -255,6 +273,13 @@ def locations_compatible(a: str, b: str) -> bool:
     return not city_a or not city_b or city_a == city_b
 
 
+def same_country(a: str, b: str) -> bool:
+    """Both locations are in one country, or one of them names no country ("2 Locations",
+    "Remote", a street address): the same job in another city of that country is one job."""
+    ca, cb = _country(a), _country(b)
+    return not ca or not cb or ca == cb
+
+
 # ---------------------------------------------------------------- matching
 
 
@@ -270,6 +295,7 @@ class Listing:
     first_shown: str = ""       # ISO time of the run that first showed it
     last_seen: str = ""
     kind: str = "job"           # job, startup
+    also_in: list[str] = field(default_factory=list)  # other cities the same job was listed in
     ids: list[str] = field(default_factory=list)
     urls: list[str] = field(default_factory=list)
 
@@ -282,6 +308,7 @@ class Listing:
                   first_shown=when, last_seen=when, kind=kind)
         rec.urls = sorted({u for u in (normalize_url(url), normalize_url(apply_url)) if u})
         rec.ids = sorted(listing_ids(url, item.company) | listing_ids(apply_url, item.company))
+        rec.also_in = list(getattr(item, "also_in", None) or [])
         return rec
 
     # derived, not saved
@@ -346,11 +373,12 @@ def titles_match(a: Listing, b: Listing) -> bool:
 def same_listing(a: Listing, b: Listing) -> bool:
     if set(a.urls) & set(b.urls) or set(a.ids) & set(b.ids):
         return True
-    if not a.company_key or a.company_key != b.company_key or ids_conflict(a, b) or _dates_apart(a, b):
+    if not a.company_key or a.company_key != b.company_key or _dates_apart(a, b):
         return False  # no company name to compare: only the link or ID can tell
     if a.exact_key == b.exact_key:
         return True
-    return locations_compatible(a.location, b.location) and titles_match(a, b)
+    # Different listing IDs or cities don't make two jobs: one posting per city is still one job.
+    return same_country(a.location, b.location) and titles_match(a, b)
 
 
 class SeenStore:
@@ -402,6 +430,9 @@ class SeenStore:
         known = self.find(rec)
         if known:
             known.last_seen = max(known.last_seen, when)
+            for loc in [rec.location, *rec.also_in]:
+                if loc and location_key(loc) not in {location_key(x) for x in [known.location, *known.also_in]}:
+                    known.also_in.append(loc)
             new_urls = [u for u in rec.urls if u not in known.urls]
             new_ids = [x for x in rec.ids if x not in known.ids]
             known.urls = sorted(set(known.urls) | set(new_urls))
@@ -461,6 +492,14 @@ def collapse(items: list, kind: str = "job") -> list:
     out = []
     for _, copies in groups:
         best = max(copies, key=completeness)
+        here = location_key(best.location)
+        others = []
+        for c in copies:
+            loc = (c.location or "").strip()
+            if loc and location_key(loc) != here and location_key(loc) not in {location_key(o) for o in others}:
+                others.append(loc)
+        if hasattr(best, "also_in"):
+            best.also_in = list(dict.fromkeys(list(getattr(best, "also_in", None) or []) + others))
         for other in copies:
             if other is best:
                 continue
@@ -475,6 +514,25 @@ def collapse(items: list, kind: str = "job") -> list:
         out.append(best)
     if len(out) < len(items):
         log.info("Merged %d duplicate %s listings within this run", len(items) - len(out), kind)
+    return out
+
+
+def collapse_listings(listings: list[Listing]) -> list[Listing]:
+    """Remembered listings with duplicates merged (the store holds a few from before the
+    looser rules): the earliest sighting is kept, with the other cities in also_in."""
+    out: list[Listing] = []
+    by_company: dict[str, list[int]] = {}
+    for rec in sorted(listings, key=lambda r: r.first_shown or ""):
+        for i in by_company.get(rec.company_key, []):
+            keep = out[i]
+            if same_listing(rec, keep):
+                for loc in [rec.location, *rec.also_in]:
+                    if loc and location_key(loc) not in {location_key(x) for x in [keep.location, *keep.also_in]}:
+                        keep.also_in = [*keep.also_in, loc]
+                break
+        else:
+            by_company.setdefault(rec.company_key, []).append(len(out))
+            out.append(Listing(**{k: (list(v) if isinstance(v, list) else v) for k, v in vars(rec).items()}))
     return out
 
 

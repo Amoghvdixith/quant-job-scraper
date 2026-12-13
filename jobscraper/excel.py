@@ -50,7 +50,7 @@ STARTUP_COLUMNS = [
 def write_workbook(jobs: list[Job], new_keys: set[str], stats: dict, path: Path,
                    hackathons: list | None = None, new_hackathons: set[str] | None = None,
                    startups: list | None = None, new_startups: set[str] | None = None,
-                   repeats: int | None = None) -> Path:
+                   repeats: int | None = None, history: list | None = None) -> Path:
     """Only new listings are passed in (main.py leaves out everything shown in an earlier run)."""
     wb = Workbook()
     _jobs_sheet(wb.active, "Jobs", jobs, new_keys)
@@ -66,6 +66,8 @@ def write_workbook(jobs: list[Job], new_keys: set[str], stats: dict, path: Path,
     if startups is not None:
         _startups_sheet(wb.create_sheet("Startups & Boutiques"), startups, new_startups or set())
     _sponsor_finder_sheet(wb.create_sheet("Sponsor Finder"), jobs, new_keys, startups or [])
+    if history is not None:
+        _all_jobs_sheet(wb.create_sheet("All Jobs So Far"), jobs, new_keys, history)
     _summary_sheet(wb, jobs, new_keys, stats, hackathons, startups, repeats)
     if nothing_new:
         wb["Run Summary"].insert_rows(1)
@@ -97,7 +99,7 @@ def _jobs_sheet(ws, title: str, jobs: list[Job], new_keys: set[str]) -> None:
             job.title,
             job.company,
             job.target_firm,
-            job.location,
+            job.where,
             _focus_label(job),
             "Remote" if job.remote else "",
             job.posted,
@@ -136,6 +138,48 @@ def _jobs_sheet(ws, title: str, jobs: list[Job], new_keys: set[str]) -> None:
             ws.cell(row=row, column=col["Employer On Sponsor List"]).fill = YES_FILL
         if job.target_firm:
             ws.cell(row=row, column=col["On Your Target List"]).fill = YES_FILL
+    ws.freeze_panes = "A2"
+    ws.auto_filter.ref = ws.dimensions
+
+
+ALL_JOBS_COLUMNS = [("Status", 14), ("First Shown", 12), ("Job Title", 50), ("Company", 30), ("Location", 40),
+                    ("Posted", 11), ("Link", 10)]
+
+
+def _all_jobs_sheet(ws, jobs: list[Job], new_keys: set[str], history: list) -> None:
+    """Every job any email has shown, plus this run's new ones, each once: the same title at
+    the same company in one country appears once, with its other cities in Location."""
+    from .dedup import Listing, collapse_listings
+    ws.title = "All Jobs So Far"
+    ws.append([c for c, _ in ALL_JOBS_COLUMNS])
+    for i, (_, width) in enumerate(ALL_JOBS_COLUMNS, 1):
+        ws.column_dimensions[get_column_letter(i)].width = width
+        cell = ws.cell(row=1, column=i)
+        cell.font = Font(bold=True, color="FFFFFF")
+        cell.fill = HEADER_FILL
+    now = datetime.now(timezone.utc).replace(tzinfo=None).isoformat(timespec="seconds")
+    fresh = [Listing.of(j, "job", now) for j in jobs if j.key in new_keys]
+    old = collapse_listings([h for h in history if h.kind == "job"])
+    rows = [("NEW", r) for r in fresh] + [("Shown before", r) for r in
+                                           sorted(old, key=lambda r: r.first_shown or "", reverse=True)]
+    for status, r in rows:
+        where = r.location
+        if r.also_in:
+            where += " (also " + ", ".join(dict.fromkeys(o.split(",")[0].strip() for o in r.also_in)) + ")"
+        posted = None
+        try:
+            posted = date.fromisoformat(r.posted[:10]) if r.posted else None
+        except ValueError:
+            pass
+        ws.append([status, (r.first_shown or "")[:10], r.title, r.company, where, posted, "View" if r.url else ""])
+        row = ws.max_row
+        ws.cell(row=row, column=6).number_format = "yyyy-mm-dd"
+        if r.url:
+            link = r.url if r.url.startswith("http") else "https://" + r.url
+            ws.cell(row=row, column=7).hyperlink = link
+            ws.cell(row=row, column=7).font = Font(color="0563C1", underline="single")
+        if status == "NEW":
+            ws.cell(row=row, column=1).fill = NEW_FILL
     ws.freeze_panes = "A2"
     ws.auto_filter.ref = ws.dimensions
 
