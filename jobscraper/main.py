@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import logging
 import os
 import threading
@@ -362,9 +363,13 @@ def rule_broken(job: Job, cfg: dict, matcher: filters.RoleMatcher, registers: Sp
         return "asks for work experience"
     if job.qualification and cfg.get("exclude_professional_qualifications", True):
         return "asks for a professional qualification"
-    if job.sponsorship == "No":
-        return "no sponsorship"
-    sponsorship_problem = sponsorship_rule(job, cfg.get("sponsorship_filter", "posting_or_employer"), registers)
+    sponsorship_problem = "no sponsorship" if job.sponsorship == "No" else \
+        sponsorship_rule(job, cfg.get("sponsorship_filter", "posting_or_employer"), registers)
+    job.visa_route = ""
+    if sponsorship_problem and graduate_visa_ok(job, cfg):
+        # You can already work here on your Graduate visa: kept, marked, and listed after sponsors.
+        job.visa_route = GRADUATE_VISA_ONLY
+        sponsorship_problem = None
     if sponsorship_problem:
         return sponsorship_problem
     if job.sponsorship_evidence == "posting closed":
@@ -373,6 +378,22 @@ def rule_broken(job: Job, cfg: dict, matcher: filters.RoleMatcher, registers: Sp
     if (job.posted or date.fromisoformat(job.first_seen[:10])) < cutoff:
         return "older than the age limit"
     return None
+
+
+GRADUATE_VISA_ONLY = "Graduate visa only (no sponsorship offered)"
+# Postings no visa makes you eligible for: nationality, citizenship or security clearance.
+_NATIONALS_ONLY = re.compile(r"citizen|nationals?\b|nationality|security clearance|\bsc clearance|\bdv\b|"
+                             r"vetting|resident for|residency requirement", re.I)
+
+
+def graduate_visa_ok(job: Job, cfg: dict) -> bool:
+    """A job in a country where you hold a visa that lets you work without sponsorship
+    (config.yaml: work_visa_countries, e.g. the UK Graduate visa), unless the posting is
+    limited to nationals or needs security clearance."""
+    countries = cfg.get("work_visa_countries") or []
+    if not countries or filters.country_of_job(job.location) not in countries:
+        return False
+    return not _NATIONALS_ONLY.search(job.sponsorship_evidence or "")
 
 
 def sponsorship_rule(job: Job, mode: str, registers: SponsorRegisters) -> str | None:
@@ -564,7 +585,7 @@ def main() -> None:
         job.country_rank, job.country = filters.country_focus(job.location, cfg.get("country_focus"))
     # The UK first, then the other countries in config.yaml's country_focus, then the rest.
     current.sort(key=lambda j: (
-        j.key not in new_keys, j.country_rank, j.recruiter, j.sponsorship != "Yes",
+        j.key not in new_keys, j.country_rank, bool(j.visa_route), j.recruiter, j.sponsorship != "Yes",
         not j.employer_sponsor.startswith("Yes"), j.tier, -(j.posted or date.min).toordinal(),
     ))
 
