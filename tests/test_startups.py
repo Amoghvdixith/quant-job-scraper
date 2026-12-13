@@ -31,6 +31,12 @@ def test_graduate_fit():
     assert fit("Quant Researcher", "You have 5+ years of experience in systematic trading." + LONG) is None
     assert fit("Data Scientist", "Proven experience building credit models is required." + LONG) is None
     assert fit("Junior Quant", "3+ years of experience in Python." + LONG) is None
+    # Freshers only (config.yaml sets 0): any years, or experience asked even under a junior title.
+    assert st.graduate_fit("Data Analyst", "1+ years of experience with SQL." + LONG, 0) is None
+    assert fit("Junior Trader", "Experience in a trading environment is required." + LONG) is None
+    assert fit("Associate, Credit", "You have prior experience in leveraged finance." + LONG) is None
+    assert fit("Junior Trader", "Prior experience helpful, but new grads welcome." + LONG)[0] == "Graduate / junior role"
+    assert CFG["startups"]["max_years_experience"] == 0
 
 
 def test_role_area():
@@ -130,6 +136,9 @@ def test_sheet_and_email(tmp_path):
     ws = load_workbook(path)["Startups & Boutiques"]
     assert ws["A2"].value == "NEW" and ws["B2"].value == "Graduate Trader" and ws["D2"].value == "Startup"
     assert ws.cell(row=2, column=22).value == "Apply" and ws.cell(row=2, column=22).hyperlink.target == opp.url
+    tailor = ws.cell(row=2, column=23)
+    assert tailor.value == "Tailor CV" and tailor.hyperlink.target.startswith("https://claude.ai/new?q=%2Fcv-tailoring")
+    assert "Wintermute" in tailor.hyperlink.target
     msg = build_email([], set(), {}, path, "a@b.c", "a@b.c", startups=[opp], new_startups={opp.key})
     body = msg.get_body(("plain",)).get_content()
     assert "1 graduate roles at quant/fintech startups and boutique firms" in body and "NEW Graduate Trader | Wintermute" in body

@@ -62,6 +62,15 @@ class Opportunity:
     posted: date | None = None
     platform: str = ""
     first_seen: str = ""
+    description: str = ""           # the posting's text, for the Tailor CV link (not saved)
+
+    @property
+    def apply_link(self) -> str:
+        return self.url
+
+    def tailor_link(self, max_len: int = 2000) -> str:
+        """claude.ai link with a cv-tailoring request for this role typed in (see Job.tailor_link)."""
+        return Job._claude_link(self, "/cv-tailoring Use my cv-tailoring skill to tailor my CV to this job.", max_len)
 
     @property
     def key(self) -> str:
@@ -71,6 +80,7 @@ class Opportunity:
     def to_dict(self) -> dict:
         d = asdict(self)
         d["posted"] = self.posted.isoformat() if self.posted else None
+        d.pop("description", None)
         return d
 
 
@@ -99,6 +109,10 @@ def graduate_fit(title: str, description: str, max_years: int) -> tuple[str, str
     years = filters.years_required(description)
     if years is not None and years > max_years:
         return None
+    # A "Junior" or "Associate" title that still asks for work experience isn't for a fresher,
+    # unless the posting also says graduates are welcome.
+    if filters.experience_asked(description) and not _GRAD_WORDING.search(description or ""):
+        return None
     m = _GRAD_TITLE.search(title or "")
     if m:
         return "Graduate / junior role", m.group(0).strip()
@@ -107,7 +121,7 @@ def graduate_fit(title: str, description: str, max_years: int) -> tuple[str, str
         text = " ".join((description or "").split())
         i = text.lower().find(" ".join(m.group(0).split()).lower())
         return "Welcomes graduates", text[max(0, i - 50): i + len(m.group(0)) + 50].strip() if i >= 0 else m.group(0)
-    if years is None and not filters.experience_asked(description):
+    if years is None:
         if len(description or "") < 200:
             return "No experience asked (check the posting)", "description not available"
         return "No experience asked", ""
@@ -284,7 +298,7 @@ def judge(job: Job, startup: dict, site: dict, max_years: int, areas: dict, excl
         focus=startup.get("focus", ""), stage=startup.get("stage", ""), hq=startup.get("hq", ""), area=area,
         graduate_fit=fit[0], graduate_evidence=fit[1], years_required=filters.years_required(job.description),
         sponsorship=sponsor, sponsorship_evidence=evidence, remote=filters.is_remote(job.location, title),
-        posted=job.posted, platform=site["platform"].title(),
+        posted=job.posted, platform=site["platform"].title(), description=job.description or "",
     ), None
 
 

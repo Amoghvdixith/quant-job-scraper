@@ -330,7 +330,7 @@ _EXPERIENCE_ASKED = re.compile(
     r"|\b(?:experience|experienced)\s+(?:working\s+)?(?:in|within|as)\s+an?\s+(?:similar|comparable|equivalent)\s+role"
     r"|\b(?:you|candidates?|applicants?)\s+(?:will\s+|should\s+|must\s+)?(?:have|has|bring|possess)\s+"
     r"(?:\w+\s+){0,3}experience\s+(?:in|with|of|as|working)\b"
-    r"|\bexperience\s+(?:is\s+)?(?:required|essential|a\s+must|mandatory|necessary)\b",
+    r"|\bexperience\s+(?:[\w-]+\s+){0,6}?(?:is\s+|are\s+)?(?:required|essential|a\s+must|mandatory|necessary)\b",
     re.I,
 )
 # Not a request for experience: what the job offers, or experience a fresher already has.
