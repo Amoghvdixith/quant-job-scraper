@@ -27,7 +27,7 @@ FILE = ROOT / "data" / "workday_jobs.json"
 # between requests (GitHub's runs use careers.WORKDAY_GAP, 15 s).
 LOCAL_GAP = 4.0
 PAGES = 3           # up to 60 newest postings a site, stopping at the age limit
-MAX_DESCRIPTIONS = 150
+MAX_DESCRIPTIONS = 300   # a run finds ~150 matching postings; each ad is one request, 4 s apart
 
 
 def run() -> dict:

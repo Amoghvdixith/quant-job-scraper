@@ -41,6 +41,9 @@ so a small job on your computer reads them and hands them to the digest.
   Git Bash and Python for it in `C:\actions-runner\.env`, for example
   `PATH=C:\Program Files\Git\bin;C:\Program Files\Python314;...`, then restart the runner service.
   Python must be installed "for all users" (or somewhere that account can read).
+- Runner 2.339.0 on Windows fails at the "run as service" step of `config.cmd`
+  (https://github.com/actions/runner/issues/4929). The runner still registers; install the
+  service with the runner's own `bin\RunnerService.exe` (sc.exe create ... ) as an administrator.
 - Press **Run workflow** once. A second press waits for the first run to finish.
 
 - The computer must be switched on and awake at run times. If it is asleep or off, that run waits
