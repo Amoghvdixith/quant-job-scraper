@@ -43,7 +43,7 @@ STARTUP_COLUMNS = [
     ("Area", 20), ("Location", 30), ("Work Type", 11), ("Graduate Fit", 24), ("Why (posting's words)", 50),
     ("Years Exp. Asked", 15), ("Visa Sponsorship", 16), ("Employer On Sponsor List", 22),
     ("UK Sponsor Licence", 34), ("UK People Sponsored (CoS)", 46), ("US H-1B Approvals", 40), ("Posted", 11),
-    ("Days Old", 9), ("Found On", 16), ("Apply", 12),
+    ("Days Old", 9), ("Found On", 16), ("Apply", 12), ("Tailor CV", 12),
 ]
 
 
@@ -234,12 +234,14 @@ def _startups_sheet(ws, opps: list, new_keys: set[str]) -> None:
             "NEW" if is_new else "", o.title, o.company, o.firm_type, o.focus, o.stage, o.hq, o.area, o.location,
             "Remote" if o.remote else "On-site/Hybrid", o.graduate_fit, o.graduate_evidence,
             o.years_required, o.sponsorship, o.employer_sponsor, o.uk_licence, o.uk_sponsored, o.us_h1b, o.posted,
-            (today - o.posted).days if o.posted else None, o.platform, "Apply",
+            (today - o.posted).days if o.posted else None, o.platform, "Apply", "Tailor CV",
         ])
         row = ws.max_row
-        link = ws.cell(row=row, column=col["Apply"])
-        link.hyperlink = o.url
-        link.font = Font(color="0563C1", underline="single")
+        for name, url in (("Apply", o.url), ("Tailor CV", o.tailor_link() if hasattr(o, "tailor_link") else "")):
+            if url:
+                link = ws.cell(row=row, column=col[name])
+                link.hyperlink = url
+                link.font = Font(color="0563C1", underline="single")
         ws.cell(row=row, column=col["Posted"]).number_format = "yyyy-mm-dd"
         if is_new:
             ws.cell(row=row, column=1).fill = NEW_FILL
