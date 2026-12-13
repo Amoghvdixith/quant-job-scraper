@@ -175,6 +175,11 @@
   "institution": "Global Payments"
  },
  {
+  "platform": "greenhouse",
+  "id": "hamilton",
+  "institution": "Hamilton"
+ },
+ {
   "platform": "ashby",
   "id": "hargreaves-lansdown",
   "institution": "Hargreaves Lansdown"

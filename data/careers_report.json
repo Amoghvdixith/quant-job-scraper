@@ -1,9 +1,9 @@
 {
- "found": 97,
+ "found": 98,
  "by_platform": {
   "oracle": 1,
   "workday": 49,
-  "greenhouse": 29,
+  "greenhouse": 30,
   "lever": 6,
   "ashby": 9,
   "smartrecruiters": 3
@@ -200,7 +200,6 @@
   "Mitsui Sumitomo",
   "MS&AD",
   "Fidelis",
-  "Hamilton",
   "Legal & General America",
   "Aflac",
   "Unum",
