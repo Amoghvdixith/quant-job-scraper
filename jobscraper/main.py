@@ -602,7 +602,7 @@ def main() -> None:
 
     stamp = datetime.now(timezone.utc).replace(tzinfo=None).strftime("%Y-%m-%d_%H%M")
     path = write_workbook(current, new_keys, stats, ROOT / "out" / f"quant_jobs_{stamp}.xlsx",
-                          hacks, new_hacks, opps, new_opps, repeats)
+                          hacks, new_hacks, opps, new_opps, repeats, history=seen.listings)
     log.info("Wrote %s: %d jobs, %d new", path, len(current), len(new_keys))
 
     emailed = False

@@ -48,6 +48,15 @@ class Job:
     description_checked: bool = False
     first_seen: str = ""
     sources: list[str] = field(default_factory=list)
+    also_in: list[str] = field(default_factory=list)  # other cities the same job is listed in (dedup.collapse)
+
+    @property
+    def where(self) -> str:
+        """The location, with the other cities the same job is listed in."""
+        if not self.also_in:
+            return self.location
+        cities = [(o.split(",")[0].strip() or o) for o in self.also_in]
+        return f"{self.location} (also {', '.join(dict.fromkeys(cities))})"
 
     @property
     def key(self) -> str:
