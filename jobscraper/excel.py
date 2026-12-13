@@ -16,6 +16,7 @@ COLUMNS = [
     ("Visa Sponsorship", 16), ("Employer On Sponsor List", 22),
     ("UK Sponsor Licence", 34), ("UK People Sponsored (CoS)", 46), ("US H-1B Approvals", 40), ("Years Exp. Asked", 15), ("Experience Preferred", 22), ("Qualification Asked", 16),
     ("Apply Link", 60), ("Apply On", 18), ("Job Listing", 12), ("Tailor CV", 12), ("Apply With Claude", 14), ("Posted By", 18), ("Description Checked", 12), ("Sponsorship Evidence", 60),
+    ("Visa Route", 34),
 ]
 def _focus_label(job: Job) -> str:
     """'1 United Kingdom', '2 Germany'...: the group in config.yaml's country_focus (lower first)."""
@@ -118,6 +119,7 @@ def _jobs_sheet(ws, title: str, jobs: list[Job], new_keys: set[str]) -> None:
             "Recruitment agency" if job.recruiter else "Employer",
             "Yes" if job.description_checked else "No",
             job.sponsorship_evidence,
+            job.visa_route,
         ])
         row = ws.max_row
         for name, url in (("Apply Link", job.apply_link), ("Job Listing", job.url), ("Tailor CV", job.tailor_link()),

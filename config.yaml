@@ -214,6 +214,11 @@ exclude_professional_qualifications: true
 #   posting_only:        keep only postings that explicitly offer sponsorship
 #   lenient:             keep everything else too
 sponsorship_filter: posting_or_employer
+# Countries where you already hold a visa that lets you work without sponsorship (the UK Graduate
+# visa). Jobs there that don't sponsor are kept, marked "Graduate visa only" and listed after the
+# employers that sponsor. Postings for nationals only or needing security clearance are still dropped.
+# Remove the UK here when the Graduate visa runs out.
+work_visa_countries: [United Kingdom]
 
 # When the email should arrive (UK time, so it follows the clock change). Each run starts
 # run_lead_minutes earlier, because scraping takes 25-45 minutes and GitHub can queue a run for 20+.

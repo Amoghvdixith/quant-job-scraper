@@ -42,6 +42,7 @@ class Job:
     uk_latest: int | None = None  # CoS in the latest FOI year (-1 = 1 to 4); None = not in the figures
     target_firm: str = ""
     country: str = ""          # the country the location names, if recognised (filters.country_of_job)
+    visa_route: str = ""       # e.g. "Graduate visa only (...)": kept without sponsorship (main.graduate_visa_ok)
     country_rank: int = 9      # 1 = first group in config.yaml country_focus (the UK), 2 = next group...
     recruiter: bool = False
     description_checked: bool = False

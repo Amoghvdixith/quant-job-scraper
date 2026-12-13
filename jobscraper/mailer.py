@@ -40,7 +40,7 @@ def build_email(jobs: list[Job], new_keys: set[str], stats: dict, attachment: Pa
     gov = [j for j in jobs if j.government]
     gov_top = sorted(gov, key=lambda j: (j.key not in new_keys, -(j.posted or date.min).toordinal()))[:15]
     # The UK and the other focus countries first (config.yaml: country_focus), then sponsorship.
-    top = sorted(new_jobs, key=lambda j: (j.country_rank, j.sponsorship != "Yes",
+    top = sorted(new_jobs, key=lambda j: (j.country_rank, bool(j.visa_route), j.sponsorship != "Yes",
                                           not j.employer_sponsor.startswith("Yes"), j.tier))[:20]
     uk = sum(j.country == "United Kingdom" for j in new_jobs)
     focus = sum(1 < j.country_rank <= 2 for j in new_jobs)
@@ -139,6 +139,7 @@ def _table(jobs: list[Job]) -> str:
         f"<tr><td><a href='{html.escape(j.url)}'>{html.escape(j.title)}</a></td>"
         f"<td>{html.escape(j.company)}</td><td>{html.escape(j.location)}</td>"
         f"<td>{html.escape(j.sponsorship)}"
+        + (f"<br><small><b>{html.escape(j.visa_route)}</b></small>" if j.visa_route else "")
         + (f"<br><small>{html.escape(j.sponsor_summary)}</small>" if j.sponsor_summary else "")
         + f"</td><td>{j.posted or ''}</td>"
         f"<td><a href='{html.escape(j.apply_link)}'>Apply</a> ({html.escape(j.apply_on)})</td>"

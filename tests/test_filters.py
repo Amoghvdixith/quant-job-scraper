@@ -166,7 +166,7 @@ def test_rules_rechecked_on_saved_jobs():
         (dict(title="Market Risk Analyst II"), "too senior"),
         (dict(location="Mumbai, India"), "excluded country"),
         (dict(years_required=5), "asks for 5+ years"),
-        (dict(sponsorship="No"), "no sponsorship"),
+        (dict(sponsorship="No", location="New York, NY"), "no sponsorship"),
         (dict(qualification="CFA"), "asks for a professional qualification"),
         (dict(experience="proven experience"), "asks for work experience"),
         (dict(years_required=2), "asks for 2+ years"),
@@ -401,3 +401,30 @@ def test_uk_searched_every_run():
         indeed = [n for n, _ in tasks["Indeed"]]
         assert f"{role['title']} @ uk" in indeed
         assert any(n.endswith(f"@ {c}") for n in indeed for c in CFG["indeed_priority_countries"])
+
+
+
+def test_uk_graduate_visa_keeps_uk_jobs_without_sponsorship():
+    from jobscraper.main import rule_broken, GRADUATE_VISA_ONLY
+    from jobscraper.sponsor_registers import SponsorRegisters
+    regs = SponsorRegisters(data={"UK": ["barclays"], "US": ["x" * 6], "NL": []}, details={}, uk_cos={})
+    def job(**kw):
+        base = dict(source="LinkedIn", title="Graduate Market Risk Analyst", company="Tiny Fund", location="London, UK",
+                    url="u", posted=date.today(), first_seen=date.today().isoformat())
+        j = Job(**{**base, **kw})
+        j.employer_sponsor = regs.status(j.company, j.location)
+        return j
+    # Not a licensed sponsor, or says it can't sponsor: kept in the UK, marked.
+    for j in [job(), job(sponsorship="No", sponsorship_evidence="must have the right to work in the uk")]:
+        assert rule_broken(j, CFG, matcher, regs) is None
+        assert j.visa_route == GRADUATE_VISA_ONLY
+    # A licensed sponsor isn't marked.
+    j = job(company="Barclays")
+    assert rule_broken(j, CFG, matcher, regs) is None and j.visa_route == ""
+    # Nationals only or security clearance: no visa helps.
+    j = job(sponsorship="No", sponsorship_evidence="only consider british citizens with sc clearance")
+    assert rule_broken(j, CFG, matcher, regs) == "no sponsorship"
+    # Outside the UK the usual rules apply.
+    assert rule_broken(job(location="Dublin, Ireland"), CFG, matcher, regs) == "employer not on a sponsor list"
+    # Without the setting, as before.
+    assert rule_broken(job(), {**CFG, "work_visa_countries": []}, matcher, regs) == "employer not on a sponsor list"
