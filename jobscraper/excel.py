@@ -12,11 +12,18 @@ from .models import Job
 
 COLUMNS = [
     ("New", 7), ("Tier", 6), ("Category", 22), ("Matched Role", 30), ("Job Title", 45),
-    ("Company", 28), ("On Your Target List", 22), ("Location", 30), ("Work Type", 11), ("Posted", 11), ("Days Old", 9), ("Source", 18),
+    ("Company", 28), ("On Your Target List", 22), ("Location", 30), ("Country Focus", 18), ("Work Type", 11), ("Posted", 11), ("Days Old", 9), ("Source", 18),
     ("Visa Sponsorship", 16), ("Employer On Sponsor List", 22),
     ("UK Sponsor Licence", 34), ("UK People Sponsored (CoS)", 46), ("US H-1B Approvals", 40), ("Years Exp. Asked", 15), ("Experience Preferred", 22), ("Qualification Asked", 16),
     ("Apply Link", 60), ("Apply On", 18), ("Job Listing", 12), ("Tailor CV", 12), ("Apply With Claude", 14), ("Posted By", 18), ("Description Checked", 12), ("Sponsorship Evidence", 60),
 ]
+def _focus_label(job: Job) -> str:
+    """'1 United Kingdom', '2 Germany'...: the group in config.yaml's country_focus (lower first)."""
+    if job.country_rank < 9:
+        return f"{job.country_rank} {job.country}"
+    return job.country or ""
+
+
 HEADER_FILL = PatternFill("solid", fgColor="1F3864")
 NEW_FILL = PatternFill("solid", fgColor="E2EFDA")
 YES_FILL = PatternFill("solid", fgColor="C6EFCE")
@@ -90,6 +97,7 @@ def _jobs_sheet(ws, title: str, jobs: list[Job], new_keys: set[str]) -> None:
             job.company,
             job.target_firm,
             job.location,
+            _focus_label(job),
             "Remote" if job.remote else "",
             job.posted,
             (today - job.posted).days if job.posted else None,

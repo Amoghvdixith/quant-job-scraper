@@ -41,6 +41,8 @@ class Job:
     uk_town: str = ""        # where the UK sponsor is registered
     uk_latest: int | None = None  # CoS in the latest FOI year (-1 = 1 to 4); None = not in the figures
     target_firm: str = ""
+    country: str = ""          # the country the location names, if recognised (filters.country_of_job)
+    country_rank: int = 9      # 1 = first group in config.yaml country_focus (the UK), 2 = next group...
     recruiter: bool = False
     description_checked: bool = False
     first_seen: str = ""

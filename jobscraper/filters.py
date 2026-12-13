@@ -368,3 +368,50 @@ def experience_preferred(description: str) -> str:
 
 def is_remote(location: str, title: str = "") -> bool:
     return bool(re.search(r"\b(?:remote|work from home|wfh|anywhere)\b", f"{location} {title}", re.I))
+
+
+# Where a job is, for the country focus (config.yaml: country_focus). Cities are listed because
+# job sites often give only the city ("London Area", "Dublin 2").
+_COUNTRY_WORDS = {
+    "United Kingdom": r"united kingdom|\bu\.?k\.?\b|great britain|england|scotland|wales|northern ireland|london|"
+                      r"manchester|birmingham|edinburgh|glasgow|leeds|bristol|cardiff|belfast|reading|cambridge|"
+                      r"oxford|liverpool|sheffield|nottingham|newcastle|leicester|coventry|bournemouth|norwich|"
+                      r"chester|milton keynes|basingstoke|guildford|aberdeen|swindon",
+    "Ireland": r"ireland|dublin|cork|galway|limerick|kilkenny|waterford",
+    "Netherlands": r"netherlands|holland|amsterdam|rotterdam|utrecht|the hague|den haag|eindhoven|leiden|haarlem|amstelveen",
+    "Germany": r"germany|deutschland|frankfurt|berlin|munich|m[uü]nchen|hamburg|d[uü]sseldorf|cologne|k[oö]ln|"
+               r"stuttgart|bonn|wiesbaden|mainz|hannover|leipzig|nuremberg|n[uü]rnberg|eschborn",
+    "Luxembourg": r"luxembourg|luxemburg",
+    "Singapore": r"singapore",
+    "Hong Kong": r"hong kong|\bhksar\b",
+    "France": r"france|paris|la d[eé]fense|lyon",
+    "Belgium": r"belgium|belgique|brussels|bruxelles|antwerp",
+    "Switzerland": r"switzerland|schweiz|suisse|z[uü]rich|geneva|gen[eè]ve|basel|lugano|zug",
+    "Canada": r"canada|toronto|montr[eé]al|vancouver|calgary|ottawa",
+    "Australia": r"australia|sydney|melbourne|brisbane|perth|canberra",
+    "United States": r"united states|\busa\b|\bu\.s\.|new york|chicago|boston|san francisco|houston|dallas|charlotte|"
+                     r"jersey city|greenwich|stamford|miami|atlanta|philadelphia|seattle|los angeles|"
+                     r",\s*(?:ny|nj|ca|il|ma|tx|ct|fl|ga|pa|wa|nc|dc)\b",
+}
+# Checked in this order, so "Northern Ireland" is the UK, not Ireland.
+_COUNTRY_RES = [(name, re.compile(rf"(?:{words})", re.I)) for name, words in _COUNTRY_WORDS.items()]
+
+
+def country_of_job(location: str) -> str:
+    """The country a job's location names, from the countries in _COUNTRY_WORDS, or ""."""
+    for name, rx in _COUNTRY_RES:
+        if rx.search(location or ""):
+            return name
+    return ""
+
+
+def country_focus(location: str, focus: dict | None) -> tuple[int, str]:
+    """(rank, country) from config.yaml's country_focus: 1 for the first group, 2 for the second...
+    Countries in no group, or not recognised, get 9, after every group. Remote jobs count as the
+    country they name, if any."""
+    country = country_of_job(location)
+    groups = list((focus or {}).values())
+    for rank, names in enumerate(groups, start=1):
+        if country and country in names:
+            return rank, country
+    return 9, country

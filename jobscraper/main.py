@@ -89,6 +89,9 @@ def plan(cfg: dict, roles: list[dict], slot: int, workday_blocked: bool = False,
             return [(f"{role['title']} @ {loc}", lambda st, role=role, loc=loc: linkedin.search(role, cfg, st, loc))
                     for loc in locs for role in roles]
         tasks["LinkedIn"] = by_location(cfg.get("linkedin_locations", ["Worldwide"]))
+        # Countries where sponsorship is easiest after the UK (config.yaml: country_focus, group 2).
+        tasks["LinkedIn"] += by_location(rotate(
+            cfg.get("linkedin_priority_locations", []), cfg.get("linkedin_priority_locations_per_run", 1), slot))
         if cfg.get("linkedin_remote_search", True):
             tasks["LinkedIn"] += [
                 (f"{role['title']} @ remote", lambda st, role=role: linkedin.search_remote(role, cfg, st))
@@ -126,7 +129,10 @@ def plan(cfg: dict, roles: list[dict], slot: int, workday_blocked: bool = False,
         tasks["eFinancialCareers"] = [
             (role["title"], lambda st, role=role: efinancialcareers.search(role, cfg, st)) for role in roles]
     if "indeed" in sources:
-        countries = rotate(cfg.get("indeed_countries", ["uk"]), cfg.get("indeed_countries_per_run", 3), slot)
+        countries = list(cfg.get("indeed_fixed_countries", [])) + rotate(
+            cfg.get("indeed_priority_countries", []), 1, slot)
+        countries += [c for c in rotate(cfg.get("indeed_countries", ["uk"]), cfg.get("indeed_countries_per_run", 3), slot)
+                      if c not in countries]
         tasks["Indeed"] = [
             (f"{role['title']} @ {c}", lambda st, role=role, c=c: indeed.search(role, cfg, st, c))
             for c in countries for role in roles
@@ -554,9 +560,12 @@ def main() -> None:
     dropped["already shown in an earlier run"] = repeats
     log.info("%d new unique jobs; %d were duplicates of listings shown before", len(current), repeats)
     new_keys = {j.key for j in current}
+    for job in current:
+        job.country_rank, job.country = filters.country_focus(job.location, cfg.get("country_focus"))
+    # The UK first, then the other countries in config.yaml's country_focus, then the rest.
     current.sort(key=lambda j: (
-        j.key not in new_keys, j.recruiter, j.sponsorship != "Yes", not j.employer_sponsor.startswith("Yes"),
-        j.tier, -(j.posted or date.min).toordinal(),
+        j.key not in new_keys, j.country_rank, j.recruiter, j.sponsorship != "Yes",
+        not j.employer_sponsor.startswith("Yes"), j.tier, -(j.posted or date.min).toordinal(),
     ))
 
     if hacks is not None:

@@ -122,7 +122,7 @@ def test_excel_and_email(tmp_path):
     path = write_workbook(jobs, {jobs[0].key}, stats, tmp_path / "t.xlsx")
     ws = load_workbook(path)["Jobs"]
     assert ws["A2"].value == "NEW" and ws["E2"].value == "Market Risk Analyst"
-    assert ws["U2"].hyperlink.target == "https://x/1"
+    assert ws["V2"].hyperlink.target == "https://x/1"
     msg = build_email(jobs, {jobs[0].key}, stats, path, "a@gmail.com", "b@gmail.com")
     assert msg["To"] == "b@gmail.com"
     assert "1 new" in msg["Subject"]
@@ -226,9 +226,9 @@ def test_apply_links(tmp_path):
     assert job.apply_on == "Employer website" and easy.apply_on == "LinkedIn"
     path = write_workbook([job, easy], set(), {}, tmp_path / "a.xlsx")
     ws = load_workbook(path)["Jobs"]
-    assert ws["U2"].hyperlink.target == "https://barclays.example/apply" and ws["U2"].value == "https://barclays.example/apply"
-    assert ws["U3"].hyperlink.target == easy.url
-    assert ws["W2"].hyperlink.target == job.url
+    assert ws["V2"].hyperlink.target == "https://barclays.example/apply" and ws["V2"].value == "https://barclays.example/apply"
+    assert ws["V3"].hyperlink.target == easy.url
+    assert ws["X2"].hyperlink.target == job.url
     assert needs_reread({"url": "https://www.linkedin.com/jobs/view/1"})
     assert needs_reread({"url": "https://www.linkedin.com/jobs/view/1", "apply_url": ""})
     assert not needs_reread({"url": "https://www.linkedin.com/jobs/view/1", "apply_url": "", "easy_apply": True, "experience": "",
@@ -290,7 +290,7 @@ def test_experience_and_remote(tmp_path):
     other = Job("LinkedIn", "Risk Analyst", "Beta", "London", "https://x/2", posted=date.today(), sources=["LinkedIn"])
     path = write_workbook([job, other], {job.key}, {}, tmp_path / "r.xlsx")
     wb = load_workbook(path)
-    assert wb["Remote Jobs"].max_row == 2 and wb["Jobs"]["I2"].value == "Remote"
+    assert wb["Remote Jobs"].max_row == 2 and wb["Jobs"]["J2"].value == "Remote"
     msg = build_email([job, other], {job.key}, {}, path, "a@x", "b@x")
     assert "1 remote jobs" in msg.get_body(("plain",)).get_content()
 
@@ -374,3 +374,30 @@ def test_preferred_experience_is_kept_and_flagged():
     assert filters.experience_preferred(text) == "Prior work experience preferred"
     assert filters.experience_asked("Proven experience in market risk is required.") == "Proven experience"
     assert filters.experience_preferred("Proven experience in market risk is required.") == ""
+
+
+def test_country_focus():
+    focus = CFG["country_focus"]
+    assert filters.country_focus("London Area, United Kingdom", focus) == (1, "United Kingdom")
+    assert filters.country_focus("Belfast, Northern Ireland", focus) == (1, "United Kingdom")
+    assert filters.country_focus("Dublin 2, County Dublin", focus) == (2, "Ireland")
+    assert filters.country_focus("Frankfurt am Main, Hesse, Germany", focus) == (2, "Germany")
+    assert filters.country_focus("Amsterdam Area", focus) == (2, "Netherlands")
+    assert filters.country_focus("Singapore", focus) == (3, "Singapore")
+    assert filters.country_focus("New York, NY", focus) == (9, "United States")
+    assert filters.country_focus("Remote", focus) == (9, "")
+
+
+def test_uk_searched_every_run():
+    from jobscraper import main
+    cfg = {**CFG, "sources": ["linkedin", "indeed"], "linkedin_remote_search": False,
+           "linkedin_target_firms_per_run": 0}
+    role = ROLES[0]
+    for slot in range(4):
+        tasks = main.plan(cfg, [role], slot)
+        linkedin = [n for n, _ in tasks["LinkedIn"]]
+        assert f"{role['title']} @ United Kingdom" in linkedin
+        assert any(n.endswith(f"@ {c}") for n in linkedin for c in CFG["linkedin_priority_locations"])
+        indeed = [n for n, _ in tasks["Indeed"]]
+        assert f"{role['title']} @ uk" in indeed
+        assert any(n.endswith(f"@ {c}") for n in indeed for c in CFG["indeed_priority_countries"])
