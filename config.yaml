@@ -8,22 +8,33 @@ max_age_days: 5
 # at least Nov 2026). Add it back after upgrading python-jobspy and checking a dry run.
 sources: [linkedin, efinancialcareers, indeed, careers, government]
 
+# Countries to put first, for an Indian graduate on a UK Graduate visa. Group 1 is listed first
+# in the email and Excel file, then group 2, and so on; other countries come after.
+#   1: the UK: you can work there now on the Graduate visa, and switch to a Skilled Worker visa.
+#   2: EU finance hubs with clear routes for non-EU graduates (EU Blue Card in Germany and
+#      Luxembourg, Highly Skilled Migrant in the Netherlands, Critical Skills permit in Ireland).
+#   3: other places that sponsor graduates regularly.
+# The US is not in a group: the H-1B lottery and the new-petition fee make it hard for graduates.
+country_focus:
+  1: [United Kingdom]
+  2: [Ireland, Netherlands, Germany, Luxembourg]
+  3: [Singapore, Hong Kong, France, Belgium, Switzerland, Canada, Australia]
+
 # LinkedIn location filter. "Worldwide" covers every country; add specific
 # countries (e.g. "United Kingdom", "Singapore") to get more results there.
-linkedin_locations: [Worldwide]
+# The UK is searched on its own every run (Worldwide alone returns mostly US jobs).
+linkedin_locations: [Worldwide, United Kingdom]
+# Group 2 countries above, one each run in rotation, searched before the other rotating countries.
+linkedin_priority_locations: [Ireland, Netherlands, Germany, Luxembourg]
+linkedin_priority_locations_per_run: 1
 # Countries searched on top of Worldwide, a few per run in rotation
 # (Worldwide alone stops at ~1,000 results, mostly from the biggest markets).
 linkedin_rotating_locations:
-  - United Kingdom
   - United States
   - Singapore
   - Hong Kong SAR
-  - Ireland
-  - Germany
-  - Netherlands
   - Switzerland
   - France
-  - Luxembourg
   - Canada
   - Australia
   - Japan
@@ -48,7 +59,8 @@ linkedin_rotating_locations:
   - South Africa
   - Brazil
   - Mexico
-linkedin_locations_per_run: 2
+# One other country each run (was two): the UK and a group 2 country now take the other searches.
+linkedin_locations_per_run: 1
 # Each site gets at most this long per run. LinkedIn rate-limits heavy use, and without a
 # cap a run can overrun its email slot; the least important searches are the ones cut.
 # 50 since 21 Nov 2026: LinkedIn throttling cut up to 108 of ~208 searches at 40, and runs
@@ -72,12 +84,14 @@ linkedin_max_pages: 3
 # Google Jobs: one search per role title (not every keyword) to avoid being blocked.
 google_results_per_search: 20
 
-# Indeed: countries searched, a few per run in rotation (names as Indeed uses them).
-indeed_countries: [uk, usa, singapore, hong kong, ireland, germany, netherlands, switzerland,
-                   france, luxembourg, canada, australia, japan, poland, belgium, spain,
-                   italy, austria, sweden, denmark, norway, finland, portugal, czech republic,
-                   new zealand, south africa, malaysia, brazil, mexico]
-indeed_countries_per_run: 5
+# Indeed: the UK every run, one group 2 country each run, then a few others in rotation
+# (names as Indeed uses them).
+indeed_fixed_countries: [uk]
+indeed_priority_countries: [ireland, netherlands, germany, luxembourg]
+indeed_countries: [usa, singapore, hong kong, switzerland, france, canada, australia, belgium,
+                   japan, poland, spain, italy, austria, sweden, denmark, norway, finland, portugal,
+                   czech republic, new zealand, south africa, malaysia, brazil, mexico]
+indeed_countries_per_run: 3
 indeed_results_per_search: 30
 
 # eFinancialCareers: result pages per keyword.

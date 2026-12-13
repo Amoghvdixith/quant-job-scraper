@@ -39,10 +39,16 @@ def build_email(jobs: list[Job], new_keys: set[str], stats: dict, attachment: Pa
     interns_top = sorted(interns, key=lambda j: (j.key not in new_keys, -(j.posted or date.min).toordinal()))[:15]
     gov = [j for j in jobs if j.government]
     gov_top = sorted(gov, key=lambda j: (j.key not in new_keys, -(j.posted or date.min).toordinal()))[:15]
-    top = sorted(new_jobs, key=lambda j: (j.sponsorship != "Yes", not j.employer_sponsor.startswith("Yes"), j.tier))[:15]
+    # The UK and the other focus countries first (config.yaml: country_focus), then sponsorship.
+    top = sorted(new_jobs, key=lambda j: (j.country_rank, j.sponsorship != "Yes",
+                                          not j.employer_sponsor.startswith("Yes"), j.tier))[:20]
+    uk = sum(j.country == "United Kingdom" for j in new_jobs)
+    focus = sum(1 < j.country_rank <= 2 for j in new_jobs)
+    focus_line = f"{uk} in the UK and {focus} in Ireland, the Netherlands, Germany or Luxembourg, listed first."
     text = [
         f"{len(new_jobs)} new jobs since the last email (posted in the last {max_age_days} days). "
         "Jobs shown in an earlier email, or the same job on another site, are left out.",
+        focus_line,
         "The full list is in the attached Excel file.",
         f"Found this run: {source_line}.",
         "",
@@ -109,6 +115,7 @@ def build_email(jobs: list[Job], new_keys: set[str], stats: dict, attachment: Pa
     msg.add_alternative(
         f"<p><b>{len(new_jobs)}</b> new jobs since the last email (posted in the last {max_age_days} days). "
         "Jobs shown in an earlier email, or the same job on another site, are left out.</p>"
+        f"<p>{html.escape(focus_line)}</p>"
         f"<p>The full list is in the attached Excel file.</p>"
         f"{'<p>Top new jobs:</p>' if top else ''}{table}{remote_table}{grads_table}{interns_table}{gov_table}{hack_table}{startup_table}{health_html}"
         f"<p style='color:#666;font-size:12px'>Found this run: {html.escape(source_line)}.</p>"
