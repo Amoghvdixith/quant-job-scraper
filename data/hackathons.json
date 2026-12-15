@@ -288,6 +288,25 @@
      "url": "https://quantchallenges.com/challenges/2026-ubs-finance-challenge-qc-2856"
     }
    },
+   "https://quantchallenges.com/challenges/2027-imc-phd-fellowship-qc-3020": {
+    "checked": "2026-12-15",
+    "hackathon": {
+     "category": "Financial ML",
+     "dates": "",
+     "deadline": null,
+     "eligibility": "",
+     "eligibility_text": "Full-time STEM PhD students worldwide (CS, applied math, physics, statistics, engineering, AI/ML) with <=2 years left as of May 2027, available for a 2028 IMC internship, and no competing 2027\u20132028 industry fellowship",
+     "first_seen": "",
+     "format": "See official rules",
+     "organiser": "IMC Trading",
+     "prize": "",
+     "quant_link": "",
+     "source": "Quant Challenges",
+     "status": "Applications open \u00b7 Accepting entries",
+     "title": "2027 IMC PhD Fellowship",
+     "url": "https://quantchallenges.com/challenges/2027-imc-phd-fellowship-qc-3020"
+    }
+   },
    "https://quantchallenges.com/challenges/2027-stevens-high-frequency-trading-competition-qc-2951": {
     "checked": "2026-12-13",
     "hackathon": {
@@ -552,6 +571,25 @@
      "status": "Open \u00b7 Accepting entries",
      "title": "AI4Finance Open Trading Challenge",
      "url": "https://quantchallenges.com/challenges/ai4finance-open-trading-challenge-qc-2714"
+    }
+   },
+   "https://quantchallenges.com/challenges/akuna-capital-trading-sneak-peek-program-2027-qc-3022": {
+    "checked": "2026-12-15",
+    "hackathon": {
+     "category": "Trading systems",
+     "dates": "",
+     "deadline": null,
+     "eligibility": "",
+     "eligibility_text": "BS/MS/PhD students graduating Dec 2027 \u2013 Jul 2028 in math, statistics, CS, engineering, economics, or actuarial science able to attend in Chicago (apply to one session per season)",
+     "first_seen": "",
+     "format": "In person",
+     "organiser": "Akuna Capital",
+     "prize": "",
+     "quant_link": "",
+     "source": "Quant Challenges",
+     "status": "Applications open \u00b7 Accepting entries",
+     "title": "Akuna Capital Trading Sneak Peek Program 2027",
+     "url": "https://quantchallenges.com/challenges/akuna-capital-trading-sneak-peek-program-2027-qc-3022"
     }
    },
    "https://quantchallenges.com/challenges/algo-trading-2026-iit-jammu-qc-2785": {
@@ -1426,6 +1464,25 @@
      "status": "Applications open \u00b7 Accepting entries",
      "title": "Discover Citadel & Citadel Securities 2027",
      "url": "https://quantchallenges.com/challenges/discover-citadel-and-citadel-securities-2027-qc-2974"
+    }
+   },
+   "https://quantchallenges.com/challenges/discover-drw-trading-2027-chicago-singapore-and-london-qc-3021": {
+    "checked": "2026-12-15",
+    "hackathon": {
+     "category": "Trading systems",
+     "dates": "",
+     "deadline": null,
+     "eligibility": "",
+     "eligibility_text": "Students graduating Dec 2028 \u2013 Jun 2029 in math, statistics, physics, CS, economics, or engineering at US, APAC, or UK/European universities; no prior finance knowledge required",
+     "first_seen": "",
+     "format": "In person",
+     "organiser": "DRW",
+     "prize": "",
+     "quant_link": "",
+     "source": "Quant Challenges",
+     "status": "Applications open \u00b7 Accepting entries",
+     "title": "Discover DRW Trading 2027 (Chicago, Singapore & London)",
+     "url": "https://quantchallenges.com/challenges/discover-drw-trading-2027-chicago-singapore-and-london-qc-3021"
     }
    },
    "https://quantchallenges.com/challenges/drw-crypto-market-prediction-qc-2726": {
@@ -3730,6 +3787,7 @@
   }
  },
  "first_seen": {
+  "2027imcphdfellowship": "2026-12-15T16:45:54",
   "acalanesdatafesthostedbybridgegood": "2026-11-21T22:45:41",
   "acodemicxkeebsforwaterglobalsdghackathon": "2026-11-24T16:45:57",
   "adialabstructuralbreakchallengerealtimeedition": "2026-11-23T04:48:29",
