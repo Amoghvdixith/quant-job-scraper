@@ -768,6 +768,25 @@
      "url": "https://quantchallenges.com/challenges/american-express-default-prediction-qc-2796"
     }
    },
+   "https://quantchallenges.com/challenges/aqr-discovery-early-engagement-program-2027-qc-3024": {
+    "checked": "2026-12-16",
+    "hackathon": {
+     "category": "Alpha research",
+     "dates": "",
+     "deadline": null,
+     "eligibility": "",
+     "eligibility_text": "Undergraduate sophomores graduating December 2028 or Spring 2029 in a quantitative field (Finance, Economics, CS, Math, Engineering)",
+     "first_seen": "",
+     "format": "In person",
+     "organiser": "AQR Capital Management",
+     "prize": "$25K",
+     "quant_link": "",
+     "source": "Quant Challenges",
+     "status": "Applications open \u00b7 Accepting entries",
+     "title": "AQR Discovery \u2014 Early Engagement Program (2027)",
+     "url": "https://quantchallenges.com/challenges/aqr-discovery-early-engagement-program-2027-qc-3024"
+    }
+   },
    "https://quantchallenges.com/challenges/arbitrage-arena-2026-qc-2770": {
     "checked": "2026-12-14",
     "hackathon": {
@@ -1908,6 +1927,25 @@
      "url": "https://quantchallenges.com/challenges/global-quant-trading-challenge-qc-2818"
     }
    },
+   "https://quantchallenges.com/challenges/growic-prediction-markets-hackathon-qc-3023": {
+    "checked": "2026-12-16",
+    "hackathon": {
+     "category": "Trading systems",
+     "dates": "",
+     "deadline": null,
+     "eligibility": "",
+     "eligibility_text": "Open globally to solo builders and teams at any stage (idea, MVP, or revenue); rolling review; NYC meeting required for funding consideration",
+     "first_seen": "",
+     "format": "Hybrid",
+     "organiser": "growic",
+     "prize": "",
+     "quant_link": "",
+     "source": "Quant Challenges",
+     "status": "Applications open (rolling) \u00b7 Accepting entries",
+     "title": "growic Prediction Markets Hackathon",
+     "url": "https://quantchallenges.com/challenges/growic-prediction-markets-hackathon-qc-3023"
+    }
+   },
    "https://quantchallenges.com/challenges/grvt-age-of-ai-trading-qc-2853": {
     "checked": "2026-11-24",
     "hackathon": {
@@ -2742,6 +2780,25 @@
      "status": "Registration open \u00b7 Entries closed \u00b7 check next cycle",
      "title": "Point72 Academy National Case Competition 2026 \u2014 US",
      "url": "https://quantchallenges.com/challenges/point72-academy-national-case-competition-2026-us-qc-2946"
+    }
+   },
+   "https://quantchallenges.com/challenges/point72-data-research-fellowship-market-intelligence-qc-3025": {
+    "checked": "2026-12-16",
+    "hackathon": {
+     "category": "Alpha research",
+     "dates": "",
+     "deadline": null,
+     "eligibility": "",
+     "eligibility_text": "Undergraduate degree conferred in 2025 or 2026 with SQL or Python coding proficiency and strong analytical skills",
+     "first_seen": "",
+     "format": "In person",
+     "organiser": "Point72",
+     "prize": "",
+     "quant_link": "",
+     "source": "Quant Challenges",
+     "status": "Applications open \u00b7 Accepting entries",
+     "title": "Point72 Data Research Fellowship (Market Intelligence)",
+     "url": "https://quantchallenges.com/challenges/point72-data-research-fellowship-market-intelligence-qc-3025"
     }
    },
    "https://quantchallenges.com/challenges/predictoor-data-farming-qc-2845": {
@@ -3805,6 +3862,7 @@
   "algoconnectquantathon2026": "2026-11-23T04:48:29",
   "algogeneglobalalgochallenge": "2026-11-11T23:07:39",
   "alphanovabiweeklyseason1": "2026-11-11T23:07:39",
+  "aqrdiscoveryearlyengagementprogram2027": "2026-12-16T16:45:54",
   "atmagentstrustmoneyagenticpaymentshackathontoronto20": "2026-12-02T22:45:47",
   "catalyst2027thealgotradingchallenge": "2026-11-26T16:45:51",
   "challengedataqrtpredictingassetallocationperformance": "2026-11-29T04:47:22",
@@ -3834,6 +3892,7 @@
   "globalquanttradingchallenge": "2026-11-11T23:07:39",
   "gresearchcanberraquantchallenge2026": "2026-11-25T16:45:45",
   "gresearchmelbournequantchallenge2026": "2026-11-25T16:45:45",
+  "growicpredictionmarketshackathon": "2026-12-16T16:45:54",
   "hackout2027": "2026-11-11T23:07:39",
   "ibmqiskithackathonbangladesh": "2026-11-11T23:07:39",
   "imc2027launchpadquanttradingprogram": "2026-12-11T16:45:51",
@@ -3849,6 +3908,7 @@
   "numeraicrypto": "2026-11-11T23:07:39",
   "numeraisignals": "2026-11-11T23:07:39",
   "numeraitournament": "2026-11-11T23:07:39",
+  "point72dataresearchfellowshipmarketintelligence": "2026-12-16T16:45:54",
   "prizefightaiagenttradingcompetition": "2026-11-11T23:07:39",
   "qrtdatachallengeassetallocationperformanceforecasting": "2026-11-11T23:07:39",
   "quantpediaawards2027": "2026-11-23T04:48:29",
