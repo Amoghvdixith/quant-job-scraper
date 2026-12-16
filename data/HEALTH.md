@@ -2,13 +2,13 @@
 
 Written by the problem solver (`jobscraper/healer.py`) at the end of every run. Sync this file into the Performance Analizer Claude project to track it there.
 
-Last run: 2026-12-16T17:42:26+00:00
+Last run: 2026-12-16T23:48:53+00:00
 
 ## Status
 
 0 problem(s) need a look, 1 handled automatically.
 
-Jobs in email: 32, new: 32, raw results: 14600, emailed: True.
+Jobs in email: 21, new: 21, raw results: 13827, emailed: True.
 
 ## Needs a look
 
@@ -25,17 +25,17 @@ Jobs in email: 32, new: 32, raw results: 14600, emailed: True.
 
 ## Jobs found per source, last runs (oldest first)
 
-| Source | 12-14 11:44 | 12-14 17:47 | 12-14 23:42 | 12-15 05:40 | 12-15 11:45 | 12-15 17:44 | 12-15 23:42 | 12-16 05:42 | 12-16 11:39 | 12-16 17:42 |
+| Source | 12-14 17:47 | 12-14 23:42 | 12-15 05:40 | 12-15 11:45 | 12-15 17:44 | 12-15 23:42 | 12-16 05:42 | 12-16 11:39 | 12-16 17:42 | 12-16 23:48 |
 |---|---|---|---|---|---|---|---|---|---|---|
-| Careers sites | 4318 (51 err) | 4434 (2 err) | 4315 (49 err) | 4355 (47 err) | 4308 (49 err) | 4438 | 4302 (49 err) | 4304 (48 err) | 4312 (47 err) | 4409 |
-| Indeed | 148 | 94 | 94 | 85 | 105 | 98 | 368 | 179 | 137 | 102 |
-| LinkedIn | 2633 (13 err) | 2285 (12 err) | 2753 (9 err) | 2326 (13 err) | 1798 (18 err) | 1747 (13 err) | 4708 (5 err) | 1967 (12 err) | 1573 (20 err) | 2271 (15 err) |
-| NHS Jobs | 3417 | 3509 | 3513 | 3384 | 3456 | 3537 | 3536 | 3303 | 3384 | 3560 |
-| eFinancialCareers | 4251 | 4270 | 4267 | 4276 | 4276 | 4263 | 4266 | 4280 | 4261 | 4258 |
+| Careers sites | 4434 (2 err) | 4315 (49 err) | 4355 (47 err) | 4308 (49 err) | 4438 | 4302 (49 err) | 4304 (48 err) | 4312 (47 err) | 4409 | 4194 (1 err) |
+| Indeed | 94 | 94 | 85 | 105 | 98 | 368 | 179 | 137 | 102 | 100 |
+| LinkedIn | 2285 (12 err) | 2753 (9 err) | 2326 (13 err) | 1798 (18 err) | 1747 (13 err) | 4708 (5 err) | 1967 (12 err) | 1573 (20 err) | 2271 (15 err) | 1697 (18 err) |
+| NHS Jobs | 3509 | 3513 | 3384 | 3456 | 3537 | 3536 | 3303 | 3384 | 3560 | 3570 |
+| eFinancialCareers | 4270 | 4267 | 4276 | 4276 | 4263 | 4266 | 4280 | 4261 | 4258 | 4266 |
 
 ## Most frequent problems, last 40 runs
 
-- Careers sites: 35 run(s)
+- Careers sites: 34 run(s)
 - Indeed: 4 run(s)
 - Careers sites | Bain Capital: 1 run(s)
 - Careers sites | MetLife: 1 run(s)

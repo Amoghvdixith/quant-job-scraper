@@ -12,45 +12,6 @@
    "sources": {
     "Careers sites": {
      "errors": 51,
-     "found": 4354
-    },
-    "Indeed": {
-     "errors": 0,
-     "found": 28
-    },
-    "LinkedIn": {
-     "errors": 17,
-     "found": 1615
-    },
-    "NHS Jobs": {
-     "errors": 0,
-     "found": 3622
-    },
-    "eFinancialCareers": {
-     "errors": 0,
-     "found": 4243
-    }
-   },
-   "summary": {
-    "emailed": true,
-    "jobs_in_email": 1,
-    "new_jobs": 1,
-    "raw_results": 13862
-   },
-   "utc": "2026-12-06T23:37:50+00:00"
-  },
-  {
-   "events": [
-    {
-     "action": "not counted towards resting them; they are tried again next run",
-     "area": "Careers sites",
-     "kind": "problem",
-     "what": "51 sites failed in the same run (likely an outage or block at their hosting platform)"
-    }
-   ],
-   "sources": {
-    "Careers sites": {
-     "errors": 51,
      "found": 4339
     },
     "Indeed": {
@@ -1611,6 +1572,45 @@
     "raw_results": 14600
    },
    "utc": "2026-12-16T17:42:26+00:00"
+  },
+  {
+   "events": [
+    {
+     "action": "skipped this run; each is retried when its rest ends",
+     "area": "Careers sites",
+     "kind": "fixed",
+     "what": "2 sites are resting after repeated failures"
+    }
+   ],
+   "sources": {
+    "Careers sites": {
+     "errors": 1,
+     "found": 4194
+    },
+    "Indeed": {
+     "errors": 0,
+     "found": 100
+    },
+    "LinkedIn": {
+     "errors": 18,
+     "found": 1697
+    },
+    "NHS Jobs": {
+     "errors": 0,
+     "found": 3570
+    },
+    "eFinancialCareers": {
+     "errors": 0,
+     "found": 4266
+    }
+   },
+   "summary": {
+    "emailed": true,
+    "jobs_in_email": 21,
+    "new_jobs": 21,
+    "raw_results": 13827
+   },
+   "utc": "2026-12-16T23:48:53+00:00"
   }
  ],
  "sites": {
@@ -1692,6 +1692,10 @@
   },
   "Invesco": {
    "last_error": "HTTPError: 429 Too Many Requests: Workday is refusing this run (https://invesco.wd1.myworkdayjobs.com not tried)"
+  },
+  "JPMorgan Chase": {
+   "failed_runs": 1,
+   "last_error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)"
   },
   "Julius Baer": {
    "last_error": "HTTPError: 429 Too Many Requests: Workday is refusing this run (https://juliusbaer.wd3.myworkdayjobs.com not tried)"
