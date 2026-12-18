@@ -2820,6 +2820,25 @@
      "url": "https://quantchallenges.com/challenges/predictoor-data-farming-qc-2845"
     }
    },
+   "https://quantchallenges.com/challenges/priors-year-end-competition-25-000-student-trading-competition-qc-3029": {
+    "checked": "2026-12-18",
+    "hackathon": {
+     "category": "Trading systems",
+     "dates": "",
+     "deadline": null,
+     "eligibility": "",
+     "eligibility_text": "College students worldwide with a verified university email; minimum 15 lots traded across 3+ counterparties and 2+ days to qualify",
+     "first_seen": "",
+     "format": "Online",
+     "organiser": "Priors",
+     "prize": "",
+     "quant_link": "",
+     "source": "Quant Challenges",
+     "status": "Registration open \u00b7 Accepting entries",
+     "title": "Priors Year-End Competition: \u20b925,000 Student Trading Competition",
+     "url": "https://quantchallenges.com/challenges/priors-year-end-competition-25-000-student-trading-competition-qc-3029"
+    }
+   },
    "https://quantchallenges.com/challenges/prizefight-ai-agent-trading-competition-qc-2895": {
     "checked": "2026-12-17",
     "hackathon": {
@@ -3255,6 +3274,25 @@
      "status": "Entries closed \u00b7 Entries closed \u00b7 check next cycle",
      "title": "Stevens High Frequency Trading Competition 2026",
      "url": "https://quantchallenges.com/challenges/stevens-high-frequency-trading-competition-2026-qc-2715"
+    }
+   },
+   "https://quantchallenges.com/challenges/stock-and-roll-the-national-market-simulation-iim-kozhikode-qc-3030": {
+    "checked": "2026-12-18",
+    "hackathon": {
+     "category": "Trading systems",
+     "dates": "",
+     "deadline": null,
+     "eligibility": "",
+     "eligibility_text": "UG and PG students from any recognized college or university in India across all disciplines",
+     "first_seen": "",
+     "format": "Hybrid",
+     "organiser": "STACK, IIM Kozhikode (Kochi Campus)",
+     "prize": "",
+     "quant_link": "",
+     "source": "Quant Challenges",
+     "status": "Registration open \u00b7 Accepting entries",
+     "title": "Stock & Roll: The National Market Simulation (IIM Kozhikode)",
+     "url": "https://quantchallenges.com/challenges/stock-and-roll-the-national-market-simulation-iim-kozhikode-qc-3030"
     }
    },
    "https://quantchallenges.com/challenges/stocks-return-prediction-v3-qc-2814": {

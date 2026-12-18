@@ -7,51 +7,6 @@
      "area": "Careers sites",
      "kind": "problem",
      "what": "51 sites failed in the same run (likely an outage or block at their hosting platform)"
-    },
-    {
-     "action": "likely blocked or the site changed its page layout; the run carried on with the other sources. If it repeats next run, its scraper in jobscraper/sources needs a fix",
-     "area": "Indeed",
-     "kind": "problem",
-     "what": "found 8 jobs; it usually finds about 85"
-    }
-   ],
-   "sources": {
-    "Careers sites": {
-     "errors": 51,
-     "found": 4357
-    },
-    "Indeed": {
-     "errors": 0,
-     "found": 8
-    },
-    "LinkedIn": {
-     "errors": 19,
-     "found": 1938
-    },
-    "NHS Jobs": {
-     "errors": 0,
-     "found": 3599
-    },
-    "eFinancialCareers": {
-     "errors": 0,
-     "found": 4288
-    }
-   },
-   "summary": {
-    "emailed": true,
-    "jobs_in_email": 6,
-    "new_jobs": 6,
-    "raw_results": 14190
-   },
-   "utc": "2026-12-08T23:39:23+00:00"
-  },
-  {
-   "events": [
-    {
-     "action": "not counted towards resting them; they are tried again next run",
-     "area": "Careers sites",
-     "kind": "problem",
-     "what": "51 sites failed in the same run (likely an outage or block at their hosting platform)"
     }
    ],
    "sources": {
@@ -1616,6 +1571,45 @@
     "raw_results": 15747
    },
    "utc": "2026-12-18T17:45:37+00:00"
+  },
+  {
+   "events": [
+    {
+     "action": "skipped this run; each is retried when its rest ends",
+     "area": "Careers sites",
+     "kind": "fixed",
+     "what": "3 sites are resting after repeated failures"
+    }
+   ],
+   "sources": {
+    "Careers sites": {
+     "errors": 0,
+     "found": 4172
+    },
+    "Indeed": {
+     "errors": 0,
+     "found": 157
+    },
+    "LinkedIn": {
+     "errors": 3,
+     "found": 4075
+    },
+    "NHS Jobs": {
+     "errors": 0,
+     "found": 3686
+    },
+    "eFinancialCareers": {
+     "errors": 0,
+     "found": 4288
+    }
+   },
+   "summary": {
+    "emailed": true,
+    "jobs_in_email": 20,
+    "new_jobs": 20,
+    "raw_results": 16378
+   },
+   "utc": "2026-12-18T23:41:09+00:00"
   }
  ],
  "sites": {
