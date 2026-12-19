@@ -1889,6 +1889,25 @@
      "url": "https://quantchallenges.com/challenges/gemini-collegiate-quantitative-trading-competition-qc-2719"
     }
    },
+   "https://quantchallenges.com/challenges/global-ai-quantitative-trading-championship-gatc-season-1-qc-3031": {
+    "checked": "2026-12-19",
+    "hackathon": {
+     "category": "Trading systems",
+     "dates": "",
+     "deadline": null,
+     "eligibility": "",
+     "eligibility_text": "18+ globally in eligible jurisdictions; bind a live HK/US brokerage account (>= HK$1,000 equity) and execute AI-generated orders exclusively via TQX-CLI",
+     "first_seen": "",
+     "format": "Online",
+     "organiser": "GATL \u00d7 TQX.AI",
+     "prize": "$320K",
+     "quant_link": "",
+     "source": "Quant Challenges",
+     "status": "Rolling entry open \u00b7 Accepting entries",
+     "title": "Global AI Quantitative Trading Championship (GATC Season 1)",
+     "url": "https://quantchallenges.com/challenges/global-ai-quantitative-trading-championship-gatc-season-1-qc-3031"
+    }
+   },
    "https://quantchallenges.com/challenges/global-economics-purchasing-managers-indices-challenge-qc-2965": {
     "checked": "2026-12-17",
     "hackathon": {
@@ -3963,6 +3982,7 @@
   "econetenovatehackathon2026": "2026-12-02T10:45:42",
   "financialmodelingworldcup2026": "2026-11-11T23:07:39",
   "forgealphachallenge": "2026-11-11T23:07:39",
+  "globalaiquantitativetradingchampionshipgatcseason1": "2026-12-19T16:45:49",
   "globalfintechinnovationchallenge2026": "2026-12-06T10:45:37",
   "globalperceivedrawingchallenge": "2026-11-28T22:45:46",
   "globalquanttradingchallenge": "2026-11-11T23:07:39",
