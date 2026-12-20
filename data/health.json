@@ -6,45 +6,6 @@
      "action": "not counted towards resting them; they are tried again next run",
      "area": "Careers sites",
      "kind": "problem",
-     "what": "51 sites failed in the same run (likely an outage or block at their hosting platform)"
-    }
-   ],
-   "sources": {
-    "Careers sites": {
-     "errors": 51,
-     "found": 4339
-    },
-    "Indeed": {
-     "errors": 0,
-     "found": 429
-    },
-    "LinkedIn": {
-     "errors": 7,
-     "found": 2957
-    },
-    "NHS Jobs": {
-     "errors": 0,
-     "found": 3528
-    },
-    "eFinancialCareers": {
-     "errors": 0,
-     "found": 4243
-    }
-   },
-   "summary": {
-    "emailed": true,
-    "jobs_in_email": 21,
-    "new_jobs": 21,
-    "raw_results": 15496
-   },
-   "utc": "2026-12-10T23:43:12+00:00"
-  },
-  {
-   "events": [
-    {
-     "action": "not counted towards resting them; they are tried again next run",
-     "area": "Careers sites",
-     "kind": "problem",
      "what": "49 sites failed in the same run (likely an outage or block at their hosting platform)"
     }
    ],
@@ -1603,6 +1564,51 @@
     "raw_results": 18383
    },
    "utc": "2026-12-20T17:40:12+00:00"
+  },
+  {
+   "events": [
+    {
+     "action": "resting it until 2026-12-23, then it is tried again; if it keeps failing, check its entry in careers_sites_manual.yaml",
+     "area": "Careers sites | Bain Capital",
+     "kind": "problem",
+     "what": "failed on 3 runs in a row (last: HTTPError: 404 Client Error: Not Found for url: https://api.ashbyhq.com/posting-api/job-board/bain-capital)"
+    },
+    {
+     "action": "resting it until 2026-12-23, then it is tried again; if it keeps failing, check its entry in careers_sites_manual.yaml",
+     "area": "Careers sites | MetLife",
+     "kind": "problem",
+     "what": "failed on 3 runs in a row (last: HTTPError: 404 Client Error: Not Found for url: https://api.lever.co/v0/postings/metlife?mode=json)"
+    }
+   ],
+   "sources": {
+    "Careers sites": {
+     "errors": 2,
+     "found": 4371
+    },
+    "Indeed": {
+     "errors": 0,
+     "found": 115
+    },
+    "LinkedIn": {
+     "errors": 2,
+     "found": 5377
+    },
+    "NHS Jobs": {
+     "errors": 0,
+     "found": 3607
+    },
+    "eFinancialCareers": {
+     "errors": 0,
+     "found": 4340
+    }
+   },
+   "summary": {
+    "emailed": true,
+    "jobs_in_email": 7,
+    "new_jobs": 7,
+    "raw_results": 17810
+   },
+   "utc": "2026-12-20T23:40:55+00:00"
   }
  ],
  "sites": {
@@ -1621,9 +1627,9 @@
    "last_error": "HTTPError: 429 Too Many Requests: Workday is refusing this run (https://bmo.wd3.myworkdayjobs.com not tried)"
   },
   "Bain Capital": {
-   "failed_runs": 2,
+   "failed_runs": 0,
    "last_error": "HTTPError: 404 Client Error: Not Found for url: https://api.ashbyhq.com/posting-api/job-board/bain-capital",
-   "rest_until": "2026-12-20"
+   "rest_until": "2026-12-23"
   },
   "Barclays": {
    "last_error": "HTTPError: 429 Too Many Requests: Workday is refusing this run (https://barclays.wd3.myworkdayjobs.com not tried)"
@@ -1714,9 +1720,9 @@
    "last_error": "HTTPError: 429 Too Many Requests: Workday is refusing this run (https://mmc.wd1.myworkdayjobs.com not tried)"
   },
   "MetLife": {
-   "failed_runs": 2,
+   "failed_runs": 0,
    "last_error": "HTTPError: 404 Client Error: Not Found for url: https://api.lever.co/v0/postings/metlife?mode=json",
-   "rest_until": "2026-12-20"
+   "rest_until": "2026-12-23"
   },
   "Mizuho": {
    "last_error": "HTTPError: 429 Too Many Requests: Workday is refusing this run (https://mizuho.wd1.myworkdayjobs.com not tried)"
