@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import json
 import logging
+import sys
 import time
 from datetime import datetime, timezone
 from pathlib import Path
@@ -28,6 +29,31 @@ FILE = ROOT / "data" / "workday_jobs.json"
 LOCAL_GAP = 4.0
 PAGES = 3           # up to 60 newest postings a site, stopping at the age limit
 MAX_DESCRIPTIONS = 300   # a run finds ~150 matching postings; each ad is one request, 4 s apart
+
+
+# Windows SetThreadExecutionState flags: "keep the computer awake until told otherwise".
+_ES_CONTINUOUS = 0x80000000
+_ES_SYSTEM_REQUIRED = 0x00000001
+
+
+def keep_awake(on: bool) -> bool:
+    """Stops Windows from going to sleep while a run is in progress (on=False allows it again).
+
+    A run takes about 20 minutes. When the computer fell asleep part-way through, GitHub lost
+    touch with the runner and marked the run failed ("The self-hosted runner lost communication
+    with the server", 16 and 19 Dec 2026). This asks Windows to postpone idle sleep, the same way
+    a video player does; closing the lid or choosing Sleep still puts it to sleep. Does nothing
+    on macOS or Linux. Returns True when Windows accepted the request.
+    """
+    if sys.platform != "win32":
+        return False
+    try:
+        import ctypes
+        flags = _ES_CONTINUOUS | (_ES_SYSTEM_REQUIRED if on else 0)
+        return bool(ctypes.windll.kernel32.SetThreadExecutionState(flags))
+    except Exception as e:  # never stop a run over this
+        log.warning("Could not keep the computer awake: %s", e)
+        return False
 
 
 def run() -> dict:
@@ -70,5 +96,10 @@ def run() -> dict:
 if __name__ == "__main__":
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
     started = time.monotonic()
-    run()
+    if keep_awake(True):
+        log.info("Keeping the computer awake until the run ends")
+    try:
+        run()
+    finally:
+        keep_awake(False)
     log.info("Took %.0f s", time.monotonic() - started)

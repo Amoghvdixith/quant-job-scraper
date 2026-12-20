@@ -48,6 +48,13 @@ so a small job on your computer reads them and hands them to the digest.
 
 - The computer must be switched on and awake at run times. If it is asleep or off, that run waits
   and is replaced by the next one; the digest falls back to LinkedIn for those banks.
+- **Sleep during a run makes it fail.** If the computer sleeps part-way through the ~20 minute
+  run, GitHub loses touch with the runner and marks the run red ("The self-hosted runner lost
+  communication with the server"). The job now asks Windows not to idle-sleep while it runs, but
+  closing the lid or choosing Sleep still stops it. To avoid these red runs entirely, set
+  **Settings → System → Power → Sleep** to "Never" when plugged in, and in **Control Panel →
+  Power Options → Choose what closing the lid does**, set "When I close the lid" to "Do nothing"
+  for "Plugged in". A failed run does no harm: the next one replaces it.
 - Python packages go in a folder in your home directory (`.quant-job-scraper-venv`), not
   system-wide.
 - Workday is asked politely: one request every 4 seconds, at most 3 pages (60 postings) a site.

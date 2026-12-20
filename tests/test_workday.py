@@ -191,3 +191,23 @@ def test_workday_reads_more_pages_when_asked():
         assert s2.calls == 2   # stopped at the page where every posting was too old
     finally:
         careers.WORKDAY_GAP = old_gap
+
+
+def test_keep_awake_asks_windows_and_releases(monkeypatch):
+    import ctypes
+    import types
+    from jobscraper import workday_local
+    calls = []
+    fake = types.SimpleNamespace(kernel32=types.SimpleNamespace(
+        SetThreadExecutionState=lambda flags: calls.append(flags) or 1))
+    monkeypatch.setattr(workday_local.sys, "platform", "win32")
+    monkeypatch.setattr(ctypes, "windll", fake, raising=False)
+    assert workday_local.keep_awake(True) is True
+    assert workday_local.keep_awake(False) is True
+    assert calls == [0x80000001, 0x80000000]
+
+
+def test_keep_awake_does_nothing_off_windows(monkeypatch):
+    from jobscraper import workday_local
+    monkeypatch.setattr(workday_local.sys, "platform", "linux")
+    assert workday_local.keep_awake(True) is False
