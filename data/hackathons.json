@@ -131,6 +131,11 @@
     "page_text": "",
     "who": ""
    },
+   "https://nus-fintech-summit-2027.devpost.com/": {
+    "checked": "2026-12-20",
+    "page_text": "",
+    "who": ""
+   },
    "https://perceive-drawing-challenge.devpost.com/": {
     "checked": "2026-12-19",
     "page_text": "",
@@ -937,6 +942,25 @@
      "status": "Entries closed \u00b7 Entries closed \u00b7 check next cycle",
      "title": "BloFin WOW 2026 \u2014 AI Agent PK",
      "url": "https://quantchallenges.com/challenges/blofin-wow-2026-ai-agent-pk-qc-2926"
+    }
+   },
+   "https://quantchallenges.com/challenges/bnb-chain-privacy-hackathon-confidential-finance-and-defi-tracks-qc-3033": {
+    "checked": "2026-12-20",
+    "hackathon": {
+     "category": "Trading systems",
+     "dates": "",
+     "deadline": null,
+     "eligibility": "",
+     "eligibility_text": "Open online to Web3/DeFi builders; submit codebase, live app, X post, and video pitch by 15 Jan 2027 (23:59 UTC)",
+     "first_seen": "",
+     "format": "Online",
+     "organiser": "BNB Chain \u00d7 HackQuest",
+     "prize": "$9.5K",
+     "quant_link": "",
+     "source": "Quant Challenges",
+     "status": "Open \u00b7 closes 15 Jan \u00b7 Accepting entries",
+     "title": "BNB Chain Privacy Hackathon \u2014 Confidential Finance & DeFi Tracks",
+     "url": "https://quantchallenges.com/challenges/bnb-chain-privacy-hackathon-confidential-finance-and-defi-tracks-qc-3033"
     }
    },
    "https://quantchallenges.com/challenges/bnb-chain-x-yzi-labs-hack-series-bengaluru-qc-2756": {
@@ -2134,6 +2158,25 @@
      "status": "Entries closed \u00b7 Entries closed \u00b7 check next cycle",
      "title": "Hull Tactical - Market Prediction",
      "url": "https://quantchallenges.com/challenges/hull-tactical-market-prediction-qc-2725"
+    }
+   },
+   "https://quantchallenges.com/challenges/iicpc-global-codefest-2027-qc-3032": {
+    "checked": "2026-12-20",
+    "hackathon": {
+     "category": "Trading systems",
+     "dates": "",
+     "deadline": null,
+     "eligibility": "",
+     "eligibility_text": "Undergraduate, integrated master's, and master's students at accredited universities worldwide",
+     "first_seen": "",
+     "format": "Hybrid",
+     "organiser": "IICPC",
+     "prize": "",
+     "quant_link": "",
+     "source": "Quant Challenges",
+     "status": "Registration open \u00b7 Accepting entries",
+     "title": "IICPC Global CodeFest 2027",
+     "url": "https://quantchallenges.com/challenges/iicpc-global-codefest-2027-qc-3032"
     }
    },
    "https://quantchallenges.com/challenges/imc-2027-launchpad-quant-trading-program-qc-3015": {
@@ -3959,6 +4002,7 @@
   "alphanovabiweeklyseason1": "2026-11-11T23:07:39",
   "aqrdiscoveryearlyengagementprogram2027": "2026-12-16T16:45:54",
   "atmagentstrustmoneyagenticpaymentshackathontoronto20": "2026-12-02T22:45:47",
+  "bnbchainprivacyhackathonconfidentialfinancedefitracks": "2026-12-20T16:45:54",
   "catalyst2027thealgotradingchallenge": "2026-11-26T16:45:51",
   "challengedataqrtpredictingassetallocationperformance": "2026-11-29T04:47:22",
   "checkpoint1gamesforgood": "2026-11-11T23:07:39",

@@ -12,45 +12,6 @@
    "sources": {
     "Careers sites": {
      "errors": 51,
-     "found": 4334
-    },
-    "Indeed": {
-     "errors": 0,
-     "found": 52
-    },
-    "LinkedIn": {
-     "errors": 13,
-     "found": 2244
-    },
-    "NHS Jobs": {
-     "errors": 0,
-     "found": 3518
-    },
-    "eFinancialCareers": {
-     "errors": 0,
-     "found": 4240
-    }
-   },
-   "summary": {
-    "emailed": true,
-    "jobs_in_email": 12,
-    "new_jobs": 12,
-    "raw_results": 14388
-   },
-   "utc": "2026-12-10T17:44:12+00:00"
-  },
-  {
-   "events": [
-    {
-     "action": "not counted towards resting them; they are tried again next run",
-     "area": "Careers sites",
-     "kind": "problem",
-     "what": "51 sites failed in the same run (likely an outage or block at their hosting platform)"
-    }
-   ],
-   "sources": {
-    "Careers sites": {
-     "errors": 51,
      "found": 4339
     },
     "Indeed": {
@@ -1610,6 +1571,38 @@
     "raw_results": 16568
    },
    "utc": "2026-12-20T11:40:40+00:00"
+  },
+  {
+   "events": [],
+   "sources": {
+    "Careers sites": {
+     "errors": 2,
+     "found": 4374
+    },
+    "Indeed": {
+     "errors": 0,
+     "found": 124
+    },
+    "LinkedIn": {
+     "errors": 1,
+     "found": 5932
+    },
+    "NHS Jobs": {
+     "errors": 0,
+     "found": 3607
+    },
+    "eFinancialCareers": {
+     "errors": 0,
+     "found": 4346
+    }
+   },
+   "summary": {
+    "emailed": true,
+    "jobs_in_email": 11,
+    "new_jobs": 11,
+    "raw_results": 18383
+   },
+   "utc": "2026-12-20T17:40:12+00:00"
   }
  ],
  "sites": {
@@ -1628,7 +1621,7 @@
    "last_error": "HTTPError: 429 Too Many Requests: Workday is refusing this run (https://bmo.wd3.myworkdayjobs.com not tried)"
   },
   "Bain Capital": {
-   "failed_runs": 1,
+   "failed_runs": 2,
    "last_error": "HTTPError: 404 Client Error: Not Found for url: https://api.ashbyhq.com/posting-api/job-board/bain-capital",
    "rest_until": "2026-12-20"
   },
@@ -1721,7 +1714,7 @@
    "last_error": "HTTPError: 429 Too Many Requests: Workday is refusing this run (https://mmc.wd1.myworkdayjobs.com not tried)"
   },
   "MetLife": {
-   "failed_runs": 1,
+   "failed_runs": 2,
    "last_error": "HTTPError: 404 Client Error: Not Found for url: https://api.lever.co/v0/postings/metlife?mode=json",
    "rest_until": "2026-12-20"
   },
