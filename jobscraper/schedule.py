@@ -3,10 +3,16 @@
   python -m jobscraper.schedule due    prints "true" if no email has gone out for the latest slot
   python -m jobscraper.schedule wait   prints the seconds until the next run should start
                                        (at most MAX_WAIT_SECONDS)
+  python -m jobscraper.schedule kick   starts the digest workflow if an email is due and no
+                                       digest run is queued or running (needs GITHUB_TOKEN
+                                       and GITHUB_REPOSITORY; used by the Workday job on your PC)
 """
 from __future__ import annotations
 
+import json
+import os
 import sys
+import urllib.request
 from datetime import datetime, time, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -68,6 +74,38 @@ def _last_email() -> datetime | None:
         return None
 
 
+def _github(method: str, path: str, body: dict | None = None) -> dict:
+    req = urllib.request.Request(
+        f"https://api.github.com/repos/{os.environ['GITHUB_REPOSITORY']}/{path}",
+        data=json.dumps(body).encode() if body is not None else None, method=method,
+        headers={"Authorization": f"Bearer {os.environ['GITHUB_TOKEN']}",
+                 "Accept": "application/vnd.github+json"})
+    with urllib.request.urlopen(req, timeout=30) as r:
+        raw = r.read()
+    return json.loads(raw) if raw else {}
+
+
+def digest_active(api=_github) -> bool:
+    """True when a digest run is queued or running (its own timer will start the next one)."""
+    for status in ("in_progress", "queued"):
+        runs = api("GET", f"actions/workflows/scrape.yml/runs?status={status}&per_page=5")
+        if runs.get("total_count", 0):
+            return True
+    return False
+
+
+def kick(cfg: dict, now: datetime, last_email: datetime | None, api=_github) -> str:
+    """Restarts the digest chain when it has broken (a timer died and GitHub's hourly
+    schedule hasn't caught it, as on 21 Dec 2026 when the 12:00 email never went out)."""
+    if not is_due(cfg, now, last_email):
+        return "no email due"
+    if digest_active(api):
+        return "a digest run is already on its way"
+    api("POST", "actions/workflows/scrape.yml/dispatches",
+        {"ref": "main", "inputs": {"send_email": "true", "chained": "true"}})
+    return "email overdue, started the digest"
+
+
 def main() -> None:
     cfg = yaml.safe_load((ROOT / "config.yaml").read_text())
     now = datetime.now(timezone.utc)
@@ -75,6 +113,8 @@ def main() -> None:
         print("true" if is_due(cfg, now, _last_email()) else "false")
     elif sys.argv[1:] == ["wait"]:
         print(wait_seconds(cfg, now))
+    elif sys.argv[1:] == ["kick"]:
+        print(kick(cfg, now, _last_email()))
     else:
         sys.exit(__doc__)
 

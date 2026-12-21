@@ -99,11 +99,36 @@ jobs:
 
   # GitHub's own schedule skips many runs for this repo, so each run also starts the next
   # one itself: this job waits until the next slot in email_times, then triggers the
-  # workflow again. Only one timer runs at a time (a newer one replaces an older one);
-  # the hourly schedule above restarts the chain if it ever breaks.
+  # workflow again. Only one timer runs at a time (a chained run's timer replaces the one that
+  # started it); the hourly schedule above and the Workday job on your PC restart the chain
+  # if it ever breaks.
+  # A run started by the hourly schedule (or by hand) must not replace a timer that is already
+  # waiting: that cancelled every email run's timer ("cancelled" in the Actions list) and on
+  # 21 Dec handed the chain to a timer whose runner then died, so the 12:00 email never went
+  # out. This job checks first, outside the timer's concurrency group (joining that group is
+  # what cancels the older timer).
+  timer-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      waiting: ${{ steps.check.outputs.waiting }}
+    steps:
+      - id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          waiting=false
+          if [ "${{ inputs.chained }}" != "true" ]; then
+            n=$(gh api "repos/${{ github.repository }}/actions/workflows/scrape.yml/runs?status=in_progress&per_page=20" \
+                  --jq '[.workflow_runs[] | select(.id != ${{ github.run_id }})] | length')
+            [ "$n" -gt 0 ] && waiting=true
+          fi
+          echo "Another run's timer is waiting: $waiting"
+          echo "waiting=$waiting" >> "$GITHUB_OUTPUT"
+
   timer:
-    needs: scrape
-    if: always()
+    needs: [scrape, timer-check]
+    if: always() && needs.timer-check.outputs.waiting != 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 355
     concurrency:
