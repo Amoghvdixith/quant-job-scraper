@@ -59,3 +59,5 @@ so a small job on your computer reads them and hands them to the digest.
   system-wide.
 - Workday is asked politely: one request every 4 seconds, at most 3 pages (60 postings) a site.
 - To stop it, remove the runner under **Settings → Actions → Runners**.
+- After saving, the job also checks the email digest: if an email slot was missed and no digest
+  run is on its way, it starts one. This restarts the digest when GitHub drops its own runs.

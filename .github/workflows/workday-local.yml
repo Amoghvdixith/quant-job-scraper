@@ -17,6 +17,7 @@ on:
 
 permissions:
   contents: write
+  actions: write   # to start the digest when its chain of runs has broken
 
 concurrency:
   group: workday-local
@@ -65,3 +66,13 @@ jobs:
           done
           echo "::error::Could not save the Workday postings"
           exit 1
+
+      - name: Start the digest if an email is overdue
+        # GitHub's hourly backup schedule often skips for hours, so when a digest timer dies
+        # this restarts the chain. Does nothing while a digest run is queued or running.
+        if: always() && env.VPY != ''
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          git pull -q origin main || true
+          "$VPY" -m jobscraper.schedule kick || echo "::warning::Could not check the digest"
