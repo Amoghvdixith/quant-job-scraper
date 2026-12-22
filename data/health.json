@@ -16,45 +16,6 @@
     },
     "Indeed": {
      "errors": 0,
-     "found": 479
-    },
-    "LinkedIn": {
-     "errors": 13,
-     "found": 2289
-    },
-    "NHS Jobs": {
-     "errors": 0,
-     "found": 3616
-    },
-    "eFinancialCareers": {
-     "errors": 0,
-     "found": 4204
-    }
-   },
-   "summary": {
-    "emailed": true,
-    "jobs_in_email": 13,
-    "new_jobs": 13,
-    "raw_results": 14937
-   },
-   "utc": "2026-12-12T11:38:21+00:00"
-  },
-  {
-   "events": [
-    {
-     "action": "not counted towards resting them; they are tried again next run",
-     "area": "Careers sites",
-     "kind": "problem",
-     "what": "51 sites failed in the same run (likely an outage or block at their hosting platform)"
-    }
-   ],
-   "sources": {
-    "Careers sites": {
-     "errors": 51,
-     "found": 4349
-    },
-    "Indeed": {
-     "errors": 0,
      "found": 88
     },
     "LinkedIn": {
@@ -1627,6 +1588,51 @@
     "raw_results": 17547
    },
    "utc": "2026-12-22T11:43:46+00:00"
+  },
+  {
+   "events": [
+    {
+     "action": "not counted towards resting them; they are tried again next run",
+     "area": "Careers sites",
+     "kind": "problem",
+     "what": "49 sites failed in the same run (likely an outage or block at their hosting platform)"
+    },
+    {
+     "action": "skipped this run; each is retried when its rest ends",
+     "area": "Careers sites",
+     "kind": "fixed",
+     "what": "2 sites are resting after repeated failures"
+    }
+   ],
+   "sources": {
+    "Careers sites": {
+     "errors": 49,
+     "found": 4223
+    },
+    "Indeed": {
+     "errors": 0,
+     "found": 115
+    },
+    "LinkedIn": {
+     "errors": 2,
+     "found": 4881
+    },
+    "NHS Jobs": {
+     "errors": 0,
+     "found": 3602
+    },
+    "eFinancialCareers": {
+     "errors": 0,
+     "found": 4295
+    }
+   },
+   "summary": {
+    "emailed": true,
+    "jobs_in_email": 25,
+    "new_jobs": 25,
+    "raw_results": 17116
+   },
+   "utc": "2026-12-22T17:43:07+00:00"
   }
  ],
  "sites": {

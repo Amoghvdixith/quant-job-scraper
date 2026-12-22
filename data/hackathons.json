@@ -41,6 +41,11 @@
     "page_text": "",
     "who": ""
    },
+   "https://codestorm-karachi-hack-day.devpost.com/": {
+    "checked": "2026-12-22",
+    "page_text": "",
+    "who": ""
+   },
    "https://columbia-devfest-2027.devpost.com/": {
     "checked": "2026-12-22",
     "page_text": "",
@@ -964,7 +969,7 @@
     }
    },
    "https://quantchallenges.com/challenges/bnb-chain-x-yzi-labs-hack-series-bengaluru-qc-2756": {
-    "checked": "2026-12-18",
+    "checked": "2026-12-22",
     "hackathon": {
      "category": "Market forecasting",
      "dates": "",
@@ -974,7 +979,7 @@
      "first_seen": "",
      "format": "See official rules",
      "organiser": "BNB Chain / YZi Labs",
-     "prize": "$7.5K",
+     "prize": "$5K",
      "quant_link": "",
      "source": "Quant Challenges",
      "status": "Entries closed \u00b7 Entries closed \u00b7 check next cycle",
@@ -3871,7 +3876,7 @@
     }
    },
    "https://quantchallenges.com/challenges/waterloo-trading-competition-2026-qc-2728": {
-    "checked": "2026-12-18",
+    "checked": "2026-12-22",
     "hackathon": {
      "category": "Trading systems",
      "dates": "",
