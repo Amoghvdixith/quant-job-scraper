@@ -2,17 +2,17 @@
 
 Written by the problem solver (`jobscraper/healer.py`) at the end of every run. Sync this file into the Performance Analizer Claude project to track it there.
 
-Last run: 2026-12-21T23:40:12+00:00
+Last run: 2026-12-22T05:39:19+00:00
 
 ## Status
 
-1 problem(s) need a look, 1 handled automatically.
+0 problem(s) need a look, 1 handled automatically.
 
-Jobs in email: 20, new: 20, raw results: 16691, emailed: True.
+Jobs in email: 18, new: 18, raw results: 16484, emailed: True.
 
 ## Needs a look
 
-- **Careers sites**: 49 sites failed in the same run (likely an outage or block at their hosting platform). Not counted towards resting them; they are tried again next run.
+- Nothing.
 
 ## Fixed automatically
 
@@ -25,17 +25,17 @@ Jobs in email: 20, new: 20, raw results: 16691, emailed: True.
 
 ## Jobs found per source, last runs (oldest first)
 
-| Source | 12-19 11:44 | 12-19 17:39 | 12-19 23:40 | 12-20 05:41 | 12-20 11:40 | 12-20 17:40 | 12-20 23:40 | 12-21 05:39 | 12-21 17:48 | 12-21 23:40 |
+| Source | 12-19 17:39 | 12-19 23:40 | 12-20 05:41 | 12-20 11:40 | 12-20 17:40 | 12-20 23:40 | 12-21 05:39 | 12-21 17:48 | 12-21 23:40 | 12-22 05:39 |
 |---|---|---|---|---|---|---|---|---|---|---|
-| Careers sites | 4000 (49 err) | 4151 | 4150 | 4378 (2 err) | 4253 (50 err) | 4374 (2 err) | 4371 (2 err) | 4252 (47 err) | 4362 | 4211 (49 err) |
-| Indeed | 170 | 166 | 454 | 225 | 174 | 124 | 115 | 104 | 117 | 398 |
-| LinkedIn | 5539 (2 err) | 5259 (3 err) | 5458 (3 err) | 5668 (2 err) | 4214 (2 err) | 5932 (1 err) | 5377 (2 err) | 4012 (5 err) | 3367 (8 err) | 4129 (7 err) |
-| NHS Jobs | 3679 | 3680 | 3679 | 3610 | 3608 | 3607 | 3607 | 3420 | 3620 | 3624 |
-| eFinancialCareers | 4351 | 4370 | 4360 | 4356 | 4319 | 4346 | 4340 | 4350 | 4331 | 4329 |
+| Careers sites | 4151 | 4150 | 4378 (2 err) | 4253 (50 err) | 4374 (2 err) | 4371 (2 err) | 4252 (47 err) | 4362 | 4211 (49 err) | 4359 |
+| Indeed | 166 | 454 | 225 | 174 | 124 | 115 | 104 | 117 | 398 | 181 |
+| LinkedIn | 5259 (3 err) | 5458 (3 err) | 5668 (2 err) | 4214 (2 err) | 5932 (1 err) | 5377 (2 err) | 4012 (5 err) | 3367 (8 err) | 4129 (7 err) | 4175 (4 err) |
+| NHS Jobs | 3680 | 3679 | 3610 | 3608 | 3607 | 3607 | 3420 | 3620 | 3624 | 3430 |
+| eFinancialCareers | 4370 | 4360 | 4356 | 4319 | 4346 | 4340 | 4350 | 4331 | 4329 | 4339 |
 
 ## Most frequent problems, last 40 runs
 
-- Careers sites: 22 run(s)
+- Careers sites: 21 run(s)
 - Careers sites | Bain Capital: 3 run(s)
 - Careers sites | MetLife: 3 run(s)
 - Careers sites | JPMorgan Chase: 1 run(s)
