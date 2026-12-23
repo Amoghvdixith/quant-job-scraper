@@ -1,38 +1,6 @@
 {
  "runs": [
   {
-   "events": [],
-   "sources": {
-    "Careers sites": {
-     "errors": 2,
-     "found": 4488
-    },
-    "Indeed": {
-     "errors": 0,
-     "found": 134
-    },
-    "LinkedIn": {
-     "errors": 16,
-     "found": 1877
-    },
-    "NHS Jobs": {
-     "errors": 0,
-     "found": 3528
-    },
-    "eFinancialCareers": {
-     "errors": 0,
-     "found": 4238
-    }
-   },
-   "summary": {
-    "emailed": true,
-    "jobs_in_email": 17,
-    "new_jobs": 17,
-    "raw_results": 14265
-   },
-   "utc": "2026-12-13T17:47:35+00:00"
-  },
-  {
    "events": [
     {
      "action": "not counted towards resting them; they are tried again next run",
@@ -1646,6 +1614,38 @@
     "raw_results": 17074
    },
    "utc": "2026-12-23T17:42:35+00:00"
+  },
+  {
+   "events": [],
+   "sources": {
+    "Careers sites": {
+     "errors": 2,
+     "found": 4337
+    },
+    "Indeed": {
+     "errors": 0,
+     "found": 379
+    },
+    "LinkedIn": {
+     "errors": 8,
+     "found": 3334
+    },
+    "NHS Jobs": {
+     "errors": 0,
+     "found": 3615
+    },
+    "eFinancialCareers": {
+     "errors": 0,
+     "found": 4271
+    }
+   },
+   "summary": {
+    "emailed": true,
+    "jobs_in_email": 34,
+    "new_jobs": 34,
+    "raw_results": 15936
+   },
+   "utc": "2026-12-23T23:41:52+00:00"
   }
  ],
  "sites": {
@@ -1664,7 +1664,7 @@
    "last_error": "HTTPError: 429 Too Many Requests: Workday is refusing this run (https://bmo.wd3.myworkdayjobs.com not tried)"
   },
   "Bain Capital": {
-   "failed_runs": 0,
+   "failed_runs": 1,
    "last_error": "HTTPError: 404 Client Error: Not Found for url: https://api.ashbyhq.com/posting-api/job-board/bain-capital",
    "rest_until": "2026-12-23"
   },
@@ -1757,7 +1757,7 @@
    "last_error": "HTTPError: 429 Too Many Requests: Workday is refusing this run (https://mmc.wd1.myworkdayjobs.com not tried)"
   },
   "MetLife": {
-   "failed_runs": 0,
+   "failed_runs": 1,
    "last_error": "HTTPError: 404 Client Error: Not Found for url: https://api.lever.co/v0/postings/metlife?mode=json",
    "rest_until": "2026-12-23"
   },
