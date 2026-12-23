@@ -1,38 +1,6 @@
 {
  "runs": [
   {
-   "events": [],
-   "sources": {
-    "Careers sites": {
-     "errors": 2,
-     "found": 4501
-    },
-    "Indeed": {
-     "errors": 0,
-     "found": 124
-    },
-    "LinkedIn": {
-     "errors": 21,
-     "found": 1840
-    },
-    "NHS Jobs": {
-     "errors": 0,
-     "found": 3531
-    },
-    "eFinancialCareers": {
-     "errors": 0,
-     "found": 4210
-    }
-   },
-   "summary": {
-    "emailed": true,
-    "jobs_in_email": 101,
-    "new_jobs": 101,
-    "raw_results": 14206
-   },
-   "utc": "2026-12-13T05:48:04+00:00"
-  },
-  {
    "events": [
     {
      "action": "not counted towards resting them; they are tried again next run",
@@ -1639,9 +1607,54 @@
     "raw_results": 16799
    },
    "utc": "2026-12-23T05:39:23+00:00"
+  },
+  {
+   "events": [
+    {
+     "action": "not counted towards resting them; they are tried again next run",
+     "area": "Careers sites",
+     "kind": "problem",
+     "what": "51 sites failed in the same run (likely an outage or block at their hosting platform)"
+    }
+   ],
+   "sources": {
+    "Careers sites": {
+     "errors": 51,
+     "found": 4205
+    },
+    "Indeed": {
+     "errors": 0,
+     "found": 123
+    },
+    "LinkedIn": {
+     "errors": 1,
+     "found": 4974
+    },
+    "NHS Jobs": {
+     "errors": 0,
+     "found": 3532
+    },
+    "eFinancialCareers": {
+     "errors": 0,
+     "found": 4278
+    }
+   },
+   "summary": {
+    "emailed": true,
+    "jobs_in_email": 24,
+    "new_jobs": 24,
+    "raw_results": 17112
+   },
+   "utc": "2026-12-23T11:41:58+00:00"
   }
  ],
  "sites": {
+  "AIG": {
+   "last_error": "HTTPError: 429 Too Many Requests: Workday is refusing this run (https://aig.wd1.myworkdayjobs.com not tried)"
+  },
+  "Accenture": {
+   "last_error": "HTTPError: 429 Too Many Requests: Workday is refusing this run (https://accenture.wd103.myworkdayjobs.com not tried)"
+  },
   "Apollo Global Management": {
    "failed_runs": 0,
    "last_error": "HTTPError: 429 Too Many Requests: Workday is refusing this run (https://athene.wd5.myworkdayjobs.com not tried)",
