@@ -27,7 +27,7 @@
     "who": "Above legal age of majority in country of residence; Students only; Companies/professional organizations excluded from participation; All countries/territories, excluding; standard exceptions"
    },
    "https://atmhackathon.devpost.com/": {
-    "checked": "2026-12-20",
+    "checked": "2026-12-23",
     "page_text": "",
     "who": ""
    },
@@ -72,7 +72,7 @@
     "who": ""
    },
    "https://devwoc.devpost.com/": {
-    "checked": "2026-12-20",
+    "checked": "2026-12-23",
     "page_text": "",
     "who": ""
    },
@@ -102,7 +102,7 @@
     "who": "Ages 13+ only; Students only; Companies/professional organizations excluded from participation; All countries/territories, excluding; standard exceptions"
    },
    "https://hackout-branchout.devpost.com/": {
-    "checked": "2026-12-20",
+    "checked": "2026-12-23",
     "page_text": "",
     "who": ""
    },
@@ -112,7 +112,7 @@
     "who": "Ages 18+ only; Only specific; countries/territories included"
    },
    "https://keauhackthis-2027.devpost.com/": {
-    "checked": "2026-12-20",
+    "checked": "2026-12-23",
     "page_text": "",
     "who": ""
    },
@@ -137,7 +137,7 @@
     "who": ""
    },
    "https://nus-fintech-summit-2027.devpost.com/": {
-    "checked": "2026-12-20",
+    "checked": "2026-12-23",
     "page_text": "",
     "who": ""
    },
@@ -152,7 +152,7 @@
     "who": "Above legal age of majority in country of residence; All countries/territories, excluding; standard exceptions"
    },
    "https://sc-quantathon-v4.devpost.com/": {
-    "checked": "2026-12-20",
+    "checked": "2026-12-23",
     "page_text": "",
     "who": ""
    },
@@ -167,7 +167,7 @@
     "who": "Above legal age of majority in country of residence; Students only; All countries/territories, excluding; standard exceptions"
    },
    "https://syntax-summit.devpost.com/": {
-    "checked": "2026-12-20",
+    "checked": "2026-12-23",
     "page_text": "",
     "who": ""
    },
@@ -342,7 +342,7 @@
     }
    },
    "https://quantchallenges.com/challenges/2027-uchicago-ai-enabled-investing-competition-qc-3016": {
-    "checked": "2026-12-20",
+    "checked": "2026-12-23",
     "hackathon": {
      "category": "Financial ML",
      "dates": "",
@@ -361,7 +361,7 @@
     }
    },
    "https://quantchallenges.com/challenges/a-challenge-of-interest-2027-qc-2964": {
-    "checked": "2026-12-20",
+    "checked": "2026-12-23",
     "hackathon": {
      "category": "Market forecasting",
      "dates": "",
@@ -437,7 +437,7 @@
     }
    },
    "https://quantchallenges.com/challenges/agent-trading-tournament-qc-2885": {
-    "checked": "2026-12-20",
+    "checked": "2026-12-23",
     "hackathon": {
      "category": "Trading systems",
      "dates": "",
@@ -475,7 +475,7 @@
     }
    },
    "https://quantchallenges.com/challenges/agentiq-arena-beta-crypto-qc-2869": {
-    "checked": "2026-12-20",
+    "checked": "2026-12-23",
     "hackathon": {
      "category": "Trading systems",
      "dates": "",
@@ -513,7 +513,7 @@
     }
    },
    "https://quantchallenges.com/challenges/agora-arena-qc-2848": {
-    "checked": "2026-12-20",
+    "checked": "2026-12-23",
     "hackathon": {
      "category": "Trading systems",
      "dates": "",
@@ -570,7 +570,7 @@
     }
    },
    "https://quantchallenges.com/challenges/ai4finance-open-trading-challenge-qc-2714": {
-    "checked": "2026-12-20",
+    "checked": "2026-12-23",
     "hackathon": {
      "category": "Trading systems",
      "dates": "",
@@ -608,7 +608,7 @@
     }
    },
    "https://quantchallenges.com/challenges/algo-trading-2026-iit-jammu-qc-2785": {
-    "checked": "2026-12-20",
+    "checked": "2026-12-23",
     "hackathon": {
      "category": "Trading systems",
      "dates": "",
@@ -665,7 +665,7 @@
     }
    },
    "https://quantchallenges.com/challenges/algogene-global-algo-challenge-qc-2710": {
-    "checked": "2026-12-20",
+    "checked": "2026-12-23",
     "hackathon": {
      "category": "Trading systems",
      "dates": "",
@@ -722,7 +722,7 @@
     }
    },
    "https://quantchallenges.com/challenges/alphanova-biweekly-season-1-qc-2601": {
-    "checked": "2026-12-20",
+    "checked": "2026-12-23",
     "hackathon": {
      "category": "Trading systems",
      "dates": "",
@@ -741,7 +741,7 @@
     }
    },
    "https://quantchallenges.com/challenges/alpharena-ai-trading-agent-arena-qc-2844": {
-    "checked": "2026-12-20",
+    "checked": "2026-12-23",
     "hackathon": {
      "category": "Trading systems",
      "dates": "",
@@ -760,7 +760,7 @@
     }
    },
    "https://quantchallenges.com/challenges/american-express-default-prediction-qc-2796": {
-    "checked": "2026-12-20",
+    "checked": "2026-12-23",
     "hackathon": {
      "category": "Market forecasting",
      "dates": "",
@@ -798,7 +798,7 @@
     }
    },
    "https://quantchallenges.com/challenges/arbitrage-arena-2026-qc-2770": {
-    "checked": "2026-12-20",
+    "checked": "2026-12-23",
     "hackathon": {
      "category": "Alpha research",
      "dates": "",
@@ -817,7 +817,7 @@
     }
    },
    "https://quantchallenges.com/challenges/artificial-intelligence-in-2026-and-beyond-qc-2971": {
-    "checked": "2026-12-20",
+    "checked": "2026-12-23",
     "hackathon": {
      "category": "Market forecasting",
      "dates": "",
@@ -827,7 +827,7 @@
      "first_seen": "",
      "format": "Online",
      "organiser": "Good Judgment Open",
-     "prize": "$7.5K",
+     "prize": "$5K",
      "quant_link": "",
      "source": "Quant Challenges",
      "status": "Forecasting open \u00b7 Accepting entries",
@@ -836,7 +836,7 @@
     }
    },
    "https://quantchallenges.com/challenges/autonomous-apes-ai-agent-trading-hackathon-qc-2765": {
-    "checked": "2026-12-20",
+    "checked": "2026-12-23",
     "hackathon": {
      "category": "Trading systems",
      "dates": "",
@@ -950,7 +950,7 @@
     }
    },
    "https://quantchallenges.com/challenges/bnb-chain-privacy-hackathon-confidential-finance-and-defi-tracks-qc-3033": {
-    "checked": "2026-12-20",
+    "checked": "2026-12-23",
     "hackathon": {
      "category": "Trading systems",
      "dates": "",
@@ -988,7 +988,7 @@
     }
    },
    "https://quantchallenges.com/challenges/bnb-hack-online-edition-ai-trading-bots-qc-2774": {
-    "checked": "2026-12-20",
+    "checked": "2026-12-23",
     "hackathon": {
      "category": "Trading systems",
      "dates": "",
@@ -1102,7 +1102,7 @@
     }
    },
    "https://quantchallenges.com/challenges/cfa-society-italy-fund-management-challenge-2026-qc-2896": {
-    "checked": "2026-12-20",
+    "checked": "2026-12-23",
     "hackathon": {
      "category": "Market forecasting",
      "dates": "",
@@ -1112,7 +1112,7 @@
      "first_seen": "",
      "format": "See official rules",
      "organiser": "CFA Society Italy",
-     "prize": "$7.5K",
+     "prize": "$5K",
      "quant_link": "",
      "source": "Quant Challenges",
      "status": "Entries closed \u00b7 Entries closed \u00b7 check next cycle",
@@ -1121,7 +1121,7 @@
     }
    },
    "https://quantchallenges.com/challenges/challenge-data-qrt-predicting-asset-allocation-performance-qc-2891": {
-    "checked": "2026-12-20",
+    "checked": "2026-12-23",
     "hackathon": {
      "category": "Financial ML",
      "dates": "",
@@ -1140,7 +1140,7 @@
     }
    },
    "https://quantchallenges.com/challenges/citadel-datathons-qc-2735": {
-    "checked": "2026-12-20",
+    "checked": "2026-12-23",
     "hackathon": {
      "category": "Trading systems",
      "dates": "",
@@ -1159,7 +1159,7 @@
     }
    },
    "https://quantchallenges.com/challenges/citadel-eqr-phd-fellowship-qc-2972": {
-    "checked": "2026-12-20",
+    "checked": "2026-12-23",
     "hackathon": {
      "category": "Alpha research",
      "dates": "",
@@ -1216,7 +1216,7 @@
     }
    },
    "https://quantchallenges.com/challenges/citadel-securities-quant-invitational-qc-2722": {
-    "checked": "2026-12-20",
+    "checked": "2026-12-23",
     "hackathon": {
      "category": "Alpha research",
      "dates": "",
@@ -1463,7 +1463,7 @@
     }
    },
    "https://quantchallenges.com/challenges/datacrunch-competition-qc-2835": {
-    "checked": "2026-12-20",
+    "checked": "2026-12-23",
     "hackathon": {
      "category": "Financial ML",
      "dates": "",
@@ -1482,7 +1482,7 @@
     }
    },
    "https://quantchallenges.com/challenges/datacrunch-equity-market-neutral-2-qc-2608": {
-    "checked": "2026-12-20",
+    "checked": "2026-12-23",
     "hackathon": {
      "category": "Financial ML",
      "dates": "",
@@ -1501,7 +1501,7 @@
     }
    },
    "https://quantchallenges.com/challenges/discover-citadel-and-citadel-securities-2027-qc-2974": {
-    "checked": "2026-12-20",
+    "checked": "2026-12-23",
     "hackathon": {
      "category": "Trading systems",
      "dates": "",
@@ -1539,7 +1539,7 @@
     }
    },
    "https://quantchallenges.com/challenges/drw-crypto-market-prediction-qc-2726": {
-    "checked": "2026-12-20",
+    "checked": "2026-12-23",
     "hackathon": {
      "category": "Market forecasting",
      "dates": "",
@@ -1577,7 +1577,7 @@
     }
    },
    "https://quantchallenges.com/challenges/duke-fintech-trading-competition-qc-2924": {
-    "checked": "2026-12-20",
+    "checked": "2026-12-23",
     "hackathon": {
      "category": "Trading systems",
      "dates": "",
@@ -1672,7 +1672,7 @@
     }
    },
    "https://quantchallenges.com/challenges/fall-2026-futureeval-bot-tournament-qc-2934": {
-    "checked": "2026-12-20",
+    "checked": "2026-12-23",
     "hackathon": {
      "category": "AI forecasting",
      "dates": "",
@@ -1748,7 +1748,7 @@
     }
    },
    "https://quantchallenges.com/challenges/five-rings-qt-connect-2027-quantitative-trading-discovery-program-qc-3017": {
-    "checked": "2026-12-20",
+    "checked": "2026-12-23",
     "hackathon": {
      "category": "Trading systems",
      "dates": "",
@@ -1786,7 +1786,7 @@
     }
    },
    "https://quantchallenges.com/challenges/forgealpha-challenge-qc-2908": {
-    "checked": "2026-12-20",
+    "checked": "2026-12-23",
     "hackathon": {
      "category": "Trading systems",
      "dates": "",
@@ -1881,7 +1881,7 @@
     }
    },
    "https://quantchallenges.com/challenges/g-research-spring-into-quant-finance-qc-2957": {
-    "checked": "2026-12-20",
+    "checked": "2026-12-23",
     "hackathon": {
      "category": "Financial ML",
      "dates": "",
@@ -1938,7 +1938,7 @@
     }
    },
    "https://quantchallenges.com/challenges/global-economics-purchasing-managers-indices-challenge-qc-2965": {
-    "checked": "2026-12-20",
+    "checked": "2026-12-23",
     "hackathon": {
      "category": "Market forecasting",
      "dates": "",
@@ -1948,7 +1948,7 @@
      "first_seen": "",
      "format": "Online",
      "organiser": "Good Judgment Open",
-     "prize": "$7.5K",
+     "prize": "$5K",
      "quant_link": "",
      "source": "Quant Challenges",
      "status": "Forecasting open \u00b7 Accepting entries",
@@ -1957,7 +1957,7 @@
     }
    },
    "https://quantchallenges.com/challenges/global-quant-trading-challenge-qc-2818": {
-    "checked": "2026-12-20",
+    "checked": "2026-12-23",
     "hackathon": {
      "category": "Trading systems",
      "dates": "",
@@ -2033,7 +2033,7 @@
     }
    },
    "https://quantchallenges.com/challenges/gsa-capital-insight-days-2027-general-and-women-in-trading-and-technology-qc-3019": {
-    "checked": "2026-12-20",
+    "checked": "2026-12-23",
     "hackathon": {
      "category": "Trading systems",
      "dates": "",
@@ -2090,7 +2090,7 @@
     }
    },
    "https://quantchallenges.com/challenges/haskayne-bp-canada-trading-competition-qc-2750": {
-    "checked": "2026-12-20",
+    "checked": "2026-12-23",
     "hackathon": {
      "category": "Trading systems",
      "dates": "",
@@ -2128,7 +2128,7 @@
     }
    },
    "https://quantchallenges.com/challenges/home-credit-default-risk-qc-2798": {
-    "checked": "2026-12-20",
+    "checked": "2026-12-23",
     "hackathon": {
      "category": "Market forecasting",
      "dates": "",
@@ -2147,7 +2147,7 @@
     }
    },
    "https://quantchallenges.com/challenges/hull-tactical-market-prediction-qc-2725": {
-    "checked": "2026-12-20",
+    "checked": "2026-12-23",
     "hackathon": {
      "category": "Market forecasting",
      "dates": "",
@@ -2166,7 +2166,7 @@
     }
    },
    "https://quantchallenges.com/challenges/iicpc-global-codefest-2027-qc-3032": {
-    "checked": "2026-12-20",
+    "checked": "2026-12-23",
     "hackathon": {
      "category": "Trading systems",
      "dates": "",
@@ -2185,7 +2185,7 @@
     }
    },
    "https://quantchallenges.com/challenges/imc-2027-launchpad-quant-trading-program-qc-3015": {
-    "checked": "2026-12-20",
+    "checked": "2026-12-23",
     "hackathon": {
      "category": "Trading systems",
      "dates": "",
@@ -2223,7 +2223,7 @@
     }
    },
    "https://quantchallenges.com/challenges/iran-and-energy-challenge-qc-2970": {
-    "checked": "2026-12-20",
+    "checked": "2026-12-23",
     "hackathon": {
      "category": "Market forecasting",
      "dates": "",
@@ -2299,7 +2299,7 @@
     }
    },
    "https://quantchallenges.com/challenges/jane-street-real-time-market-data-forecasting-qc-2727": {
-    "checked": "2026-12-20",
+    "checked": "2026-12-23",
     "hackathon": {
      "category": "Market forecasting",
      "dates": "",
@@ -2318,7 +2318,7 @@
     }
    },
    "https://quantchallenges.com/challenges/jpx-tokyo-stock-exchange-prediction-qc-2761": {
-    "checked": "2026-12-20",
+    "checked": "2026-12-23",
     "hackathon": {
      "category": "Market forecasting",
      "dates": "",
@@ -2337,7 +2337,7 @@
     }
    },
    "https://quantchallenges.com/challenges/labor-automation-tournament-qc-2867": {
-    "checked": "2026-12-20",
+    "checked": "2026-12-23",
     "hackathon": {
      "category": "Market forecasting",
      "dates": "",
@@ -2375,7 +2375,7 @@
     }
    },
    "https://quantchallenges.com/challenges/league-of-algo-challenge-qc-2832": {
-    "checked": "2026-12-20",
+    "checked": "2026-12-23",
     "hackathon": {
      "category": "Trading systems",
      "dates": "",
@@ -2394,7 +2394,7 @@
     }
    },
    "https://quantchallenges.com/challenges/mantic-crucible-series-2-qc-2985": {
-    "checked": "2026-12-20",
+    "checked": "2026-12-23",
     "hackathon": {
      "category": "Market forecasting",
      "dates": "",
@@ -2404,7 +2404,7 @@
      "first_seen": "",
      "format": "Online",
      "organiser": "Mantic",
-     "prize": "$7.5K",
+     "prize": "$5K",
      "quant_link": "",
      "source": "Quant Challenges",
      "status": "Live (by application) \u00b7 Entry availability needs confirmation",
@@ -2470,7 +2470,7 @@
     }
    },
    "https://quantchallenges.com/challenges/metaculus-cup-fall-2026-qc-2933": {
-    "checked": "2026-12-20",
+    "checked": "2026-12-23",
     "hackathon": {
      "category": "Forecasting",
      "dates": "",
@@ -2489,7 +2489,7 @@
     }
    },
    "https://quantchallenges.com/challenges/metaculus-forecasting-tournaments-qc-2707": {
-    "checked": "2026-12-20",
+    "checked": "2026-12-23",
     "hackathon": {
      "category": "Market forecasting",
      "dates": "",
@@ -2499,7 +2499,7 @@
      "first_seen": "",
      "format": "Online",
      "organiser": "Metaculus",
-     "prize": "$7.5K",
+     "prize": "$50K",
      "quant_link": "",
      "source": "Quant Challenges",
      "status": "Live tournaments \u00b7 Accepting entries",
@@ -2565,7 +2565,7 @@
     }
    },
    "https://quantchallenges.com/challenges/mitsui-and-co-commodity-prediction-challenge-qc-2739": {
-    "checked": "2026-12-20",
+    "checked": "2026-12-23",
     "hackathon": {
      "category": "Market forecasting",
      "dates": "",
@@ -2603,7 +2603,7 @@
     }
    },
    "https://quantchallenges.com/challenges/munich-quant-championship-2026-27-qc-3010": {
-    "checked": "2026-12-20",
+    "checked": "2026-12-23",
     "hackathon": {
      "category": "Trading systems",
      "dates": "",
@@ -2641,7 +2641,7 @@
     }
    },
    "https://quantchallenges.com/challenges/netmind-agent-arena-arena42-qc-2849": {
-    "checked": "2026-12-20",
+    "checked": "2026-12-23",
     "hackathon": {
      "category": "Market forecasting",
      "dates": "",
@@ -2651,7 +2651,7 @@
      "first_seen": "",
      "format": "Online",
      "organiser": "NetMind.AI",
-     "prize": "$7.5K",
+     "prize": "$5K",
      "quant_link": "",
      "source": "Quant Challenges",
      "status": "Open \u00b7 Accepting entries",
@@ -2679,7 +2679,7 @@
     }
    },
    "https://quantchallenges.com/challenges/numerai-signals-qc-2610": {
-    "checked": "2026-12-20",
+    "checked": "2026-12-23",
     "hackathon": {
      "category": "Alpha signals",
      "dates": "",
@@ -2698,7 +2698,7 @@
     }
    },
    "https://quantchallenges.com/challenges/numerai-tournament-qc-2609": {
-    "checked": "2026-12-20",
+    "checked": "2026-12-23",
     "hackathon": {
      "category": "Financial ML",
      "dates": "",
@@ -2755,7 +2755,7 @@
     }
    },
    "https://quantchallenges.com/challenges/optiver-quantfocus-performance-research-2027-qc-3018": {
-    "checked": "2026-12-20",
+    "checked": "2026-12-23",
     "hackathon": {
      "category": "Trading systems",
      "dates": "",
@@ -2774,7 +2774,7 @@
     }
    },
    "https://quantchallenges.com/challenges/optiver-student-programs-futurefocus-and-career-kickstarter-2027-qc-2967": {
-    "checked": "2026-12-20",
+    "checked": "2026-12-23",
     "hackathon": {
      "category": "Trading systems",
      "dates": "",
@@ -2793,7 +2793,7 @@
     }
    },
    "https://quantchallenges.com/challenges/optiver-trading-at-the-close-qc-2762": {
-    "checked": "2026-12-20",
+    "checked": "2026-12-23",
     "hackathon": {
      "category": "Market forecasting",
      "dates": "",
@@ -2907,7 +2907,7 @@
     }
    },
    "https://quantchallenges.com/challenges/prizefight-ai-agent-trading-competition-qc-2895": {
-    "checked": "2026-12-20",
+    "checked": "2026-12-23",
     "hackathon": {
      "category": "Trading systems",
      "dates": "",
@@ -2964,7 +2964,7 @@
     }
    },
    "https://quantchallenges.com/challenges/quant-tools-hackathon-qc-2757": {
-    "checked": "2026-12-20",
+    "checked": "2026-12-23",
     "hackathon": {
      "category": "Trading systems",
      "dates": "",
@@ -3002,7 +3002,7 @@
     }
    },
    "https://quantchallenges.com/challenges/quantalytics-prometeo-7-0-iit-jodhpur-qc-3027": {
-    "checked": "2026-12-20",
+    "checked": "2026-12-23",
     "hackathon": {
      "category": "Alpha research",
      "dates": "",
@@ -3040,7 +3040,7 @@
     }
    },
    "https://quantchallenges.com/challenges/quantfest-d3-fest-2026-27-iiit-bhubaneswar-qc-3026": {
-    "checked": "2026-12-20",
+    "checked": "2026-12-23",
     "hackathon": {
      "category": "Trading systems",
      "dates": "",
@@ -3059,7 +3059,7 @@
     }
    },
    "https://quantchallenges.com/challenges/quantiacs-contests-qc-2611": {
-    "checked": "2026-12-20",
+    "checked": "2026-12-23",
     "hackathon": {
      "category": "Multi-asset",
      "dates": "",
@@ -3116,7 +3116,7 @@
     }
    },
    "https://quantchallenges.com/challenges/quantpedia-awards-2027-qc-2959": {
-    "checked": "2026-12-20",
+    "checked": "2026-12-23",
     "hackathon": {
      "category": "Alpha research",
      "dates": "",
@@ -3135,7 +3135,7 @@
     }
    },
    "https://quantchallenges.com/challenges/right-said-fred-q1-2027-finance-and-economics-challenge-qc-3011": {
-    "checked": "2026-12-20",
+    "checked": "2026-12-23",
     "hackathon": {
      "category": "Economic forecasting",
      "dates": "",
@@ -3145,7 +3145,7 @@
      "first_seen": "",
      "format": "Online",
      "organiser": "Good Judgment Open",
-     "prize": "$7.5K",
+     "prize": "",
      "quant_link": "",
      "source": "Quant Challenges",
      "status": "Forecasting open \u00b7 Accepting entries",
@@ -3154,7 +3154,7 @@
     }
    },
    "https://quantchallenges.com/challenges/right-said-fred-q4-2026-finance-and-economics-challenge-qc-2952": {
-    "checked": "2026-12-20",
+    "checked": "2026-12-23",
     "hackathon": {
      "category": "Economic forecasting",
      "dates": "",
@@ -3164,7 +3164,7 @@
      "first_seen": "",
      "format": "Online",
      "organiser": "Good Judgment Open",
-     "prize": "$7.5K",
+     "prize": "$5K",
      "quant_link": "",
      "source": "Quant Challenges",
      "status": "Forecasting open \u00b7 Accepting entries",
@@ -3192,7 +3192,7 @@
     }
    },
    "https://quantchallenges.com/challenges/rotman-international-trading-competition-2027-qc-2731": {
-    "checked": "2026-12-20",
+    "checked": "2026-12-23",
     "hackathon": {
      "category": "Trading systems",
      "dates": "",
@@ -3211,7 +3211,7 @@
     }
    },
    "https://quantchallenges.com/challenges/rotman-portfolio-management-competition-2025-2026-qc-2732": {
-    "checked": "2026-12-20",
+    "checked": "2026-12-23",
     "hackathon": {
      "category": "Alpha research",
      "dates": "",
@@ -3230,7 +3230,7 @@
     }
    },
    "https://quantchallenges.com/challenges/santander-customer-transaction-prediction-qc-2797": {
-    "checked": "2026-12-20",
+    "checked": "2026-12-23",
     "hackathon": {
      "category": "Market forecasting",
      "dates": "",
@@ -3287,7 +3287,7 @@
     }
    },
    "https://quantchallenges.com/challenges/sonic-defai-hackathon-qc-2794": {
-    "checked": "2026-12-20",
+    "checked": "2026-12-23",
     "hackathon": {
      "category": "Trading systems",
      "dates": "",
@@ -3363,7 +3363,7 @@
     }
    },
    "https://quantchallenges.com/challenges/stocks-return-prediction-v3-qc-2814": {
-    "checked": "2026-12-20",
+    "checked": "2026-12-23",
     "hackathon": {
      "category": "Market forecasting",
      "dates": "",
@@ -3373,7 +3373,7 @@
      "first_seen": "",
      "format": "See official rules",
      "organiser": "KaiQQQ / Kaggle",
-     "prize": "$7.5K",
+     "prize": "$5K",
      "quant_link": "",
      "source": "Quant Challenges",
      "status": "Unconfirmed \u00b7 Entry availability needs confirmation",
@@ -3401,7 +3401,7 @@
     }
    },
    "https://quantchallenges.com/challenges/synth-synthetic-price-data-qc-2612": {
-    "checked": "2026-12-20",
+    "checked": "2026-12-23",
     "hackathon": {
      "category": "Financial ML",
      "dates": "",
@@ -3477,7 +3477,7 @@
     }
    },
    "https://quantchallenges.com/challenges/the-big-data-combine-engineered-by-battlefin-qc-2812": {
-    "checked": "2026-12-20",
+    "checked": "2026-12-23",
     "hackathon": {
      "category": "Market forecasting",
      "dates": "",
@@ -3496,7 +3496,7 @@
     }
    },
    "https://quantchallenges.com/challenges/the-economist-the-world-ahead-2027-qc-2966": {
-    "checked": "2026-12-20",
+    "checked": "2026-12-23",
     "hackathon": {
      "category": "Market forecasting",
      "dates": "",
@@ -3506,7 +3506,7 @@
      "first_seen": "",
      "format": "Online",
      "organiser": "Good Judgment Open / The Economist",
-     "prize": "$7.5K",
+     "prize": "$50K",
      "quant_link": "",
      "source": "Quant Challenges",
      "status": "Forecasting open \u00b7 Accepting entries",
@@ -3534,7 +3534,7 @@
     }
    },
    "https://quantchallenges.com/challenges/the-predictions-cup-qc-2996": {
-    "checked": "2026-12-20",
+    "checked": "2026-12-23",
     "hackathon": {
      "category": "Trading systems",
      "dates": "",
@@ -3544,7 +3544,7 @@
      "first_seen": "",
      "format": "Online",
      "organiser": "Predictions Terminal",
-     "prize": "",
+     "prize": "$9.5K",
      "quant_link": "",
      "source": "Quant Challenges",
      "status": "Live now \u00b7 registration open \u00b7 Accepting entries",
@@ -3553,7 +3553,7 @@
     }
    },
    "https://quantchallenges.com/challenges/the-retro-open-season-1-qc-2999": {
-    "checked": "2026-12-20",
+    "checked": "2026-12-23",
     "hackathon": {
      "category": "Trading systems",
      "dates": "",
@@ -3572,7 +3572,7 @@
     }
    },
    "https://quantchallenges.com/challenges/the-winton-stock-market-challenge-qc-2810": {
-    "checked": "2026-12-20",
+    "checked": "2026-12-23",
     "hackathon": {
      "category": "Market forecasting",
      "dates": "",
@@ -3705,7 +3705,7 @@
     }
    },
    "https://quantchallenges.com/challenges/two-sigma-financial-modeling-challenge-qc-2811": {
-    "checked": "2026-12-20",
+    "checked": "2026-12-23",
     "hackathon": {
      "category": "Market forecasting",
      "dates": "",
@@ -3724,7 +3724,7 @@
     }
    },
    "https://quantchallenges.com/challenges/two-sigma-using-news-to-predict-stock-movements-qc-2799": {
-    "checked": "2026-12-20",
+    "checked": "2026-12-23",
     "hackathon": {
      "category": "Market forecasting",
      "dates": "",
@@ -3819,7 +3819,7 @@
     }
    },
    "https://quantchallenges.com/challenges/univion-chronos-de-novo-quant-finance-track-qc-2989": {
-    "checked": "2026-12-20",
+    "checked": "2026-12-23",
     "hackathon": {
      "category": "Trading systems",
      "dates": "",
@@ -3857,7 +3857,7 @@
     }
    },
    "https://quantchallenges.com/challenges/voloridge-quantitative-research-fellowship-2027-qc-3006": {
-    "checked": "2026-12-20",
+    "checked": "2026-12-23",
     "hackathon": {
      "category": "Alpha research",
      "dates": "",
@@ -3914,7 +3914,7 @@
     }
    },
    "https://quantchallenges.com/challenges/worldquant-brain-consultant-program-qc-2705": {
-    "checked": "2026-12-20",
+    "checked": "2026-12-23",
     "hackathon": {
      "category": "Alpha research",
      "dates": "",
