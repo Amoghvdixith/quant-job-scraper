@@ -1082,6 +1082,25 @@
      "url": "https://quantchallenges.com/challenges/bridgewater-x-metaculus-forecasting-competition-2026-qc-2734"
     }
    },
+   "https://quantchallenges.com/challenges/call-for-working-papers-2028-jack-treynor-prize-qc-2904": {
+    "checked": "2026-12-24",
+    "hackathon": {
+     "category": "Alpha research",
+     "dates": "",
+     "deadline": null,
+     "eligibility": "",
+     "eligibility_text": "Full-time postdoctoral researchers at academic institutions submitting prepublication working papers with investment-management or financial-markets relevance",
+     "first_seen": "",
+     "format": "Online",
+     "organiser": "Q Group / Institute for Quantitative Research in Finance",
+     "prize": "$25K",
+     "quant_link": "",
+     "source": "Quant Challenges",
+     "status": "Submissions open \u00b7 Accepting entries",
+     "title": "Call for Working Papers 2028 Jack Treynor Prize",
+     "url": "https://quantchallenges.com/challenges/call-for-working-papers-2028-jack-treynor-prize-qc-2904"
+    }
+   },
    "https://quantchallenges.com/challenges/capital-power-energy-trading-competition-2026-qc-2744": {
     "checked": "2026-12-03",
     "hackathon": {
@@ -4027,6 +4046,7 @@
   "aqrdiscoveryearlyengagementprogram2027": "2026-12-16T16:45:54",
   "atmagentstrustmoneyagenticpaymentshackathontoronto20": "2026-12-02T22:45:47",
   "bnbchainprivacyhackathonconfidentialfinancedefitracks": "2026-12-20T16:45:54",
+  "callforworkingpapers2028jacktreynorprize": "2026-12-24T16:45:56",
   "catalyst2027thealgotradingchallenge": "2026-11-26T16:45:51",
   "challengedataqrtpredictingassetallocationperformance": "2026-11-29T04:47:22",
   "checkpoint1gamesforgood": "2026-11-11T23:07:39",
