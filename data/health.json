@@ -3,51 +3,6 @@
   {
    "events": [
     {
-     "action": "resting it until 2026-12-17, then it is tried again; if it keeps failing, check its entry in careers_sites_manual.yaml",
-     "area": "Careers sites | Bain Capital",
-     "kind": "problem",
-     "what": "failed on 3 runs in a row (last: HTTPError: 404 Client Error: Not Found for url: https://api.ashbyhq.com/posting-api/job-board/bain-capital)"
-    },
-    {
-     "action": "resting it until 2026-12-17, then it is tried again; if it keeps failing, check its entry in careers_sites_manual.yaml",
-     "area": "Careers sites | MetLife",
-     "kind": "problem",
-     "what": "failed on 3 runs in a row (last: HTTPError: 404 Client Error: Not Found for url: https://api.lever.co/v0/postings/metlife?mode=json)"
-    }
-   ],
-   "sources": {
-    "Careers sites": {
-     "errors": 2,
-     "found": 4434
-    },
-    "Indeed": {
-     "errors": 0,
-     "found": 94
-    },
-    "LinkedIn": {
-     "errors": 12,
-     "found": 2285
-    },
-    "NHS Jobs": {
-     "errors": 0,
-     "found": 3509
-    },
-    "eFinancialCareers": {
-     "errors": 0,
-     "found": 4270
-    }
-   },
-   "summary": {
-    "emailed": true,
-    "jobs_in_email": 30,
-    "new_jobs": 30,
-    "raw_results": 14592
-   },
-   "utc": "2026-12-14T17:47:15+00:00"
-  },
-  {
-   "events": [
-    {
      "action": "not counted towards resting them; they are tried again next run",
      "area": "Careers sites",
      "kind": "problem",
@@ -1645,6 +1600,51 @@
     "raw_results": 16628
    },
    "utc": "2026-12-24T17:40:50+00:00"
+  },
+  {
+   "events": [
+    {
+     "action": "resting it until 2026-12-27, then it is tried again; if it keeps failing, check its entry in careers_sites_manual.yaml",
+     "area": "Careers sites | JPMorgan Chase",
+     "kind": "problem",
+     "what": "failed on 3 runs in a row (last: JSONDecodeError: Expecting value: line 1 column 1 (char 0))"
+    },
+    {
+     "action": "skipped this run; each is retried when its rest ends",
+     "area": "Careers sites",
+     "kind": "fixed",
+     "what": "2 sites are resting after repeated failures"
+    }
+   ],
+   "sources": {
+    "Careers sites": {
+     "errors": 1,
+     "found": 4124
+    },
+    "Indeed": {
+     "errors": 0,
+     "found": 122
+    },
+    "LinkedIn": {
+     "errors": 2,
+     "found": 4801
+    },
+    "NHS Jobs": {
+     "errors": 0,
+     "found": 3586
+    },
+    "eFinancialCareers": {
+     "errors": 0,
+     "found": 4220
+    }
+   },
+   "summary": {
+    "emailed": true,
+    "jobs_in_email": 11,
+    "new_jobs": 11,
+    "raw_results": 16853
+   },
+   "utc": "2026-12-24T23:39:05+00:00"
   }
  ],
  "sites": {
@@ -1734,8 +1734,9 @@
    "last_error": "HTTPError: 429 Too Many Requests: Workday is refusing this run (https://invesco.wd1.myworkdayjobs.com not tried)"
   },
   "JPMorgan Chase": {
-   "failed_runs": 2,
-   "last_error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)"
+   "failed_runs": 0,
+   "last_error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+   "rest_until": "2026-12-27"
   },
   "Julius Baer": {
    "last_error": "HTTPError: 429 Too Many Requests: Workday is refusing this run (https://juliusbaer.wd3.myworkdayjobs.com not tried)"
