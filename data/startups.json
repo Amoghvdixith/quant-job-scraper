@@ -1,13 +1,13 @@
 {
  "boards": {
   "Arma Partners": {
-   "checked": "2026-12-10"
+   "checked": "2026-12-24"
   },
   "Aspect Capital": {
    "checked": "2026-12-24"
   },
   "Avantage Reply": {
-   "checked": "2026-12-10"
+   "checked": "2026-12-24"
   },
   "Beacon Platform": {
    "checked": "2026-11-12",
@@ -20,7 +20,7 @@
    "platform": "greenhouse"
   },
   "Centerview Partners": {
-   "checked": "2026-12-10"
+   "checked": "2026-12-24"
   },
   "Chicago Trading Company": {
    "checked": "2026-11-12",
@@ -36,7 +36,7 @@
    "platform": "greenhouse"
   },
   "DC Advisory": {
-   "checked": "2026-12-10"
+   "checked": "2026-12-24"
   },
   "Da Vinci Trading": {
    "checked": "2026-12-24"
@@ -53,7 +53,7 @@
    "checked": "2026-12-24"
   },
   "Evercore": {
-   "checked": "2026-12-10"
+   "checked": "2026-12-24"
   },
   "Finster AI": {
    "checked": "2026-12-23"
@@ -77,7 +77,7 @@
    "checked": "2026-12-24"
   },
   "Lazard": {
-   "checked": "2026-12-10"
+   "checked": "2026-12-24"
   },
   "Lightyear": {
    "checked": "2026-12-24"
@@ -92,7 +92,7 @@
    "checked": "2026-12-24"
   },
   "Moelis": {
-   "checked": "2026-12-10"
+   "checked": "2026-12-24"
   },
   "Numerai": {
    "checked": "2026-12-24"
@@ -101,7 +101,7 @@
    "checked": "2026-12-24"
   },
   "PJT Partners": {
-   "checked": "2026-12-10"
+   "checked": "2026-12-24"
   },
   "Pennylane": {
    "checked": "2026-11-12",
@@ -109,7 +109,7 @@
    "platform": "ashby"
   },
   "Perella Weinberg": {
-   "checked": "2026-12-10"
+   "checked": "2026-12-24"
   },
   "PrimaryBid": {
    "checked": "2026-12-24"
@@ -125,7 +125,7 @@
    "platform": "greenhouse"
   },
   "Quant Foundry": {
-   "checked": "2026-12-10"
+   "checked": "2026-12-24"
   },
   "Quantexa": {
    "checked": "2026-11-12",
@@ -136,7 +136,7 @@
    "checked": "2026-12-24"
   },
   "Rothschild & Co": {
-   "checked": "2026-12-10"
+   "checked": "2026-12-24"
   },
   "Ruffer": {
    "checked": "2026-12-24"
@@ -182,7 +182,7 @@
    "checked": "2026-12-24"
   },
   "Zanders": {
-   "checked": "2026-12-10"
+   "checked": "2026-12-24"
   }
  },
  "first_seen": {
