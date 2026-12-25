@@ -2,17 +2,17 @@
 
 Written by the problem solver (`jobscraper/healer.py`) at the end of every run. Sync this file into the Performance Analizer Claude project to track it there.
 
-Last run: 2026-12-25T05:39:10+00:00
+Last run: 2026-12-25T11:38:25+00:00
 
 ## Status
 
 1 problem(s) need a look, 1 handled automatically.
 
-Jobs in email: 10, new: 10, raw results: 16521, emailed: True.
+Jobs in email: 25, new: 25, raw results: 16573, emailed: True.
 
 ## Needs a look
 
-- **Careers sites**: 49 sites failed in the same run (likely an outage or block at their hosting platform). Not counted towards resting them; they are tried again next run.
+- **Careers sites**: 48 sites failed in the same run (likely an outage or block at their hosting platform). Not counted towards resting them; they are tried again next run.
 
 ## Fixed automatically
 
@@ -26,13 +26,13 @@ Jobs in email: 10, new: 10, raw results: 16521, emailed: True.
 
 ## Jobs found per source, last runs (oldest first)
 
-| Source | 12-22 23:40 | 12-23 05:39 | 12-23 11:41 | 12-23 17:42 | 12-23 23:41 | 12-24 05:40 | 12-24 11:40 | 12-24 17:40 | 12-24 23:39 | 12-25 05:39 |
+| Source | 12-23 05:39 | 12-23 11:41 | 12-23 17:42 | 12-23 23:41 | 12-24 05:40 | 12-24 11:40 | 12-24 17:40 | 12-24 23:39 | 12-25 05:39 | 12-25 11:38 |
 |---|---|---|---|---|---|---|---|---|---|---|
-| Careers sites | 4225 (49 err) | 4247 (49 err) | 4205 (51 err) | 4215 (50 err) | 4337 (2 err) | 4110 (3 err) | 3983 (52 err) | 4113 (3 err) | 4124 (1 err) | 3983 (49 err) |
-| Indeed | 123 | 106 | 123 | 123 | 379 | 179 | 137 | 103 | 122 | 109 |
-| LinkedIn | 5041 (3 err) | 4712 (4 err) | 4974 (1 err) | 4857 (3 err) | 3334 (8 err) | 5236 (1 err) | 5104 | 4603 (3 err) | 4801 (2 err) | 4616 (8 err) |
-| NHS Jobs | 3604 | 3440 | 3532 | 3604 | 3615 | 3518 | 3540 | 3585 | 3586 | 3584 |
-| eFinancialCareers | 4296 | 4294 | 4278 | 4275 | 4271 | 4288 | 4229 | 4224 | 4220 | 4229 |
+| Careers sites | 4247 (49 err) | 4205 (51 err) | 4215 (50 err) | 4337 (2 err) | 4110 (3 err) | 3983 (52 err) | 4113 (3 err) | 4124 (1 err) | 3983 (49 err) | 4002 (48 err) |
+| Indeed | 106 | 123 | 123 | 379 | 179 | 137 | 103 | 122 | 109 | 114 |
+| LinkedIn | 4712 (4 err) | 4974 (1 err) | 4857 (3 err) | 3334 (8 err) | 5236 (1 err) | 5104 | 4603 (3 err) | 4801 (2 err) | 4616 (8 err) | 4654 (2 err) |
+| NHS Jobs | 3440 | 3532 | 3604 | 3615 | 3518 | 3540 | 3585 | 3586 | 3584 | 3582 |
+| eFinancialCareers | 4294 | 4278 | 4275 | 4271 | 4288 | 4229 | 4224 | 4220 | 4229 | 4221 |
 
 ## Most frequent problems, last 40 runs
 
