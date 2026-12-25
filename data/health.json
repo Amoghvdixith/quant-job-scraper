@@ -3,51 +3,6 @@
   {
    "events": [
     {
-     "action": "not counted towards resting them; they are tried again next run",
-     "area": "Careers sites",
-     "kind": "problem",
-     "what": "49 sites failed in the same run (likely an outage or block at their hosting platform)"
-    },
-    {
-     "action": "skipped this run; each is retried when its rest ends",
-     "area": "Careers sites",
-     "kind": "fixed",
-     "what": "2 sites are resting after repeated failures"
-    }
-   ],
-   "sources": {
-    "Careers sites": {
-     "errors": 49,
-     "found": 4308
-    },
-    "Indeed": {
-     "errors": 0,
-     "found": 105
-    },
-    "LinkedIn": {
-     "errors": 18,
-     "found": 1798
-    },
-    "NHS Jobs": {
-     "errors": 0,
-     "found": 3456
-    },
-    "eFinancialCareers": {
-     "errors": 0,
-     "found": 4276
-    }
-   },
-   "summary": {
-    "emailed": true,
-    "jobs_in_email": 16,
-    "new_jobs": 16,
-    "raw_results": 13943
-   },
-   "utc": "2026-12-15T11:45:57+00:00"
-  },
-  {
-   "events": [
-    {
      "action": "skipped this run; each is retried when its rest ends",
      "area": "Careers sites",
      "kind": "fixed",
@@ -1645,6 +1600,45 @@
     "raw_results": 16573
    },
    "utc": "2026-12-25T11:38:25+00:00"
+  },
+  {
+   "events": [
+    {
+     "action": "skipped this run; each is retried when its rest ends",
+     "area": "Careers sites",
+     "kind": "fixed",
+     "what": "3 sites are resting after repeated failures"
+    }
+   ],
+   "sources": {
+    "Careers sites": {
+     "errors": 0,
+     "found": 4118
+    },
+    "Indeed": {
+     "errors": 0,
+     "found": 124
+    },
+    "LinkedIn": {
+     "errors": 4,
+     "found": 4335
+    },
+    "NHS Jobs": {
+     "errors": 0,
+     "found": 3582
+    },
+    "eFinancialCareers": {
+     "errors": 1,
+     "found": 4221
+    }
+   },
+   "summary": {
+    "emailed": true,
+    "jobs_in_email": 12,
+    "new_jobs": 12,
+    "raw_results": 16380
+   },
+   "utc": "2026-12-25T17:37:44+00:00"
   }
  ],
  "sites": {

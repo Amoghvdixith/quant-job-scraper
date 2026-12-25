@@ -1937,6 +1937,25 @@
      "url": "https://quantchallenges.com/challenges/g-research-spring-into-quant-finance-qc-2957"
     }
    },
+   "https://quantchallenges.com/challenges/g-research-women-in-quant-finance-2027-qc-3037": {
+    "checked": "2026-12-25",
+    "hackathon": {
+     "category": "Trading systems",
+     "dates": "",
+     "deadline": null,
+     "eligibility": "",
+     "eligibility_text": "Master's or PhD students in computer science interested in software engineering internships in quantitative finance (limited places)",
+     "first_seen": "",
+     "format": "In person",
+     "organiser": "G-Research",
+     "prize": "",
+     "quant_link": "",
+     "source": "Quant Challenges",
+     "status": "Applications open \u00b7 Accepting entries",
+     "title": "G-Research Women in Quant Finance 2027",
+     "url": "https://quantchallenges.com/challenges/g-research-women-in-quant-finance-2027-qc-3037"
+    }
+   },
    "https://quantchallenges.com/challenges/gemini-collegiate-quantitative-trading-competition-qc-2719": {
     "checked": "2026-12-24",
     "hackathon": {
