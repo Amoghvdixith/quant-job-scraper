@@ -2,13 +2,13 @@
 
 Written by the problem solver (`jobscraper/healer.py`) at the end of every run. Sync this file into the Performance Analizer Claude project to track it there.
 
-Last run: 2026-12-26T05:38:23+00:00
+Last run: 2026-12-26T11:39:56+00:00
 
 ## Status
 
 1 problem(s) need a look, 1 handled automatically.
 
-Jobs in email: 8, new: 8, raw results: 17081, emailed: True.
+Jobs in email: 13, new: 13, raw results: 17095, emailed: True.
 
 ## Needs a look
 
@@ -26,13 +26,13 @@ Jobs in email: 8, new: 8, raw results: 17081, emailed: True.
 
 ## Jobs found per source, last runs (oldest first)
 
-| Source | 12-23 23:41 | 12-24 05:40 | 12-24 11:40 | 12-24 17:40 | 12-24 23:39 | 12-25 05:39 | 12-25 11:38 | 12-25 17:37 | 12-25 23:37 | 12-26 05:38 |
+| Source | 12-24 05:40 | 12-24 11:40 | 12-24 17:40 | 12-24 23:39 | 12-25 05:39 | 12-25 11:38 | 12-25 17:37 | 12-25 23:37 | 12-26 05:38 | 12-26 11:39 |
 |---|---|---|---|---|---|---|---|---|---|---|
-| Careers sites | 4337 (2 err) | 4110 (3 err) | 3983 (52 err) | 4113 (3 err) | 4124 (1 err) | 3983 (49 err) | 4002 (48 err) | 4118 | 4117 | 3982 (49 err) |
-| Indeed | 379 | 179 | 137 | 103 | 122 | 109 | 114 | 124 | 384 | 181 |
-| LinkedIn | 3334 (8 err) | 5236 (1 err) | 5104 | 4603 (3 err) | 4801 (2 err) | 4616 (8 err) | 4654 (2 err) | 4335 (4 err) | 5279 (1 err) | 5113 (4 err) |
-| NHS Jobs | 3615 | 3518 | 3540 | 3585 | 3586 | 3584 | 3582 | 3582 | 3582 | 3578 |
-| eFinancialCareers | 4271 | 4288 | 4229 | 4224 | 4220 | 4229 | 4221 | 4221 (1 err) | 4227 | 4227 |
+| Careers sites | 4110 (3 err) | 3983 (52 err) | 4113 (3 err) | 4124 (1 err) | 3983 (49 err) | 4002 (48 err) | 4118 | 4117 | 3982 (49 err) | 3982 (49 err) |
+| Indeed | 179 | 137 | 103 | 122 | 109 | 114 | 124 | 384 | 181 | 118 |
+| LinkedIn | 5236 (1 err) | 5104 | 4603 (3 err) | 4801 (2 err) | 4616 (8 err) | 4654 (2 err) | 4335 (4 err) | 5279 (1 err) | 5113 (4 err) | 5229 |
+| NHS Jobs | 3518 | 3540 | 3585 | 3586 | 3584 | 3582 | 3582 | 3582 | 3578 | 3576 |
+| eFinancialCareers | 4288 | 4229 | 4224 | 4220 | 4229 | 4221 | 4221 (1 err) | 4227 | 4227 | 4190 |
 
 ## Most frequent problems, last 40 runs
 
