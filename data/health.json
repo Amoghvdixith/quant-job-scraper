@@ -4,45 +4,6 @@
    "events": [
     {
      "action": "resting it until 2026-12-20, then it is tried again; if it keeps failing, check its entry in careers_sites_manual.yaml",
-     "area": "Careers sites | JPMorgan Chase",
-     "kind": "problem",
-     "what": "failed on 3 runs in a row (last: JSONDecodeError: Expecting value: line 1 column 1 (char 0))"
-    }
-   ],
-   "sources": {
-    "Careers sites": {
-     "errors": 3,
-     "found": 4168
-    },
-    "Indeed": {
-     "errors": 0,
-     "found": 130
-    },
-    "LinkedIn": {
-     "errors": 14,
-     "found": 2057
-    },
-    "NHS Jobs": {
-     "errors": 0,
-     "found": 3579
-    },
-    "eFinancialCareers": {
-     "errors": 0,
-     "found": 4324
-    }
-   },
-   "summary": {
-    "emailed": true,
-    "jobs_in_email": 25,
-    "new_jobs": 25,
-    "raw_results": 14258
-   },
-   "utc": "2026-12-17T17:46:46+00:00"
-  },
-  {
-   "events": [
-    {
-     "action": "resting it until 2026-12-20, then it is tried again; if it keeps failing, check its entry in careers_sites_manual.yaml",
      "area": "Careers sites | Bain Capital",
      "kind": "problem",
      "what": "failed on 3 runs in a row (last: HTTPError: 404 Client Error: Not Found for url: https://api.ashbyhq.com/posting-api/job-board/bain-capital)"
@@ -1640,6 +1601,38 @@
     "raw_results": 16655
    },
    "utc": "2026-12-27T17:39:48+00:00"
+  },
+  {
+   "events": [],
+   "sources": {
+    "Careers sites": {
+     "errors": 3,
+     "found": 4090
+    },
+    "Indeed": {
+     "errors": 0,
+     "found": 235
+    },
+    "LinkedIn": {
+     "errors": 5,
+     "found": 4848
+    },
+    "NHS Jobs": {
+     "errors": 0,
+     "found": 3468
+    },
+    "eFinancialCareers": {
+     "errors": 0,
+     "found": 4172
+    }
+   },
+   "summary": {
+    "emailed": true,
+    "jobs_in_email": 7,
+    "new_jobs": 7,
+    "raw_results": 16813
+   },
+   "utc": "2026-12-27T23:37:55+00:00"
   }
  ],
  "sites": {
@@ -1661,7 +1654,7 @@
    "last_error": "HTTPError: 429 Too Many Requests: Workday is refusing this run (https://bmo.wd3.myworkdayjobs.com not tried)"
   },
   "Bain Capital": {
-   "failed_runs": 1,
+   "failed_runs": 2,
    "last_error": "HTTPError: 404 Client Error: Not Found for url: https://api.ashbyhq.com/posting-api/job-board/bain-capital",
    "rest_until": "2026-12-27"
   },
@@ -1729,6 +1722,7 @@
    "last_error": "HTTPError: 429 Too Many Requests: Workday is refusing this run (https://invesco.wd1.myworkdayjobs.com not tried)"
   },
   "JPMorgan Chase": {
+   "failed_runs": 1,
    "last_error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)"
   },
   "Julius Baer": {
@@ -1757,7 +1751,7 @@
    "last_error": "HTTPError: 429 Too Many Requests: Workday is refusing this run (https://mmc.wd1.myworkdayjobs.com not tried)"
   },
   "MetLife": {
-   "failed_runs": 1,
+   "failed_runs": 2,
    "last_error": "HTTPError: 404 Client Error: Not Found for url: https://api.lever.co/v0/postings/metlife?mode=json",
    "rest_until": "2026-12-27"
   },
