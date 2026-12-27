@@ -266,17 +266,17 @@
     }
    },
    "https://quantchallenges.com/challenges/2026-ssc-student-research-presentation-awards-quantitative-finance-section-qc-2900": {
-    "checked": "2026-12-15",
+    "checked": "2026-12-27",
     "hackathon": {
      "category": "Alpha research",
      "dates": "",
      "deadline": null,
      "eligibility": "",
-     "eligibility_text": "Students who had not completed degree requirements by 2025-12-31; quantitative finance is an eligible section; in-person attendance",
+     "eligibility_text": "Students worldwide who had not defended or completed degree requirements by 31 Dec 2025; quantitative finance falls under the Actuarial Science Section; in-person attendance required",
      "first_seen": "",
-     "format": "See official rules",
+     "format": "In person",
      "organiser": "Statistical Society of Canada",
-     "prize": "$25K",
+     "prize": "",
      "quant_link": "",
      "source": "Quant Challenges",
      "status": "Entries closed \u00b7 Entries closed \u00b7 check next cycle",
@@ -2279,6 +2279,25 @@
      "url": "https://quantchallenges.com/challenges/imc-2027-launchpad-quant-trading-program-qc-3015"
     }
    },
+   "https://quantchallenges.com/challenges/imc-2027-launchpad-software-engineer-program-qc-3040": {
+    "checked": "2026-12-27",
+    "hackathon": {
+     "category": "Trading systems",
+     "dates": "",
+     "deadline": null,
+     "eligibility": "",
+     "eligibility_text": "Second-year / penultimate-year-by-Summer-2028 CS or Engineering undergraduates graduating Sept 2028 \u2013 July 2029 with US work authorization (Java or C++ preferred)",
+     "first_seen": "",
+     "format": "In person",
+     "organiser": "IMC Trading",
+     "prize": "",
+     "quant_link": "",
+     "source": "Quant Challenges",
+     "status": "Applications open \u00b7 Accepting entries",
+     "title": "IMC 2027 Launchpad Software Engineer Program",
+     "url": "https://quantchallenges.com/challenges/imc-2027-launchpad-software-engineer-program-qc-3040"
+    }
+   },
    "https://quantchallenges.com/challenges/imc-prosperity-4-global-trading-challenge-qc-2713": {
     "checked": "2026-12-02",
     "hackathon": {
@@ -4118,6 +4137,7 @@
   "hackout2027": "2026-11-11T23:07:39",
   "ibmqiskithackathonbangladesh": "2026-11-11T23:07:39",
   "imc2027launchpadquanttradingprogram": "2026-12-11T16:45:51",
+  "imc2027launchpadsoftwareengineerprogram": "2026-12-27T16:45:52",
   "janestreetprotocolemulatorasiccompetition": "2026-11-24T04:46:19",
   "keanuhackthis2027": "2026-11-11T23:07:39",
   "lancasterfinancialeconometricsprizefinec2027": "2026-11-11T23:07:39",

@@ -3,45 +3,6 @@
   {
    "events": [
     {
-     "action": "not counted towards resting them; they are tried again next run",
-     "area": "Careers sites",
-     "kind": "problem",
-     "what": "51 sites failed in the same run (likely an outage or block at their hosting platform)"
-    }
-   ],
-   "sources": {
-    "Careers sites": {
-     "errors": 51,
-     "found": 4058
-    },
-    "Indeed": {
-     "errors": 0,
-     "found": 110
-    },
-    "LinkedIn": {
-     "errors": 11,
-     "found": 2182
-    },
-    "NHS Jobs": {
-     "errors": 0,
-     "found": 3409
-    },
-    "eFinancialCareers": {
-     "errors": 0,
-     "found": 4317
-    }
-   },
-   "summary": {
-    "emailed": true,
-    "jobs_in_email": 28,
-    "new_jobs": 28,
-    "raw_results": 14076
-   },
-   "utc": "2026-12-17T11:41:50+00:00"
-  },
-  {
-   "events": [
-    {
      "action": "resting it until 2026-12-20, then it is tried again; if it keeps failing, check its entry in careers_sites_manual.yaml",
      "area": "Careers sites | JPMorgan Chase",
      "kind": "problem",
@@ -1640,6 +1601,45 @@
     "raw_results": 16618
    },
    "utc": "2026-12-27T11:40:06+00:00"
+  },
+  {
+   "events": [
+    {
+     "action": "not counted towards resting them; they are tried again next run",
+     "area": "Careers sites",
+     "kind": "problem",
+     "what": "52 sites failed in the same run (likely an outage or block at their hosting platform)"
+    }
+   ],
+   "sources": {
+    "Careers sites": {
+     "errors": 52,
+     "found": 3982
+    },
+    "Indeed": {
+     "errors": 0,
+     "found": 80
+    },
+    "LinkedIn": {
+     "errors": 4,
+     "found": 4962
+    },
+    "NHS Jobs": {
+     "errors": 0,
+     "found": 3468
+    },
+    "eFinancialCareers": {
+     "errors": 0,
+     "found": 4163
+    }
+   },
+   "summary": {
+    "emailed": true,
+    "jobs_in_email": 13,
+    "new_jobs": 13,
+    "raw_results": 16655
+   },
+   "utc": "2026-12-27T17:39:48+00:00"
   }
  ],
  "sites": {
@@ -1727,6 +1727,9 @@
   },
   "Invesco": {
    "last_error": "HTTPError: 429 Too Many Requests: Workday is refusing this run (https://invesco.wd1.myworkdayjobs.com not tried)"
+  },
+  "JPMorgan Chase": {
+   "last_error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)"
   },
   "Julius Baer": {
    "last_error": "HTTPError: 429 Too Many Requests: Workday is refusing this run (https://juliusbaer.wd3.myworkdayjobs.com not tried)"
