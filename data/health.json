@@ -22,51 +22,6 @@
     },
     "Indeed": {
      "errors": 0,
-     "found": 151
-    },
-    "LinkedIn": {
-     "errors": 11,
-     "found": 2832
-    },
-    "NHS Jobs": {
-     "errors": 0,
-     "found": 3680
-    },
-    "eFinancialCareers": {
-     "errors": 0,
-     "found": 4282
-    }
-   },
-   "summary": {
-    "emailed": true,
-    "jobs_in_email": 14,
-    "new_jobs": 14,
-    "raw_results": 14945
-   },
-   "utc": "2026-12-19T05:39:12+00:00"
-  },
-  {
-   "events": [
-    {
-     "action": "not counted towards resting them; they are tried again next run",
-     "area": "Careers sites",
-     "kind": "problem",
-     "what": "49 sites failed in the same run (likely an outage or block at their hosting platform)"
-    },
-    {
-     "action": "skipped this run; each is retried when its rest ends",
-     "area": "Careers sites",
-     "kind": "fixed",
-     "what": "3 sites are resting after repeated failures"
-    }
-   ],
-   "sources": {
-    "Careers sites": {
-     "errors": 49,
-     "found": 4000
-    },
-    "Indeed": {
-     "errors": 0,
      "found": 170
     },
     "LinkedIn": {
@@ -1633,6 +1588,51 @@
     "raw_results": 15441
    },
    "utc": "2026-12-29T05:41:18+00:00"
+  },
+  {
+   "events": [
+    {
+     "action": "skipped this run; each is retried when its rest ends",
+     "area": "Careers sites",
+     "kind": "fixed",
+     "what": "2 sites are resting after repeated failures"
+    },
+    {
+     "action": "likely blocked or the site changed its page layout; the run carried on with the other sources. If it repeats next run, its scraper in jobscraper/sources needs a fix",
+     "area": "Indeed",
+     "kind": "problem",
+     "what": "found 17 jobs; it usually finds about 87"
+    }
+   ],
+   "sources": {
+    "Careers sites": {
+     "errors": 0,
+     "found": 4244
+    },
+    "Indeed": {
+     "errors": 0,
+     "found": 17
+    },
+    "LinkedIn": {
+     "errors": 1,
+     "found": 6143
+    },
+    "NHS Jobs": {
+     "errors": 0,
+     "found": 2280
+    },
+    "eFinancialCareers": {
+     "errors": 0,
+     "found": 4218
+    }
+   },
+   "summary": {
+    "emailed": true,
+    "jobs_in_email": 26,
+    "new_jobs": 26,
+    "raw_results": 16902
+   },
+   "utc": "2026-12-29T11:40:59+00:00"
   }
  ],
  "sites": {
