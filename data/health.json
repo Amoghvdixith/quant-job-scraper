@@ -3,51 +3,6 @@
   {
    "events": [
     {
-     "action": "not counted towards resting them; they are tried again next run",
-     "area": "Careers sites",
-     "kind": "problem",
-     "what": "49 sites failed in the same run (likely an outage or block at their hosting platform)"
-    },
-    {
-     "action": "skipped this run; each is retried when its rest ends",
-     "area": "Careers sites",
-     "kind": "fixed",
-     "what": "3 sites are resting after repeated failures"
-    }
-   ],
-   "sources": {
-    "Careers sites": {
-     "errors": 49,
-     "found": 4000
-    },
-    "Indeed": {
-     "errors": 0,
-     "found": 170
-    },
-    "LinkedIn": {
-     "errors": 2,
-     "found": 5539
-    },
-    "NHS Jobs": {
-     "errors": 0,
-     "found": 3679
-    },
-    "eFinancialCareers": {
-     "errors": 0,
-     "found": 4351
-    }
-   },
-   "summary": {
-    "emailed": true,
-    "jobs_in_email": 36,
-    "new_jobs": 36,
-    "raw_results": 17739
-   },
-   "utc": "2026-12-19T11:44:14+00:00"
-  },
-  {
-   "events": [
-    {
      "action": "skipped this run; each is retried when its rest ends",
      "area": "Careers sites",
      "kind": "fixed",
@@ -1633,6 +1588,51 @@
     "raw_results": 16902
    },
    "utc": "2026-12-29T11:40:59+00:00"
+  },
+  {
+   "events": [
+    {
+     "action": "not counted towards resting them; they are tried again next run",
+     "area": "Careers sites",
+     "kind": "problem",
+     "what": "49 sites failed in the same run (likely an outage or block at their hosting platform)"
+    },
+    {
+     "action": "skipped this run; each is retried when its rest ends",
+     "area": "Careers sites",
+     "kind": "fixed",
+     "what": "2 sites are resting after repeated failures"
+    }
+   ],
+   "sources": {
+    "Careers sites": {
+     "errors": 49,
+     "found": 4133
+    },
+    "Indeed": {
+     "errors": 0,
+     "found": 22
+    },
+    "LinkedIn": {
+     "errors": 19,
+     "found": 1739
+    },
+    "NHS Jobs": {
+     "errors": 0,
+     "found": 2843
+    },
+    "eFinancialCareers": {
+     "errors": 0,
+     "found": 4227
+    }
+   },
+   "summary": {
+    "emailed": true,
+    "jobs_in_email": 12,
+    "new_jobs": 12,
+    "raw_results": 12964
+   },
+   "utc": "2026-12-29T17:44:53+00:00"
   }
  ],
  "sites": {

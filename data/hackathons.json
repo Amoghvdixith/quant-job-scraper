@@ -3842,6 +3842,25 @@
      "url": "https://quantchallenges.com/challenges/two-sigma-using-news-to-predict-stock-movements-qc-2799"
     }
    },
+   "https://quantchallenges.com/challenges/uchicago-d-e-shaw-mental-math-competition-2027-qc-3041": {
+    "checked": "2026-12-29",
+    "hackathon": {
+     "category": "Trading systems",
+     "dates": "",
+     "deadline": null,
+     "eligibility": "",
+     "eligibility_text": "University of Chicago students of all experience levels (no advance preparation required)",
+     "first_seen": "",
+     "format": "In person",
+     "organiser": "University of Chicago Career Advancement \u00d7 D.E. Shaw",
+     "prize": "$13K",
+     "quant_link": "",
+     "source": "Quant Challenges",
+     "status": "Registration open \u00b7 Accepting entries",
+     "title": "UChicago \u00d7 D.E. Shaw Mental Math Competition 2027",
+     "url": "https://quantchallenges.com/challenges/uchicago-d-e-shaw-mental-math-competition-2027-qc-3041"
+    }
+   },
    "https://quantchallenges.com/challenges/uchicago-digital-assets-trading-competition-2026-qc-2751": {
     "checked": "2026-12-02",
     "hackathon": {
