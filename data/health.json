@@ -3,45 +3,6 @@
   {
    "events": [
     {
-     "action": "skipped this run; each is retried when its rest ends",
-     "area": "Careers sites",
-     "kind": "fixed",
-     "what": "3 sites are resting after repeated failures"
-    }
-   ],
-   "sources": {
-    "Careers sites": {
-     "errors": 0,
-     "found": 4150
-    },
-    "Indeed": {
-     "errors": 0,
-     "found": 454
-    },
-    "LinkedIn": {
-     "errors": 3,
-     "found": 5458
-    },
-    "NHS Jobs": {
-     "errors": 0,
-     "found": 3679
-    },
-    "eFinancialCareers": {
-     "errors": 0,
-     "found": 4360
-    }
-   },
-   "summary": {
-    "emailed": true,
-    "jobs_in_email": 14,
-    "new_jobs": 14,
-    "raw_results": 18101
-   },
-   "utc": "2026-12-19T23:40:06+00:00"
-  },
-  {
-   "events": [
-    {
      "action": "back in every run",
      "area": "Careers sites | JPMorgan Chase",
      "kind": "fixed",
@@ -1633,6 +1594,45 @@
     "raw_results": 14180
    },
    "utc": "2026-12-29T23:41:08+00:00"
+  },
+  {
+   "events": [
+    {
+     "action": "skipped this run; each is retried when its rest ends",
+     "area": "Careers sites",
+     "kind": "fixed",
+     "what": "2 sites are resting after repeated failures"
+    }
+   ],
+   "sources": {
+    "Careers sites": {
+     "errors": 0,
+     "found": 4217
+    },
+    "Indeed": {
+     "errors": 0,
+     "found": 34
+    },
+    "LinkedIn": {
+     "errors": 11,
+     "found": 2249
+    },
+    "NHS Jobs": {
+     "errors": 0,
+     "found": 1699
+    },
+    "eFinancialCareers": {
+     "errors": 0,
+     "found": 4228
+    }
+   },
+   "summary": {
+    "emailed": true,
+    "jobs_in_email": 6,
+    "new_jobs": 6,
+    "raw_results": 12427
+   },
+   "utc": "2026-12-30T05:37:48+00:00"
   }
  ],
  "sites": {
