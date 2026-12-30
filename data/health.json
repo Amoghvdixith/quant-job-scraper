@@ -1,38 +1,6 @@
 {
  "runs": [
   {
-   "events": [],
-   "sources": {
-    "Careers sites": {
-     "errors": 2,
-     "found": 4374
-    },
-    "Indeed": {
-     "errors": 0,
-     "found": 124
-    },
-    "LinkedIn": {
-     "errors": 1,
-     "found": 5932
-    },
-    "NHS Jobs": {
-     "errors": 0,
-     "found": 3607
-    },
-    "eFinancialCareers": {
-     "errors": 0,
-     "found": 4346
-    }
-   },
-   "summary": {
-    "emailed": true,
-    "jobs_in_email": 11,
-    "new_jobs": 11,
-    "raw_results": 18383
-   },
-   "utc": "2026-12-20T17:40:12+00:00"
-  },
-  {
    "events": [
     {
      "action": "resting it until 2026-12-23, then it is tried again; if it keeps failing, check its entry in careers_sites_manual.yaml",
@@ -1645,6 +1613,51 @@
     "raw_results": 11872
    },
    "utc": "2026-12-30T17:40:58+00:00"
+  },
+  {
+   "events": [
+    {
+     "action": "skipped this run; each is retried when its rest ends",
+     "area": "Careers sites",
+     "kind": "fixed",
+     "what": "2 sites are resting after repeated failures"
+    },
+    {
+     "action": "likely blocked or the site changed its page layout; the run carried on with the other sources. If it repeats next run, its scraper in jobscraper/sources needs a fix",
+     "area": "LinkedIn",
+     "kind": "problem",
+     "what": "found 700 jobs; it usually finds about 4756"
+    }
+   ],
+   "sources": {
+    "Careers sites": {
+     "errors": 0,
+     "found": 4228
+    },
+    "Indeed": {
+     "errors": 0,
+     "found": 24
+    },
+    "LinkedIn": {
+     "errors": 30,
+     "found": 700
+    },
+    "NHS Jobs": {
+     "errors": 0,
+     "found": 2839
+    },
+    "eFinancialCareers": {
+     "errors": 0,
+     "found": 4159
+    }
+   },
+   "summary": {
+    "emailed": true,
+    "jobs_in_email": 18,
+    "new_jobs": 18,
+    "raw_results": 11950
+   },
+   "utc": "2026-12-30T23:41:51+00:00"
   }
  ],
  "sites": {
