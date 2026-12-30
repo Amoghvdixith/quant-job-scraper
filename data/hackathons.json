@@ -3073,6 +3073,25 @@
      "url": "https://quantchallenges.com/challenges/qminers-algo-trade-arena-2026-qc-2947"
     }
    },
+   "https://quantchallenges.com/challenges/quant-ai-hackathon-2027-qc-3042": {
+    "checked": "2026-12-30",
+    "hackathon": {
+     "category": "Financial ML",
+     "dates": "",
+     "deadline": null,
+     "eligibility": "",
+     "eligibility_text": "Students, researchers, developers, and technology enthusiasts globally",
+     "first_seen": "",
+     "format": "Online",
+     "organiser": "Epicentral Pvt Ltd / American Society for Engineers (AMSE)",
+     "prize": "$1K",
+     "quant_link": "",
+     "source": "Quant Challenges",
+     "status": "Registration open \u00b7 Accepting entries",
+     "title": "Quant AI Hackathon 2027",
+     "url": "https://quantchallenges.com/challenges/quant-ai-hackathon-2027-qc-3042"
+    }
+   },
    "https://quantchallenges.com/challenges/quant-tools-hackathon-qc-2757": {
     "checked": "2026-12-29",
     "hackathon": {
