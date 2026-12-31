@@ -2945,6 +2945,25 @@
      "url": "https://quantchallenges.com/challenges/ordeflow-001-qc-2784"
     }
    },
+   "https://quantchallenges.com/challenges/parallax-quantitative-trading-challenge-nsut-spacecon-27-qc-3043": {
+    "checked": "2026-12-31",
+    "hackathon": {
+     "category": "Trading systems",
+     "dates": "",
+     "deadline": null,
+     "eligibility": "",
+     "eligibility_text": "Currently enrolled college or university students; Python bots only",
+     "first_seen": "",
+     "format": "Hybrid",
+     "organiser": "Nakshatra \u2014 NSUT Delhi",
+     "prize": "30K INR",
+     "quant_link": "",
+     "source": "Quant Challenges",
+     "status": "Registration open \u00b7 Accepting entries",
+     "title": "Parallax - Quantitative Trading Challenge (NSUT SpaceCon'27)",
+     "url": "https://quantchallenges.com/challenges/parallax-quantitative-trading-challenge-nsut-spacecon-27-qc-3043"
+    }
+   },
    "https://quantchallenges.com/challenges/point72-academy-national-case-competition-2026-us-qc-2946": {
     "checked": "2026-11-20",
     "hackathon": {
@@ -3114,6 +3133,25 @@
      "status": "Entries closed \u00b7 Entries closed \u00b7 check next cycle",
      "title": "Quant Tools Hackathon",
      "url": "https://quantchallenges.com/challenges/quant-tools-hackathon-qc-2757"
+    }
+   },
+   "https://quantchallenges.com/challenges/quantai-hackathon-plinth-2027-lnmiit-jaipur-qc-3044": {
+    "checked": "2026-12-31",
+    "hackathon": {
+     "category": "Financial ML",
+     "dates": "",
+     "deadline": null,
+     "eligibility": "",
+     "eligibility_text": "Undergraduate and postgraduate students across India",
+     "first_seen": "",
+     "format": "Hybrid",
+     "organiser": "Finlogue \u2014 LNMIIT Jaipur",
+     "prize": "15K INR",
+     "quant_link": "",
+     "source": "Quant Challenges",
+     "status": "Registration open \u00b7 Accepting entries",
+     "title": "QuantAI Hackathon (PLINTH 2027 \u2014 LNMIIT Jaipur)",
+     "url": "https://quantchallenges.com/challenges/quantai-hackathon-plinth-2027-lnmiit-jaipur-qc-3044"
     }
    },
    "https://quantchallenges.com/challenges/quantalytics-prometeo-2026-qc-2786": {
@@ -3399,6 +3437,25 @@
      "status": "Open \u00b7 Accepting entries",
      "title": "SET Crypto Trading Competition",
      "url": "https://quantchallenges.com/challenges/set-crypto-trading-competition-qc-2980"
+    }
+   },
+   "https://quantchallenges.com/challenges/shaastra-2027-algo-trading-hackathon-catalyst-qc-3045": {
+    "checked": "2026-12-31",
+    "hackathon": {
+     "category": "Trading systems",
+     "dates": "",
+     "deadline": null,
+     "eligibility": "",
+     "eligibility_text": "Registered student teams of 2\u20133 members attending Shaastra 2027 at IIT Madras",
+     "first_seen": "",
+     "format": "In person",
+     "organiser": "Indian Institute of Technology (IIT) Madras",
+     "prize": "50K INR",
+     "quant_link": "",
+     "source": "Quant Challenges",
+     "status": "Registration open \u00b7 Accepting entries",
+     "title": "Shaastra 2027 Algo Trading Hackathon (Catalyst)",
+     "url": "https://quantchallenges.com/challenges/shaastra-2027-algo-trading-hackathon-catalyst-qc-3045"
     }
    },
    "https://quantchallenges.com/challenges/solana-prediction-markets-hack-qc-2922": {
