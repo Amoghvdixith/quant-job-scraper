@@ -27,4 +27,4 @@ jobs:
           cache: pip
       - run: pip install -r requirements.txt pytest==8.4.2 ruff==0.14.5
       - run: ruff check jobscraper tests
-      - run: pytest -q
+      - run: python -m pytest -q
