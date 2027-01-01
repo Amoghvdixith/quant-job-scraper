@@ -25,6 +25,7 @@ from datetime import date
 from bs4 import BeautifulSoup
 
 from ..http import polite_get, session
+from ..util import utc_today
 
 log = logging.getLogger(__name__)
 
@@ -371,7 +372,7 @@ def _devpost_page(s, url: str, stats: dict) -> tuple[str, str]:
 
 def collect(cfg: dict, stats: dict, cache: dict, manual: list[dict], today: date | None = None) -> list[Hackathon]:
     """Every hackathon that passes the rules, keyed by title so one listed twice shows once."""
-    today = today or date.today()
+    today = today or utc_today()
     hcfg = cfg.get("hackathons", {}) or {}
     sources = hcfg.get("sources", ["quant_challenges", "devpost", "manual"])
     raw: list[Hackathon] = []

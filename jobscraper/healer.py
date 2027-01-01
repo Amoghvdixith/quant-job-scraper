@@ -23,6 +23,7 @@ from dataclasses import dataclass, field
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from typing import Callable
+from .util import save_text, utc_today
 
 log = logging.getLogger("jobscraper.healer")
 
@@ -51,7 +52,8 @@ class Event:
 class Healer:
     path: Path
     sleep: Callable[[float], None] = time.sleep
-    today: date = field(default_factory=date.today)
+    today: date = field(default_factory=utc_today)
+    workday_file_hours: float | None = None   # age of the Workday file your PC saved, when one was used
     state: dict = field(default_factory=dict)
     events: list[Event] = field(default_factory=list)
     _streak: dict[str, int] = field(default_factory=dict)
@@ -94,12 +96,24 @@ class Healer:
             try:
                 out = fn(stat)
             except Exception as second:
+                self._count_error(label, stat, second)
                 self._failed(label, name, second)
                 return None
             self.record("fixed", label, f"'{name}' failed ({_short(first)})", "worked on a second try")
         with self._lock:
             self._streak[label] = 0
         return out
+
+    def _count_error(self, label: str, stat: dict, err: Exception) -> None:
+        """D7: counts each kind of error per source (shown in data/last_run.json), and logs the full
+        traceback the first time a kind appears for a source, so a parser bug isn't just "0 results"."""
+        kind = type(err).__name__
+        with self._lock:
+            kinds = stat.setdefault("error_kinds", {}) if isinstance(stat, dict) else {}
+            first = kind not in kinds
+            kinds[kind] = kinds.get(kind, 0) + 1
+        if first:
+            log.warning("%s | first %s this run", label, kind, exc_info=err)
 
     def _failed(self, label: str, name: str, err: Exception) -> None:
         with self._lock:
@@ -132,6 +146,7 @@ class Healer:
             try:
                 out = fn(stat)
             except Exception as second:
+                self._count_error("Careers sites", stat, second)
                 log.warning("Careers sites | %s failed twice: %s", site, second)
                 with self._lock:
                     self._site_results[site] = False
@@ -165,20 +180,31 @@ class Healer:
         """Many careers sites failing in the same run is an outage or block at the hosting platform
         (e.g. Workday returning errors or a challenge page for every site it hosts), not a change at
         each firm, so those failures don't count towards resting them. Without this, a few hours'
-        outage would rest dozens of sites for days. A single site that keeps failing still rests."""
+        outage would rest dozens of sites for days. A single site that keeps failing still rests.
+        D4: Workday refusing GitHub is known and expected, so it gets its own status line instead of
+        an "outage" alarm in every run, which used to hide real failures."""
         with self._lock:
             hit = list(self._site_errors)
-            if len(hit) < OUTAGE_SITES:
+            workday = [s for s in hit if _is_workday_block(self._site_errors[s])]
+            others = [s for s in hit if s not in workday]
+            forgive = workday + (others if len(others) >= OUTAGE_SITES else [])
+            if not forgive:
                 return
-            for site in hit:
+            for site in forgive:
                 rec = dict(self._site_before.pop(site, {}))
                 rec["last_error"] = _short(self._site_errors.pop(site))
                 self.state["sites"][site] = rec
-        self.events = [e for e in self.events if not (e.kind == "problem" and e.area.removeprefix("Careers sites | ") in hit
+        self.events = [e for e in self.events if not (e.kind == "problem" and e.area.removeprefix("Careers sites | ") in forgive
                                                       and "runs in a row" in e.what)]
-        self.record("problem", "Careers sites",
-                    f"{len(hit)} sites failed in the same run (likely an outage or block at their hosting platform)",
-                    "not counted towards resting them; they are tried again next run")
+        if workday:
+            age = self.workday_file_hours
+            where = (f"read from your PC instead (file {age:.0f} hours old)" if age is not None else
+                     "and no recent file from your PC, so these banks were searched on LinkedIn instead")
+            self.record("fixed", "Workday", f"Workday blocked GitHub for {len(workday)} sites (known)", where)
+        if len(others) >= OUTAGE_SITES:
+            self.record("problem", "Careers sites",
+                        f"{len(others)} sites failed in the same run (likely an outage or block at their hosting platform)",
+                        "not counted towards resting them; they are tried again next run")
 
     def check_sources(self, stats: dict) -> None:
         """Flags sources that suddenly found far less than usual, and notes what was skipped."""
@@ -248,18 +274,30 @@ class Healer:
         run = {"utc": now, "sources": stats, "summary": summary, "events": [e.as_dict() for e in self.events]}
         self.state["runs"] = (self.state["runs"] + [run])[-KEEP_RUNS:]
         self.path.parent.mkdir(parents=True, exist_ok=True)
-        self.path.write_text(json.dumps(self.state, indent=1, sort_keys=True))
-        (self.path.parent / "HEALTH.md").write_text(self.report())
+        save_text(self.path, json.dumps(self.state, indent=1, sort_keys=True))
+        save_text(self.path.parent / "HEALTH.md", self.report())
+
+    def _known_areas(self, runs: list[dict]) -> set[str]:
+        """Areas that already had a problem in the previous run (D4: only new failures are shouted about)."""
+        if not runs:
+            return set()
+        return {e["area"] for e in runs[-1].get("events", []) if e["kind"] == "problem"}
 
     def email_section(self) -> str:
-        """Short HTML for the digest email; empty when nothing happened."""
+        """Short HTML for the digest email; empty when nothing happened. Problems already reported in
+        the previous run are summed up in one line, so a new failure stands out."""
         if not self.events:
             return ""
         import html
+        known = self._known_areas(self.state.get("runs", []))
+        shown = [e for e in self.events if not (e.kind == "problem" and e.area in known)]
+        repeats = len(self.events) - len(shown)
         items = "".join(
             f"<li><b>{'Needs a look' if e.kind == 'problem' else 'Fixed'}:</b> {html.escape(e.area)}: "
             f"{html.escape(e.what)}. {html.escape(e.action[0].upper() + e.action[1:])}.</li>"
-            for e in sorted(self.events, key=lambda e: e.kind != "problem")[:15])
+            for e in sorted(shown, key=lambda e: e.kind != "problem")[:15])
+        if repeats:
+            items += f"<li>{repeats} problem(s) already reported in the last run are still open (see data/HEALTH.md).</li>"
         return f"<p><b>Run health</b> (full report in data/HEALTH.md):</p><ul style='font-size:13px'>{items}</ul>"
 
     def report(self) -> str:
@@ -267,6 +305,9 @@ class Healer:
         last = runs[-1] if runs else {"utc": "never", "sources": {}, "summary": {}, "events": []}
         problems = [e for e in last["events"] if e["kind"] == "problem"]
         fixed = [e for e in last["events"] if e["kind"] == "fixed"]
+        known = self._known_areas(runs[:-1])
+        new_problems = [e for e in problems if e["area"] not in known]
+        old_problems = [e for e in problems if e["area"] in known]
         lines = [
             "# Quant job scraper: health report",
             "",
@@ -285,8 +326,10 @@ class Healer:
             s = last["summary"]
             lines += [f"Jobs in email: {s.get('jobs_in_email', '?')}, new: {s.get('new_jobs', '?')}, "
                       f"raw results: {s.get('raw_results', '?')}, emailed: {s.get('emailed', '?')}.", ""]
-        lines += ["## Needs a look", ""]
-        lines += [f"- **{e['area']}**: {e['what']}. {_cap(e['action'])}." for e in problems] or ["- Nothing."]
+        lines += ["## Needs a look (new this run)", ""]
+        lines += [f"- **{e['area']}**: {e['what']}. {_cap(e['action'])}." for e in new_problems] or ["- Nothing new."]
+        lines += ["", "## Still failing (already reported in an earlier run)", ""]
+        lines += [f"- **{e['area']}**: {e['what']}." for e in old_problems] or ["- Nothing."]
         lines += ["", "## Fixed automatically", ""]
         lines += [f"- **{e['area']}**: {e['what']}. {_cap(e['action'])}." for e in fixed] or ["- Nothing."]
         resting = {k: v for k, v in self.state["sites"].items() if v.get("rest_until", "") > self.today.isoformat()}
@@ -313,6 +356,11 @@ class Healer:
         lines += ["", f"## Most frequent problems, last {len(runs)} runs", ""]
         lines += [f"- {a}: {n} run(s)" for a, n in sorted(counts.items(), key=lambda x: -x[1])[:10]] or ["- None."]
         return "\n".join(lines) + "\n"
+
+
+def _is_workday_block(err: Exception) -> bool:
+    text = str(err)
+    return "Workday is refusing" in text or ("429" in text and "myworkdayjobs" in text)
 
 
 def _short(e: Exception) -> str:

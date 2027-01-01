@@ -19,6 +19,7 @@ import yaml
 
 from . import institutions
 from .http import session
+from .util import save_text
 
 log = logging.getLogger("discover")
 ROOT = Path(__file__).resolve().parent.parent
@@ -191,12 +192,12 @@ def main() -> None:
     for x in sites:
         unique.setdefault((x["platform"], x["id"]), x)
     OUT.parent.mkdir(parents=True, exist_ok=True)
-    OUT.write_text(json.dumps(sorted(unique.values(), key=lambda x: x["institution"]), indent=1))
+    save_text(OUT, json.dumps(sorted(unique.values(), key=lambda x: x["institution"]), indent=1))
     by = {}
     for x in unique.values():
         by[x["platform"]] = by.get(x["platform"], 0) + 1
     log.info("Found careers sites for %d institutions: %s", len(unique), by)
-    REPORT.write_text(json.dumps({"found": len(unique), "by_platform": by,
+    save_text(REPORT, json.dumps({"found": len(unique), "by_platform": by,
                                   "not_found (searched on LinkedIn by name instead)": missing}, indent=1))
 
 

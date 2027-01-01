@@ -32,6 +32,7 @@ from pathlib import Path
 import requests
 import yaml
 from bs4 import BeautifulSoup
+from .util import save_text
 
 log = logging.getLogger(__name__)
 FILE = Path(__file__).resolve().parent.parent / "data" / "sponsor_registers.json"
@@ -289,7 +290,7 @@ def update_uk_cos(force: bool = False) -> None:
         _merge_years(merged, data)
         merged["sources"].append(src["ref"])
         merged["source_pages"].append(src["page"])
-    UK_COS_FILE.write_text(json.dumps(merged, separators=(",", ":"), sort_keys=True))
+    save_text(UK_COS_FILE, json.dumps(merged, separators=(",", ":"), sort_keys=True))
     log.info("UK CoS figures: %d sponsors, years %s", len(merged["SW"]), merged["years"])
 
 
@@ -355,8 +356,8 @@ def update() -> None:
             if old_details.get(country):
                 details[country] = old_details[country]
     FILE.parent.mkdir(parents=True, exist_ok=True)
-    FILE.write_text(json.dumps(out))
-    DETAILS_FILE.write_text(json.dumps(details, separators=(",", ":"), sort_keys=True))
+    save_text(FILE, json.dumps(out))
+    save_text(DETAILS_FILE, json.dumps(details, separators=(",", ":"), sort_keys=True))
     try:
         update_uk_cos()
     except Exception as e:

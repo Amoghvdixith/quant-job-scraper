@@ -14,3 +14,7 @@ exclude:
   - {platform: ashby, id: artemis}
   # Returns 401 Unauthorized since 8 Nov 2026; Blackstone is searched on LinkedIn by name instead.
   - {platform: workday, id: blackstone.wd1/Blackstone_Careers}
+  # B4: 404 Not Found on every run since December 2026 (board gone or renamed). Searched on LinkedIn
+  # by name instead until the right board id is found.
+  - {platform: ashby, id: bain-capital}
+  - {platform: lever, id: metlife}

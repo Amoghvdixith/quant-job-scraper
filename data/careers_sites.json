@@ -45,11 +45,6 @@
   "institution": "BMO"
  },
  {
-  "platform": "ashby",
-  "id": "bain-capital",
-  "institution": "Bain Capital"
- },
- {
   "platform": "workday",
   "id": "barclays.wd3/External_Career_Site_Barclays",
   "institution": "Barclays"
@@ -278,11 +273,6 @@
   "platform": "greenhouse",
   "id": "marshallwace",
   "institution": "Marshall Wace"
- },
- {
-  "platform": "lever",
-  "id": "metlife",
-  "institution": "MetLife"
  },
  {
   "platform": "workday",

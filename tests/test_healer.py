@@ -123,7 +123,9 @@ def test_scrape_uses_the_problem_solver(tmp_path, monkeypatch):
     h = Healer.load(tmp_path / "health.json", sleep=lambda s: None)
     jobs, stats = main.scrape({}, [], 0, h)
     assert len(jobs) == 2
-    assert stats == {"Indeed": {"found": 1, "errors": 1}, "Careers sites": {"found": 1, "errors": 1}}
+    # D7: each kind of error is counted per source.
+    assert stats == {"Indeed": {"found": 1, "errors": 1, "error_kinds": {"RuntimeError": 1}},
+                     "Careers sites": {"found": 1, "errors": 1, "error_kinds": {"RuntimeError": 1}}}
     assert h.state["sites"]["Acme Bank"]["failed_runs"] == 1
 
 

@@ -14,7 +14,8 @@ from .models import Job
 def build_email(jobs: list[Job], new_keys: set[str], stats: dict, attachment: Path, sender: str, to: str,
                 max_age_days: int = 5, hackathons: list | None = None,
                 new_hackathons: set[str] | None = None, startups: list | None = None,
-                new_startups: set[str] | None = None, health_html: str = "") -> EmailMessage:
+                new_startups: set[str] | None = None, health_html: str = "", closing: list | None = None,
+                tracker_html: str = "") -> EmailMessage:
     # main.py passes only listings no earlier email showed (see dedup.py), so every job here is new.
     new_jobs = [j for j in jobs if j.key in new_keys]
     msg = EmailMessage()
@@ -23,7 +24,7 @@ def build_email(jobs: list[Job], new_keys: set[str], stats: dict, attachment: Pa
     if not jobs and not hackathons and not startups:
         msg["Subject"] = "Quant jobs: no new listings"
         msg.set_content(NO_NEW_MESSAGE)
-        msg.add_alternative(f"<p>{NO_NEW_MESSAGE}</p>{health_html}", subtype="html")
+        msg.add_alternative(f"<p>{NO_NEW_MESSAGE}</p>{_closing_html(closing)}{tracker_html}{health_html}", subtype="html")
         return msg
     msg["Subject"] = f"Quant jobs: {len(new_jobs)} new"
 
@@ -39,9 +40,8 @@ def build_email(jobs: list[Job], new_keys: set[str], stats: dict, attachment: Pa
     interns_top = sorted(interns, key=lambda j: (j.key not in new_keys, -(j.posted or date.min).toordinal()))[:15]
     gov = [j for j in jobs if j.government]
     gov_top = sorted(gov, key=lambda j: (j.key not in new_keys, -(j.posted or date.min).toordinal()))[:15]
-    # The UK and the other focus countries first (config.yaml: country_focus), then sponsorship.
-    top = sorted(new_jobs, key=lambda j: (j.country_rank, bool(j.visa_route), j.sponsorship != "Yes",
-                                          not j.employer_sponsor.startswith("Yes"), j.tier))[:20]
+    # The UK and the other focus countries first (config.yaml: country_focus), then the score (C6).
+    top = sorted(new_jobs, key=lambda j: (j.country_rank, -j.score, bool(j.visa_route), j.tier))[:20]
     uk = sum(j.country == "United Kingdom" for j in new_jobs)
     focus = sum(1 < j.country_rank <= 2 for j in new_jobs)
     focus_line = f"{uk} in the UK and {focus} in Ireland, the Netherlands, Germany or Luxembourg, listed first."
@@ -53,7 +53,9 @@ def build_email(jobs: list[Job], new_keys: set[str], stats: dict, attachment: Pa
         f"Found this run: {source_line}.",
         "",
     ]
-    text += [f"- {j.title} | {j.company} | {j.where} | sponsorship: {j.sponsorship} | apply: {j.apply_link}" for j in top]
+    text += [f"- [{j.score}] {j.title} | {j.company} | {j.where} | sponsorship: {j.sponsorship}"
+             f"{' | ' + j.salary_note if j.salary_note else ''}{' | ALREADY APPLIED (' + j.applied + ')' if j.applied else ''}"
+             f" | apply: {j.apply_link}" for j in top]
     text += ["", f"{len(remote)} remote jobs (all in the 'Remote Jobs' sheet):"]
     text += [f"- {j.title} | {j.company} | {j.where} | apply: {j.apply_link}" for j in remote_top]
     text += ["", f"{len(grads)} graduate schemes (all in the 'Graduate Schemes' sheet):"]
@@ -117,7 +119,8 @@ def build_email(jobs: list[Job], new_keys: set[str], stats: dict, attachment: Pa
         "Jobs shown in an earlier email, or the same job on another site, are left out.</p>"
         f"<p>{html.escape(focus_line)}</p>"
         f"<p>The full list is in the attached Excel file.</p>"
-        f"{'<p>Top new jobs:</p>' if top else ''}{table}{remote_table}{grads_table}{interns_table}{gov_table}{hack_table}{startup_table}{health_html}"
+        f"{_closing_html(closing)}{tracker_html}"
+        f"{'<p>Top new jobs (score out of 100, best first within each country group):</p>' if top else ''}{table}{remote_table}{grads_table}{interns_table}{gov_table}{hack_table}{startup_table}{health_html}"
         f"<p style='color:#666;font-size:12px'>Found this run: {html.escape(source_line)}.</p>"
         "<p style='color:#666;font-size:12px'>People sponsored: UK figures are certificates of sponsorship "
         "assigned to the employer (Home Office FOI release, see the Excel file for years and source); "
@@ -134,13 +137,27 @@ def build_email(jobs: list[Job], new_keys: set[str], stats: dict, attachment: Pa
     return msg
 
 
+def _closing_html(closing: list | None) -> str:
+    """C5: reminders for jobs already emailed that close within 7 days."""
+    if not closing:
+        return ""
+    items = "".join(f"<li><b>closes {html.escape(j.closing_date)}</b>: <a href='{html.escape(j.apply_link)}'>"
+                    f"{html.escape(j.title)}</a> at {html.escape(j.company)}</li>" for j in closing[:15])
+    return f"<p><b>Closing soon</b> (from earlier emails):</p><ul>{items}</ul>"
+
+
 def _table(jobs: list[Job]) -> str:
     rows = "".join(
-        f"<tr><td><a href='{html.escape(j.url)}'>{html.escape(j.title)}</a></td>"
-        f"<td>{html.escape(j.company)}</td><td>{html.escape(j.where)}</td>"
+        f"<tr><td>{j.score or ''}</td><td><a href='{html.escape(j.url)}'>{html.escape(j.title)}</a>"
+        + (f"<br><small style='color:#b00'><b>Already applied ({html.escape(j.applied)})</b></small>" if j.applied else "")
+        + (f"<br><small>Needs {html.escape(j.language_note)}</small>" if j.language_note else "")
+        + f"</td><td>{html.escape(j.company)}<br><small><a href='{html.escape(j.people_link)}'>people</a></small></td>"
+        f"<td>{html.escape(j.where)}</td>"
         f"<td>{html.escape(j.sponsorship)}"
         + (f"<br><small><b>{html.escape(j.visa_route)}</b></small>" if j.visa_route else "")
         + (f"<br><small>{html.escape(j.sponsor_summary)}</small>" if j.sponsor_summary else "")
+        + (f"<br><small>{html.escape(j.sponsor_note)}</small>" if j.sponsor_note else "")
+        + (f"<br><small style='color:#b00'>{html.escape(j.salary_note)}</small>" if j.salary_note else "")
         + f"</td><td>{j.posted or ''}</td>"
         f"<td><a href='{html.escape(j.apply_link)}'>Apply</a> ({html.escape(j.apply_on)})</td>"
         f"<td><a href='{html.escape(j.tailor_link(max_len=6000))}'>Tailor CV</a><br>"
@@ -149,7 +166,7 @@ def _table(jobs: list[Job]) -> str:
     )
     return (
         "<table border='1' cellpadding='5' cellspacing='0' style='border-collapse:collapse;font-size:13px'>"
-        "<tr style='background:#1F3864;color:#fff'><th>Role</th><th>Company</th><th>Location</th>"
+        "<tr style='background:#1F3864;color:#fff'><th>Score</th><th>Role</th><th>Company</th><th>Location</th>"
         f"<th>Visa sponsorship</th><th>Posted</th><th>Apply</th><th>Claude</th></tr>{rows}</table>"
     )
 
@@ -179,7 +196,7 @@ def _startup_table(opps: list, new_keys: set[str]) -> str:
     )
     return (
         "<table border='1' cellpadding='5' cellspacing='0' style='border-collapse:collapse;font-size:13px'>"
-        "<tr style='background:#1F3864;color:#fff'><th>Role</th><th>Firm</th><th>What they do</th>"
+        "<tr style='background:#1F3864;color:#fff'><th>Score</th><th>Role</th><th>Firm</th><th>What they do</th>"
         f"<th>Location</th><th>Graduate fit</th><th>Visa sponsorship</th></tr>{rows}</table>"
     )
 

@@ -20,7 +20,9 @@ def search(role: dict, cfg: dict, stats: dict, country: str) -> list[Job]:
             search_term=query,
             country_indeed=country,
             hours_old=cfg["max_age_days"] * 24,
-            results_wanted=cfg.get("indeed_results_per_search", 30),
+            # B3: the UK gets more results per search than the rotating countries.
+            results_wanted=cfg.get("indeed_results_per_search_uk", 100) if country == "uk"
+            else cfg.get("indeed_results_per_search", 30),
             description_format="markdown",
             verbose=0,
         )

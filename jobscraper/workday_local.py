@@ -5,7 +5,14 @@ connection. The "Workday from my computer" workflow runs this on a self-hosted r
 a little before each digest run, and commits data/workday_jobs.json. The digest run on GitHub
 then uses those jobs instead of asking Workday itself (see main.workday_from_file).
 
-Run by hand with:  python -m jobscraper.workday_local
+It also runs the main LinkedIn searches (every role in linkedin_locations: Worldwide and the UK)
+and saves them to data/linkedin_jobs.json with their job ads. LinkedIn started refusing most of
+GitHub's requests in late December 2026 (4,766 jobs a run fell to 778); a home connection is
+refused far less. While that file is under 8 hours old the digest skips those searches, so GitHub
+only makes the rest (rotating countries, remote, target firms) and is refused less too.
+
+Run by hand with:  python -m jobscraper.workday_local            (Workday and LinkedIn)
+                   python -m jobscraper.workday_local --workday-only
 """
 from __future__ import annotations
 
@@ -19,11 +26,14 @@ from pathlib import Path
 import yaml
 
 from . import filters, institutions
-from .sources import careers
+from .sources import careers, linkedin
+from .util import save_text
 
 log = logging.getLogger("jobscraper.workday_local")
 ROOT = Path(__file__).resolve().parent.parent
 FILE = ROOT / "data" / "workday_jobs.json"
+LINKEDIN_FILE = ROOT / "data" / "linkedin_jobs.json"
+LINKEDIN_MAX_DESCRIPTIONS = 250
 # A home connection isn't refused, but Workday is still asked politely: this many seconds
 # between requests (GitHub's runs use careers.WORKDAY_GAP, 15 s).
 LOCAL_GAP = 4.0
@@ -77,7 +87,7 @@ def run() -> dict:
     # Only postings whose title fits a target role get their full ad read (one request each):
     # the digest run can't read Workday ads itself, and needs them for the experience,
     # qualification and sponsorship checks and the Tailor CV links.
-    wanted = [j for j in found if matcher.match(j.title, institutions.match(j.company))]
+    wanted = [j for j in found if matcher.match(j.title, institutions.match(j.company), company=j.company)]
     for job in wanted[:MAX_DESCRIPTIONS]:
         job.description = careers.fetch_description(job)
     out = {
@@ -87,9 +97,43 @@ def run() -> dict:
         "jobs": [{**j.to_dict(), "description": j.description} for j in wanted],
     }
     FILE.parent.mkdir(parents=True, exist_ok=True)
-    FILE.write_text(json.dumps(out, indent=0, sort_keys=True, ensure_ascii=False), encoding="utf-8")
+    save_text(FILE, json.dumps(out, indent=0, sort_keys=True, ensure_ascii=False))
     log.info("Saved %d matching postings from %d sites (%d failed) to %s",
              len(wanted), len(sites) - len(errors), len(errors), FILE)
+    return out
+
+
+def run_linkedin(cfg: dict | None = None, roles: list[dict] | None = None, search=None, read=None) -> dict:
+    """The digest's main LinkedIn searches, run from your computer, with the matching jobs' ads."""
+    cfg = cfg or yaml.safe_load((ROOT / "config.yaml").read_text(encoding="utf-8"))
+    roles = roles if roles is not None else yaml.safe_load((ROOT / "roles.yaml").read_text(encoding="utf-8"))["roles"]
+    search = search or linkedin.search
+    read = read or linkedin.fetch_description
+    matcher = filters.RoleMatcher(roles)
+    found: dict[str, object] = {}
+    stats = {"errors": 0}
+    searches = 0
+    for loc in cfg.get("linkedin_locations", ["Worldwide"]):
+        for role in roles:
+            searches += 1
+            for job in search(role, cfg, stats, loc):
+                found.setdefault(job.url, job)
+    wanted = [j for j in found.values()
+              if matcher.match(j.title, institutions.match(j.company), company=j.company)
+              and not filters.is_senior(j.title, cfg["senior_title_words"], institutions.match(j.company))
+              and not filters.is_student_only(j.title, cfg.get("first_student_intake_year"))
+              and not filters.is_excluded_location(j.location, cfg["excluded_locations"])]
+    for job in wanted[:LINKEDIN_MAX_DESCRIPTIONS]:
+        job.description = (read(job) or "")[:5000]  # enough for the checks; keeps the file (and repo) small
+    out = {
+        "fetched_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "searches": searches,
+        "failed_requests": stats["errors"],
+        "jobs": [{**j.to_dict(), "description": j.description} for j in wanted],
+    }
+    save_text(LINKEDIN_FILE, json.dumps(out, indent=0, sort_keys=True, ensure_ascii=False))
+    log.info("Saved %d matching LinkedIn postings from %d searches (%d failed requests) to %s",
+             len(wanted), searches, stats["errors"], LINKEDIN_FILE)
     return out
 
 
@@ -100,6 +144,11 @@ if __name__ == "__main__":
         log.info("Keeping the computer awake until the run ends")
     try:
         run()
+        if "--workday-only" not in sys.argv:
+            try:
+                run_linkedin()
+            except Exception as e:  # Workday's file is already saved; LinkedIn failing mustn't lose it
+                log.warning("LinkedIn searches failed: %s", e)
     finally:
         keep_awake(False)
     log.info("Took %.0f s", time.monotonic() - started)

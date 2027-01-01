@@ -1,0 +1,7 @@
+# Lint settings for the test workflow (D1): real mistakes only (undefined names, unused imports...),
+# not style.
+line-length = 130
+target-version = "py312"
+
+[lint]
+select = ["E9", "F"]

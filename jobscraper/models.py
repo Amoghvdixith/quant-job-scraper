@@ -46,6 +46,20 @@ class Job:
     country_rank: int = 9      # 1 = first group in config.yaml country_focus (the UK), 2 = next group...
     recruiter: bool = False
     description_checked: bool = False
+    read_attempts: int = 0     # times the ad was tried and couldn't be read (A3); given up after rules.MAX_READ_ATTEMPTS
+    qualification_note: str = ""   # a qualification mentioned but not required, e.g. "CFA (mentioned, not required)" (A6)
+    students_only: str = ""    # the ad's words limiting it to current students (C1)
+    graduates_welcome: bool | None = None  # the ad says graduates can apply (C1); None = not checked
+    salary_min: int | None = None  # lowest yearly £ figure in the ad (C2)
+    salary_note: str = ""      # e.g. "Below Skilled Worker minimum (£33,400)" (C2)
+    language: str = ""         # a language the ad requires that you don't speak, e.g. "German (fluent)" (C4)
+    language_note: str = ""    # a title tag that often means the local language is needed (C4)
+    closing_date: str = ""     # ISO date the ad says applications close (C5)
+    job_board: bool = False    # "company" is a job board, not the employer (A8)
+    sponsor_note: str = ""     # e.g. "Sponsor unknown: no public register for Spain" (A9)
+    score: int = 0             # 0-100 ranking (C6, scoring.py)
+    score_parts: str = ""      # how the score was made, for the Excel file
+    applied: str = ""          # your application stage, from data/applications.json (C7)
     first_seen: str = ""
     sources: list[str] = field(default_factory=list)
     also_in: list[str] = field(default_factory=list)  # other cities the same job is listed in (dedup.collapse)
@@ -124,6 +138,24 @@ class Job:
                 if len(link) + len(extra) <= max_len:
                     link += extra
         return link
+
+    @property
+    def people_link(self) -> str:
+        """LinkedIn people search for the team at this employer (C8)."""
+        team = " ".join(self.category.split()[:3]) if self.category and self.category not in (
+            "Graduate Scheme", "Internship", "Government") else ""
+        return "https://www.linkedin.com/search/results/people/?keywords=" + quote(f"{self.company} {team}".strip())
+
+    def alumni_link(self, school_slug: str = "university-of-birmingham") -> str:
+        """Alumni of your university who work at this employer (C8)."""
+        return f"https://www.linkedin.com/school/{school_slug}/people/?keywords=" + quote(self.company or "")
+
+    @property
+    def requisition_id(self) -> str:
+        """The employer's or site's own id for the posting, used to spot a job you already applied
+        to when it's posted again (C7)."""
+        from .tracker import requisition_id
+        return requisition_id(self.apply_url or self.url) or requisition_id(self.url)
 
     @property
     def apply_on(self) -> str:

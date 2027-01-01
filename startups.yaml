@@ -38,8 +38,8 @@ startups:
      board: {platform: ashby, id: polymarket}}           # checked
   - {name: Gauntlet, focus: Quantitative risk modelling for DeFi protocols, stage: Series B, hq: New York,
      board: {platform: lever, id: gauntlet}}             # checked
-  - {name: Chaos Labs, focus: Risk management and simulation for DeFi, stage: Series A, hq: New York,
-     board: {platform: lever, id: chaoslabs}}            # checked
+  # B4: its Lever board returns 404 since December 2026, so the board is looked up by name again.
+  - {name: Chaos Labs, focus: Risk management and simulation for DeFi, stage: Series A, hq: New York}
 
   # AI for investment research
   - {name: Rogo, focus: AI analyst for investment banks and funds, stage: Series B, hq: New York,
@@ -51,8 +51,8 @@ startups:
   - {name: Numerai, focus: Crowdsourced quant hedge fund, stage: Series C, hq: San Francisco}
 
   # Lending, credit risk and financial crime
-  - {name: Lendable, focus: Consumer lending with in-house credit risk models, stage: Late stage, hq: London,
-     board: {platform: ashby, id: lendable}}             # checked
+  # B4: its Ashby board returns 404 since December 2026, so the board is looked up by name again.
+  - {name: Lendable, focus: Consumer lending with in-house credit risk models, stage: Late stage, hq: London}
   - {name: Zilch, focus: Buy-now-pay-later and payments, stage: Late stage, hq: London,
      board: {platform: ashby, id: zilch}}                # checked
   - {name: Quantexa, focus: Decision intelligence for fraud and financial crime, stage: Series F, hq: London}

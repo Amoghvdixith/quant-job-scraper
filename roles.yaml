@@ -50,6 +50,13 @@ roles:
      keywords: [Performance and Risk Analyst, Performance Measurement Analyst, Performance Attribution Analyst]}
   - {id: T1-22, tier: 1, category: Buy Side, title: Fund Risk Analyst,
      keywords: [Fund Risk Analyst, UCITS Risk Analyst, AIFMD Risk Analyst, Fund Risk Officer]}
+  # A1: liquidity, operational and regulatory risk roles used to come in only through the broad
+  # "Risk Analyst" keyword. They now have their own keywords, so tightening that keyword doesn't lose them.
+  - {id: T1-23, tier: 1, category: Regulatory & Liquidity Risk, title: Regulatory / Liquidity Risk Analyst,
+     keywords: [Liquidity Risk Analyst, Regulatory Capital Analyst, Capital Management Analyst, FRTB Analyst, Basel Analyst,
+                ICAAP Analyst, ILAAP Analyst, Operational Risk Analyst, Prudential Risk Analyst, Regulatory Risk Analyst,
+                Enterprise Risk Analyst, Treasury Risk Analyst, Capital Adequacy Analyst, Regulatory Reporting Analyst,
+                Financial Risk Analyst, Credit Risk Management Analyst]}
   - {id: T2-1, tier: 2, category: Quant, title: Quantitative Analyst,
      keywords: [Quantitative Analyst, Quant Analyst, Risk Quant Analyst]}
   - {id: T2-2, tier: 2, category: Quant, title: Quant Graduate Programme,
