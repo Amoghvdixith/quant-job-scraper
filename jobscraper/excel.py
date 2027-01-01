@@ -9,15 +9,21 @@ from openpyxl.utils import get_column_letter
 
 from .dedup import NO_NEW_MESSAGE
 from .models import Job
+from .util import utc_today
 
 COLUMNS = [
-    ("New", 7), ("Tier", 6), ("Category", 22), ("Matched Role", 30), ("Job Title", 45),
+    ("New", 7), ("Score", 7), ("Tier", 6), ("Category", 22), ("Matched Role", 30), ("Job Title", 45),
     ("Company", 28), ("On Your Target List", 22), ("Location", 30), ("Country Focus", 18), ("Work Type", 11), ("Posted", 11), ("Days Old", 9), ("Source", 18),
     ("Visa Sponsorship", 16), ("Employer On Sponsor List", 22),
     ("UK Sponsor Licence", 34), ("UK People Sponsored (CoS)", 46), ("US H-1B Approvals", 40), ("Years Exp. Asked", 15), ("Experience Preferred", 22), ("Qualification Asked", 16),
     ("Apply Link", 60), ("Apply On", 18), ("Job Listing", 12), ("Tailor CV", 12), ("Apply With Claude", 14), ("Posted By", 18), ("Description Checked", 12), ("Sponsorship Evidence", 60),
     ("Visa Route", 34),
+    # 1 Jan 2027 fixes
+    ("Salary From (GBP)", 12), ("Salary Note", 30), ("Closing Date", 12), ("Language Needed", 20),
+    ("Qualification Note", 26), ("Sponsor Note", 44), ("Already Applied", 14), ("Find People", 12),
+    ("Alumni At Firm", 12), ("Score Breakdown", 60),
 ]
+ALUMNI_SCHOOL = ["university-of-birmingham"]
 def _focus_label(job: Job) -> str:
     """'1 United Kingdom', '2 Germany'...: the group in config.yaml's country_focus (lower first)."""
     if job.country_rank < 9:
@@ -28,6 +34,7 @@ def _focus_label(job: Job) -> str:
 HEADER_FILL = PatternFill("solid", fgColor="1F3864")
 NEW_FILL = PatternFill("solid", fgColor="E2EFDA")
 YES_FILL = PatternFill("solid", fgColor="C6EFCE")
+WARN_FILL = PatternFill("solid", fgColor="FFEB9C")
 
 
 HACKATHON_COLUMNS = [
@@ -50,7 +57,9 @@ STARTUP_COLUMNS = [
 def write_workbook(jobs: list[Job], new_keys: set[str], stats: dict, path: Path,
                    hackathons: list | None = None, new_hackathons: set[str] | None = None,
                    startups: list | None = None, new_startups: set[str] | None = None,
-                   repeats: int | None = None, history: list | None = None) -> Path:
+                   repeats: int | None = None, history: list | None = None,
+                   applications: list | None = None, closing: list | None = None, store: dict | None = None,
+                   alumni_school: str = "university-of-birmingham") -> Path:
     """Only new listings are passed in (main.py leaves out everything shown in an earlier run)."""
     wb = Workbook()
     _jobs_sheet(wb.active, "Jobs", jobs, new_keys)
@@ -68,7 +77,14 @@ def write_workbook(jobs: list[Job], new_keys: set[str], stats: dict, path: Path,
     _sponsor_finder_sheet(wb.create_sheet("Sponsor Finder"), jobs, new_keys, startups or [])
     if history is not None:
         _all_jobs_sheet(wb.create_sheet("All Jobs So Far"), jobs, new_keys, history)
+    ALUMNI_SCHOOL[0] = alumni_school
+    if closing:
+        _jobs_sheet(wb.create_sheet("Closing Soon"), "Closing Soon", closing, set())
+    if applications is not None:
+        _applications_sheet(wb.create_sheet("Applications"), applications)
     _summary_sheet(wb, jobs, new_keys, stats, hackathons, startups, repeats)
+    if store is not None:
+        _agencies(wb["Run Summary"], store)
     if nothing_new:
         wb["Run Summary"].insert_rows(1)
         wb["Run Summary"]["A1"] = NO_NEW_MESSAGE
@@ -88,11 +104,12 @@ def _jobs_sheet(ws, title: str, jobs: list[Job], new_keys: set[str]) -> None:
         cell.fill = HEADER_FILL
         cell.alignment = Alignment(vertical="center", wrap_text=True)
     col = {name: i for i, (name, _) in enumerate(COLUMNS, 1)}
-    today = date.today()
+    today = utc_today()
     for job in jobs:
         is_new = job.key in new_keys
         ws.append([
             "NEW" if is_new else "",
+            job.score or None,
             job.tier,
             job.category,
             job.role_title,
@@ -122,10 +139,21 @@ def _jobs_sheet(ws, title: str, jobs: list[Job], new_keys: set[str]) -> None:
             "Yes" if job.description_checked else "No",
             job.sponsorship_evidence,
             job.visa_route,
+            job.salary_min,
+            job.salary_note,
+            job.closing_date,
+            job.language or job.language_note,
+            job.qualification_note,
+            job.sponsor_note,
+            job.applied,
+            "People",
+            "Alumni",
+            job.score_parts,
         ])
         row = ws.max_row
         for name, url in (("Apply Link", job.apply_link), ("Job Listing", job.url), ("Tailor CV", job.tailor_link()),
-                          ("Apply With Claude", job.assist_apply_link())):
+                          ("Apply With Claude", job.assist_apply_link()), ("Find People", job.people_link),
+                          ("Alumni At Firm", job.alumni_link(ALUMNI_SCHOOL[0]))):
             cell = ws.cell(row=row, column=col[name])
             cell.hyperlink = url
             cell.font = Font(color="0563C1", underline="single")
@@ -138,6 +166,10 @@ def _jobs_sheet(ws, title: str, jobs: list[Job], new_keys: set[str]) -> None:
             ws.cell(row=row, column=col["Employer On Sponsor List"]).fill = YES_FILL
         if job.target_firm:
             ws.cell(row=row, column=col["On Your Target List"]).fill = YES_FILL
+        if job.salary_note:
+            ws.cell(row=row, column=col["Salary Note"]).fill = WARN_FILL
+        if job.applied:
+            ws.cell(row=row, column=col["Already Applied"]).fill = WARN_FILL
     ws.freeze_panes = "A2"
     ws.auto_filter.ref = ws.dimensions
 
@@ -194,7 +226,7 @@ def _hackathons_sheet(ws, hackathons: list, new_keys: set[str]) -> None:
         cell.font = Font(bold=True, color="FFFFFF")
         cell.fill = HEADER_FILL
         cell.alignment = Alignment(vertical="center", wrap_text=True)
-    today = date.today()
+    today = utc_today()
     for h in hackathons:
         is_new = h.key in new_keys
         ws.append([
@@ -227,7 +259,7 @@ def _startups_sheet(ws, opps: list, new_keys: set[str]) -> None:
         cell.fill = HEADER_FILL
         cell.alignment = Alignment(vertical="center", wrap_text=True)
     col = {name: i for i, (name, _) in enumerate(STARTUP_COLUMNS, 1)}
-    today = date.today()
+    today = utc_today()
     for o in opps:
         is_new = o.key in new_keys
         ws.append([
@@ -304,6 +336,51 @@ def _sponsor_finder_sheet(ws, jobs: list[Job], new_keys: set[str], startups: lis
             ws.cell(row=ws.max_row, column=col["UK Sponsor Licence"]).fill = YES_FILL
     ws.freeze_panes = "A2"
     ws.auto_filter.ref = ws.dimensions
+
+
+APPLICATION_COLUMNS = [("Stage", 12), ("Job Title", 45), ("Company", 28), ("Location", 26), ("Category", 22),
+                       ("Source", 16), ("Applied On", 12), ("Updated", 12), ("Next Action", 18), ("Due", 12),
+                       ("Note", 40), ("Link", 10)]
+
+
+def _applications_sheet(ws, apps: list) -> None:
+    """C7: your applications (data/applications.json), next actions due first."""
+    ws.append([c for c, _ in APPLICATION_COLUMNS])
+    for i, (_, width) in enumerate(APPLICATION_COLUMNS, 1):
+        ws.column_dimensions[get_column_letter(i)].width = width
+        ws.cell(row=1, column=i).font = Font(bold=True, color="FFFFFF")
+        ws.cell(row=1, column=i).fill = HEADER_FILL
+    if not apps:
+        ws.append(["No applications logged yet. Use the 'Log an application' workflow on GitHub, or "
+                   "python -m jobscraper.tracker add <link>."])
+        return
+    for a in sorted(apps, key=lambda a: (a.get("next_action_date") or "9999", a.get("updated", ""))):
+        ws.append([a.get("stage"), a.get("title"), a.get("company"), a.get("location"), a.get("category"),
+                   a.get("source"), a.get("applied_on"), a.get("updated"), a.get("next_action", ""),
+                   a.get("next_action_date", ""), a.get("note", ""), "Open"])
+        cell = ws.cell(row=ws.max_row, column=len(APPLICATION_COLUMNS))
+        cell.hyperlink = a.get("url") or None
+        cell.font = Font(color="0563C1", underline="single")
+    ws.freeze_panes = "A2"
+
+
+def _agencies(ws, store: dict) -> None:
+    """C8: which recruitment agencies post your kind of role most often (last 30 days), so you can
+    register with the 3 or 4 that matter."""
+    from .filters import is_recruiter
+    counts: dict[str, int] = {}
+    for rec in store.values():
+        if rec.get("excluded") in (None, "already shown in an earlier run") or rec.get("emailed"):
+            if is_recruiter(rec.get("company", "")):
+                counts[rec["company"]] = counts.get(rec["company"], 0) + 1
+    if not counts:
+        return
+    ws.append([])
+    ws.append(["Agencies posting your roles (last 30 days)", "Jobs"])
+    for cell in ws[ws.max_row]:
+        cell.font = Font(bold=True)
+    for name, n in sorted(counts.items(), key=lambda x: -x[1])[:10]:
+        ws.append([name, n])
 
 
 def _summary_sheet(wb, jobs: list[Job], new_keys: set[str], stats: dict, hackathons: list | None = None,

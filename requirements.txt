@@ -1,5 +1,8 @@
-requests>=2.31
-beautifulsoup4>=4.12
-openpyxl>=3.1
-PyYAML>=6.0
+# D10: exact versions, so a new major release can't break a run overnight. Update them on purpose
+# (pip install -U ..., run the tests, then change the numbers here). The tests run on Python 3.12
+# (GitHub's digest) and 3.14 (the PC runner) in .github/workflows/tests.yml.
+requests==2.34.2
+beautifulsoup4==4.15.0
+openpyxl==3.1.5
+PyYAML==6.0.3
 python-jobspy==1.4.1

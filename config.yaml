@@ -2,11 +2,16 @@
 
 # Only keep postings published within this many days.
 max_age_days: 5
+# Graduate schemes stay open for weeks and often close early on a rolling basis (C5). They are
+# judged by the closing date in the ad; when the ad gives none, by this age instead of max_age_days.
+graduate_scheme_max_age_days: 21
 
 # Sources to search. Remove one to switch it off.
 # google is off: python-jobspy 1.4.1 gets no data from Google Jobs (0 results every run since
 # at least Nov 2026). Add it back after upgrading python-jobspy and checking a dry run.
-sources: [linkedin, efinancialcareers, indeed, careers, government]
+# reed: the official Reed.co.uk API (UK jobs). It runs only when the REED_API_KEY secret is set
+# (free key from https://www.reed.co.uk/developers/jobseeker).
+sources: [linkedin, efinancialcareers, indeed, careers, government, reed]
 
 # Countries to put first, for an Indian graduate on a UK Graduate visa. Group 1 is listed first
 # in the email and Excel file, then group 2, and so on; other countries come after.
@@ -61,11 +66,20 @@ linkedin_rotating_locations:
   - Mexico
 # One other country each run (was two): the UK and a group 2 country now take the other searches.
 linkedin_locations_per_run: 1
+# Each rotating country comes round about every 7 days, so its search looks back 8 days instead of
+# max_age_days; otherwise 2 days in every 7 of postings there were never searched (B2). The age
+# rule still drops anything older than max_age_days afterwards.
+linkedin_rotating_max_age_days: 8
 # Each site gets at most this long per run. LinkedIn rate-limits heavy use, and without a
 # cap a run can overrun its email slot; the least important searches are the ones cut.
 # 50 since 21 Nov 2026: LinkedIn throttling cut up to 108 of ~208 searches at 40, and runs
 # start 75 minutes before the email, so a throttled run still sends about 20 minutes early.
 source_time_budget_minutes: 50
+
+# Reed.co.uk API (B3): UK searches, one per role keyword group. Needs the REED_API_KEY secret.
+reed:
+  results_per_search: 100
+  max_description_reads: 150
 # Reading LinkedIn job pages after the searches gets at most this long; unread ones are read next run.
 description_time_budget_minutes: 10
 # Also search LinkedIn for remote jobs anywhere in the world, every run.
@@ -76,8 +90,9 @@ linkedin_target_firms_per_run: 40
 # While Workday blocks the runner, this many of the 40 go to banks whose careers site is on Workday.
 linkedin_workday_firms_per_run: 12
 linkedin_target_firm_pages: 1
-# LinkedIn experience levels: 1 = Internship, 2 = Entry level, 3 = Associate.
-linkedin_experience_levels: [1, 2, 3]
+# LinkedIn experience levels: 1 = Internship, 2 = Entry level. Level 3 ("Associate") is mid-level on
+# LinkedIn and let through roles wanting several years (A2), so it is no longer asked for.
+linkedin_experience_levels: [1, 2]
 # Result pages fetched per search (LinkedIn returns ~10 jobs per page).
 linkedin_max_pages: 3
 
@@ -93,6 +108,8 @@ indeed_countries: [usa, singapore, hong kong, switzerland, france, canada, austr
                    czech republic, new zealand, south africa, malaysia, brazil, mexico]
 indeed_countries_per_run: 3
 indeed_results_per_search: 30
+# The UK gets more Indeed results per search than the rotating countries (B3).
+indeed_results_per_search_uk: 100
 
 # eFinancialCareers: result pages per keyword.
 efc_max_pages: 2
@@ -187,10 +204,33 @@ senior_title_words:
   - experienced
   - partner
   - supervisor
-  # Levels like "Analyst II" usually want a few years' experience.
+  # "Team Leader" (A2): "lead" alone didn't match "leader".
+  - leader
+  - leaders
+  # Levels like "Analyst II" usually want a few years' experience. Number grades ("Analyst 5",
+  # "Level 3"), Roman grades from V up, and "Associate" at the target banks are checked in
+  # filters.is_senior.
   - ii
   - iii
   - iv
+
+# Internships for this intake year or later are for current students (a "2028 Summer Analyst" is for
+# people graduating in 2029), so they are dropped (C1). Move this on by one each September.
+first_student_intake_year: 2028
+# Most internships need you to be a current student. An internship is kept only when its ad says
+# graduates can apply ("recent graduates welcome", "graduated within the last 2 years"...). Set to
+# false to keep internships whose ad doesn't say either way (ones for students only are still dropped).
+internships_need_graduate_wording: true
+
+# Jobs whose ad couldn't be read wait in the store until it is read on a later run (A3), because the
+# experience, qualification and sponsorship rules can't run without it. After 3 tries they are dropped
+# as "ad could not be read" and counted in data/last_run.json.
+hold_unread_ads: true
+
+# Languages you can work in (C4). A job whose ad requires fluency in another language (or is written in
+# German, French or Dutch) is dropped; "German is a plus" is not.
+languages_spoken: [English, Hindi, Kannada, Telugu]
+exclude_language_requirements: true
 
 # Drop postings whose description asks for more than this many years of experience
 # (1: "1 year" and "1-2 years" are kept, "2+ years" is dropped). Years the ad only prefers
@@ -219,6 +259,32 @@ sponsorship_filter: posting_or_employer
 # employers that sponsor. Postings for nationals only or needing security clearance are still dropped.
 # Remove the UK here when the Graduate visa runs out.
 work_visa_countries: [United Kingdom]
+# C3: the date your Graduate visa ends (YYYY-MM-DD). "Graduate visa only" jobs stop being listed this
+# many months before it, since such a job ends with the visa. Leave empty until you know the date.
+graduate_visa_ends:
+graduate_visa_stop_months_before: 3
+
+# C2: Skilled Worker salary thresholds (GBP a year). A sponsor licence alone doesn't make a role
+# sponsorable: it must also pay at least the new-entrant minimum (recent graduates: the higher of
+# £33,400 or 70% of the going rate for the occupation). UK jobs below it are flagged "Below Skilled
+# Worker minimum" and ranked lower. Check GOV.UK before relying on these; they change often.
+skilled_worker_new_entrant_min: 33400
+skilled_worker_general_min: 41700
+
+# C6: each job gets a 0-100 score (jobscraper/scoring.py) and the email lists the best first,
+# within each country group. Weights for the parts of the score:
+score_weights: {role_fit: 30, sponsor: 20, salary: 15, freshness: 15, direct_apply: 10, cv_match: 10}
+# Skills from your CV. The share of these an ad names is the "CV match" part of the score.
+cv_skills: [python, sql, excel, var, value at risk, expected shortfall, monte carlo, backtesting, stress testing,
+            scenario analysis, credit risk, market risk, counterparty, collateral, exposure, basel, frtb,
+            ifrs 9, sa-ccr, garch, pandas, numpy, risk mi, reporting, data quality, reconciliation, bloomberg,
+            matlab, stata, git, pd, lgd, ead, copula, derivatives, fixed income]
+# C8: LinkedIn alumni links point at this school's alumni page.
+alumni_school: university-of-birmingham
+
+# D8: one known search on LinkedIn and eFinancialCareers at the start of each run. If it returns too
+# few jobs, the health report says so straight away.
+canary_checks: true
 
 # When the email should arrive (UK time, so it follows the clock change). Each run starts
 # run_lead_minutes earlier, because scraping takes 25-45 minutes and GitHub can queue a run for 20+.
@@ -231,7 +297,8 @@ run_lead_minutes: 75
 # access, so civil service roles come from the departments' own LinkedIn postings.
 government:
   nhs_max_pages: 40  # 10 jobs a page, newest first; stops at the age limit
-  nhs_keywords: [analyst, finance, financial, data, economist, statistician, risk, audit, graduate, trainee accountant, information, commercial, procurement, business intelligence]
+  # Narrowed (A7): "commercial", "procurement" and "information" brought mostly admin roles.
+  nhs_keywords: [analyst, finance analyst, financial analyst, data analyst, economist, statistician, risk, graduate, business intelligence]
   civil_service_departments:
     - HM Treasury
     - HM Revenue & Customs
@@ -259,7 +326,8 @@ government:
 # (trading, markets, portfolios, risk, derivatives, financial ML...) and it hasn't closed.
 # Always-open ones are listed by hand in hackathons.yaml.
 hackathons:
-  sources: [quant_challenges, devpost, manual]
+  # quant_challenges is off (B4): quantchallenges.com refuses every request (403) since December 2026.
+  sources: [devpost, manual]
   quant_challenges_pages: 3       # pages of quantchallenges.com/challenges (40 a page), plus its "Open now" list
   quant_challenges_max_reads: 80  # detail pages read per run; the rest are read next run
   reread_days: 3                  # re-read a hackathon's page after this many days

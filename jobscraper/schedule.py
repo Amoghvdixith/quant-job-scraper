@@ -3,6 +3,10 @@
   python -m jobscraper.schedule due    prints "true" if no email has gone out for the latest slot
   python -m jobscraper.schedule wait   prints the seconds until the next run should start
                                        (at most MAX_WAIT_SECONDS)
+  python -m jobscraper.schedule wait-local
+                                       prints the seconds until your PC's Workday and LinkedIn job
+                                       should start: LOCAL_LEAD_MINUTES before the next run (0 if
+                                       that time has passed)
   python -m jobscraper.schedule kick   starts the digest workflow if an email is due and no
                                        digest run is queued or running (needs GITHUB_TOKEN
                                        and GITHUB_REPOSITORY; used by the Workday job on your PC)
@@ -25,6 +29,10 @@ LAST_EMAIL = ROOT / "data" / "last_email_utc"
 # be up to 12 hours apart, so the timer never waits longer than this: when it wakes early, the
 # run it starts finds no email due, skips the scrape, and its own timer waits the rest.
 MAX_WAIT_SECONDS = 5 * 3600 + 30 * 60
+# Your PC's job (workday-local.yml) takes about 45 minutes; it is started this long before each
+# digest run, so its files are fresh for every email. Before, it ran on its own 3-hourly schedule,
+# which GitHub often delays or skips, so the 18:00 email regularly had a Workday file too old to use.
+LOCAL_LEAD_MINUTES = 60
 
 
 def run_starts(cfg: dict, around: datetime) -> list[datetime]:
@@ -61,6 +69,12 @@ def slot_number(cfg: dict, now: datetime) -> int:
 
 def wait_seconds(cfg: dict, now: datetime) -> int:
     return min(int((next_start(cfg, now) - now).total_seconds()) + 5, MAX_WAIT_SECONDS)
+
+
+def wait_local_seconds(cfg: dict, now: datetime, lead_minutes: int = LOCAL_LEAD_MINUTES) -> int:
+    """Seconds until the PC job should start for the next digest run (0 when that is now or past)."""
+    start = next_start(cfg, now) - timedelta(minutes=lead_minutes)
+    return max(0, min(int((start - now).total_seconds()), MAX_WAIT_SECONDS))
 
 
 def is_due(cfg: dict, now: datetime, last_email: datetime | None) -> bool:
@@ -113,6 +127,8 @@ def main() -> None:
         print("true" if is_due(cfg, now, _last_email()) else "false")
     elif sys.argv[1:] == ["wait"]:
         print(wait_seconds(cfg, now))
+    elif sys.argv[1:] == ["wait-local"]:
+        print(wait_local_seconds(cfg, now))
     elif sys.argv[1:] == ["kick"]:
         print(kick(cfg, now, _last_email()))
     else:

@@ -41,6 +41,7 @@ from pathlib import Path
 from urllib.parse import parse_qsl, urlencode, urlsplit
 
 from .models import _company_key, _norm
+from .util import save_text
 
 log = logging.getLogger(__name__)
 ROOT = Path(__file__).resolve().parent.parent
@@ -453,7 +454,7 @@ class SeenStore:
                            sort_keys=True) for r in self.listings]
         note = json.dumps("Every job and startup role shown in an earlier email or Excel file. "
                           "See jobscraper/dedup.py.")
-        self.path.write_text(f'{{"note": {note},\n"listings": [\n' + ",\n".join(rows) + "\n]}\n")
+        save_text(self.path, f'{{"note": {note},\n"listings": [\n' + ",\n".join(rows) + "\n]}\n")
 
 
 # ---------------------------------------------------------------- within one run

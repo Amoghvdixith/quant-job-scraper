@@ -2,8 +2,9 @@
 from __future__ import annotations
 
 import logging
-from datetime import date
 import re
+import threading
+from datetime import date
 from urllib.parse import unquote
 
 from bs4 import BeautifulSoup
@@ -23,10 +24,16 @@ def build_keywords(keywords: list[str]) -> str:
     return " OR ".join(f'"{k}"' for k in keywords)
 
 
-def search(role: dict, cfg: dict, stats: dict, location: str = "Worldwide") -> list[Job]:
+# Pause between LinkedIn requests. Slower than other sites: LinkedIn rate-limits GitHub's servers.
+SEARCH_DELAY = (2.0, 4.5)
+
+
+def search(role: dict, cfg: dict, stats: dict, location: str = "Worldwide", max_age_days: int | None = None) -> list[Job]:
+    """max_age_days: look-back for this search. Countries searched in rotation (every few days)
+    look back further than max_age_days, so postings between their turns aren't missed (B2)."""
     extra = {"f_E": role["linkedin_levels"]} if role.get("linkedin_levels") else None
     return _search(build_keywords(role["keywords"]), role["title"], cfg, stats, location,
-                   role.get("max_pages", cfg.get("linkedin_max_pages", 3)), extra=extra)
+                   role.get("max_pages", cfg.get("linkedin_max_pages", 3)), extra=extra, max_age_days=max_age_days)
 
 
 def search_remote(role: dict, cfg: dict, stats: dict) -> list[Job]:
@@ -46,14 +53,15 @@ def search_company(company: str, cfg: dict, stats: dict) -> list[Job]:
 
 
 def _search(keywords: str, label: str, cfg: dict, stats: dict, location: str, max_pages: int,
-            extra: dict | None = None) -> list[Job]:
+            extra: dict | None = None, max_age_days: int | None = None) -> list[Job]:
     s = session()
     jobs: list[Job] = []
     seen: set[str] = set()
     params = {
         "keywords": keywords,
-        "f_TPR": f"r{cfg['max_age_days'] * 86400}",
-        "f_E": ",".join(str(x) for x in cfg.get("linkedin_experience_levels", [1, 2, 3])),
+        "f_TPR": f"r{(max_age_days or cfg['max_age_days']) * 86400}",
+        # 1 = Internship, 2 = Entry level. 3 ("Associate") is mid-level on LinkedIn (A2).
+        "f_E": ",".join(str(x) for x in cfg.get("linkedin_experience_levels", [1, 2])),
         "sortBy": "DD",
         **(extra or {}),
     }
@@ -62,7 +70,7 @@ def _search(keywords: str, label: str, cfg: dict, stats: dict, location: str, ma
     else:
         params["location"] = location
     for page in range(max_pages):
-        r = polite_get(s, SEARCH, params={**params, "start": page * 10})
+        r = polite_get(s, SEARCH, params={**params, "start": page * 10}, delay=SEARCH_DELAY)
         if r is None:
             stats["errors"] += 1
             break
@@ -130,6 +138,7 @@ def fetch_description(job: Job) -> str:
 
 
 APPLY_STATS = {"employer link": 0, "easy apply": 0, "employer site, link hidden": 0}
+_APPLY_LOCK = threading.Lock()  # D9: several threads read LinkedIn ads at once
 
 
 def find_apply_url(job: Job, fragment: str) -> None:
@@ -139,7 +148,8 @@ def find_apply_url(job: Job, fragment: str) -> None:
     offsite = bool(url) or "offsite" in fragment
     job.easy_apply = not offsite
     job.apply_url = url
-    APPLY_STATS["employer link" if url else "employer site, link hidden" if offsite else "easy apply"] += 1
+    with _APPLY_LOCK:
+        APPLY_STATS["employer link" if url else "employer site, link hidden" if offsite else "easy apply"] += 1
 
 
 def external_apply_url(page: str) -> str:
@@ -151,6 +161,21 @@ def external_apply_url(page: str) -> str:
     url = unquote(m.group(1))
     return url if url.startswith("http") else ""
 
+
+def canary(cfg: dict) -> tuple[bool, str]:
+    """D8: one known search at the start of a run. It must return at least CANARY_MIN cards with a
+    title, company and link; if not, LinkedIn is blocking this run or changed its page layout, and
+    the health report says so straight away instead of a run later."""
+    stats = {"errors": 0}
+    jobs = _search('"Risk Analyst"', "canary", cfg, stats, "United Kingdom", 1)
+    good = [j for j in jobs if j.title and j.company and j.url]
+    if len(good) >= CANARY_MIN:
+        return True, f"{len(good)} cards"
+    why = "refused (429)" if stats["errors"] else "cards found but fields missing (layout change?)" if jobs else "no cards"
+    return False, f"test search returned {len(good)} usable cards: {why}"
+
+
+CANARY_MIN = 5
 
 # Put at the start of a description when the posting has closed.
 CLOSED_MARKER = "[POSTING CLOSED]"

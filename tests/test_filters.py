@@ -29,7 +29,7 @@ def test_role_matching():
     assert role_of("Model Validation Associate") == "T1-6"
     assert role_of("Graduate Product Controller") == "T1-10"
     assert role_of("P&L Analyst") == "T1-12"
-    assert role_of("Operational Risk Analyst") == "T2-13"  # broad "Risk Analyst" keyword
+    assert role_of("Operational Risk Analyst") == "T1-23"  # its own keyword now (A1)
     assert role_of("Software Engineer") is None
     assert role_of("Marketing Analyst") is None
 
@@ -121,8 +121,8 @@ def test_excel_and_email(tmp_path):
     stats = {"LinkedIn": {"found": 1, "errors": 0}}
     path = write_workbook(jobs, {jobs[0].key}, stats, tmp_path / "t.xlsx")
     ws = load_workbook(path)["Jobs"]
-    assert ws["A2"].value == "NEW" and ws["E2"].value == "Market Risk Analyst"
-    assert ws["V2"].hyperlink.target == "https://x/1"
+    assert ws["A2"].value == "NEW" and ws["F2"].value == "Market Risk Analyst"
+    assert ws["W2"].hyperlink.target == "https://x/1"
     msg = build_email(jobs, {jobs[0].key}, stats, path, "a@gmail.com", "b@gmail.com")
     assert msg["To"] == "b@gmail.com"
     assert "1 new" in msg["Subject"]
@@ -158,7 +158,7 @@ def test_rules_rechecked_on_saved_jobs():
     from jobscraper.main import rule_broken
     regs = fake_registers()
     ok = Job("LinkedIn", "Graduate Market Risk Analyst", "Barclays", "London, UK", "u",
-             posted=date.today(), first_seen=date.today().isoformat())
+             posted=date.today(), first_seen=date.today().isoformat(), description_checked=True)
     ok.employer_sponsor = regs.status(ok.company, ok.location)
     assert rule_broken(ok, CFG, matcher, regs) is None
     for change, reason in [
@@ -172,6 +172,14 @@ def test_rules_rechecked_on_saved_jobs():
         (dict(years_required=2), "asks for 2+ years"),
         (dict(posted=date.today() - timedelta(days=9)), "older than the age limit"),
         (dict(title="Software Engineer"), "title doesn't match a target role"),
+        # 1 Jan 2027 fixes
+        (dict(description_checked=False), "ad not read yet"),                      # A3
+        (dict(description_checked=False, read_attempts=3), "ad could not be read"),
+        (dict(title="Team Leader Market Risk"), "too senior"),                     # A2
+        (dict(title="Credit Analyst 6"), "too senior"),
+        (dict(title="2027 Summer Analyst - Markets"), "student-only programme"),  # C1
+        (dict(language="German (fluent)"), "asks for a language you don't speak"),  # C4
+        (dict(closing_date=(date.today() - timedelta(days=1)).isoformat()), "closing date passed"),  # C5
     ]:
         job = Job(**{**ok.__dict__, **change})
         assert rule_broken(job, CFG, matcher, regs) == reason, change
@@ -226,13 +234,13 @@ def test_apply_links(tmp_path):
     assert job.apply_on == "Employer website" and easy.apply_on == "LinkedIn"
     path = write_workbook([job, easy], set(), {}, tmp_path / "a.xlsx")
     ws = load_workbook(path)["Jobs"]
-    assert ws["V2"].hyperlink.target == "https://barclays.example/apply" and ws["V2"].value == "https://barclays.example/apply"
-    assert ws["V3"].hyperlink.target == easy.url
-    assert ws["X2"].hyperlink.target == job.url
+    assert ws["W2"].hyperlink.target == "https://barclays.example/apply" and ws["W2"].value == "https://barclays.example/apply"
+    assert ws["W3"].hyperlink.target == easy.url
+    assert ws["Y2"].hyperlink.target == job.url
     assert needs_reread({"url": "https://www.linkedin.com/jobs/view/1"})
     assert needs_reread({"url": "https://www.linkedin.com/jobs/view/1", "apply_url": ""})
     assert not needs_reread({"url": "https://www.linkedin.com/jobs/view/1", "apply_url": "", "easy_apply": True, "experience": "",
-                             "qualification": "", "experience": ""})
+                             "qualification": ""})
     easy.easy_apply = True
     assert easy.apply_on == "LinkedIn Easy Apply"
     assert not needs_reread({"url": "https://boards.greenhouse.io/x/jobs/1", "qualification": "", "experience": ""})
@@ -263,8 +271,10 @@ def test_email_schedule():
 def test_qualifications():
     q = filters.qualification_asked
     assert q("Candidates must hold the CFA or be a qualified accountant (ACA/ACCA).") == "CFA"
-    assert q("CFA Level I candidates preferred.") == "CFA"
-    assert q("Progress towards FRM is a plus.") == "FRM"
+    # A6: preferred or "working towards" mentions no longer drop the job; they become a note.
+    assert q("CFA Level I candidates preferred.") == ""
+    assert q("Progress towards FRM is a plus.") == ""
+    assert filters.qualification_note("Progress towards FRM is a plus.") == "FRM (mentioned, not required)"
     assert q("You are a Chartered Accountant.") == "Chartered Accountant"
     assert q("Newly qualified CA or ACA with audit background") == "qualified CA"
     assert q("", "Part Qualified ACCA Accountant") == "ACCA"
@@ -290,7 +300,7 @@ def test_experience_and_remote(tmp_path):
     other = Job("LinkedIn", "Risk Analyst", "Beta", "London", "https://x/2", posted=date.today(), sources=["LinkedIn"])
     path = write_workbook([job, other], {job.key}, {}, tmp_path / "r.xlsx")
     wb = load_workbook(path)
-    assert wb["Remote Jobs"].max_row == 2 and wb["Jobs"]["J2"].value == "Remote"
+    assert wb["Remote Jobs"].max_row == 2 and wb["Jobs"]["K2"].value == "Remote"
     msg = build_email([job, other], {job.key}, {}, path, "a@x", "b@x")
     assert "1 remote jobs" in msg.get_body(("plain",)).get_content()
 
@@ -313,7 +323,8 @@ def test_government_jobs():
     import xml.etree.ElementTree as ET
     from jobscraper.sources import government
     matcher = filters.RoleMatcher([])
-    assert matcher.match("Finance Officer", government="NHS")[0]["id"] == "GOV"
+    assert matcher.match("Finance Analyst", government="NHS")[0]["id"] == "GOV"
+    assert matcher.match("Finance Officer", government="NHS") is None  # admin-level titles are left out (A7)
     assert matcher.match("Assistant Economist", government="Civil Service")
     assert matcher.match("Staff Nurse", government="NHS") is None
     assert matcher.match("Finance Officer") is None  # only for government jobs
@@ -410,7 +421,7 @@ def test_uk_graduate_visa_keeps_uk_jobs_without_sponsorship():
     regs = SponsorRegisters(data={"UK": ["barclays"], "US": ["x" * 6], "NL": []}, details={}, uk_cos={})
     def job(**kw):
         base = dict(source="LinkedIn", title="Graduate Market Risk Analyst", company="Tiny Fund", location="London, UK",
-                    url="u", posted=date.today(), first_seen=date.today().isoformat())
+                    url="u", posted=date.today(), first_seen=date.today().isoformat(), description_checked=True)
         j = Job(**{**base, **kw})
         j.employer_sponsor = regs.status(j.company, j.location)
         return j

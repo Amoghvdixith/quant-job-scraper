@@ -1,9 +1,15 @@
 name: Workday from my computer
 
-# Workday refuses GitHub's servers, so this job runs on your own computer (a self-hosted runner,
-# see docs/WORKDAY_RUNNER.md) and saves the banks' Workday postings to data/workday_jobs.json.
-# The digest run on GitHub uses that file while it is less than 8 hours old. If your computer is
-# off, nothing breaks: the digest falls back to the LinkedIn searches for those banks.
+# Workday refuses GitHub's servers, and LinkedIn refuses most of GitHub's requests, so this job runs
+# on your own computer (a self-hosted runner, see docs/WORKDAY_RUNNER.md). It saves the banks'
+# Workday postings to data/workday_jobs.json and the main LinkedIn searches to data/linkedin_jobs.json.
+# The digest uses the Workday file while it is less than 36 hours old (with LinkedIn stand-ins once it
+# is over 8), and the LinkedIn file while it is less than 8 hours old. If your computer is off, nothing
+# breaks: the digest does those searches itself, as before.
+#
+# Timing: the digest's timer starts this job about 50 minutes before each digest run (see
+# scrape.yml), so a fresh file is ready for every email, including 18:00. The schedule below is a
+# backup in case a timer start is missed.
 #
 # Safety: this repo is public. This workflow only starts on its schedule or by hand, never from a
 # pull request, so nobody else's code runs on your computer through it.
@@ -12,7 +18,7 @@ on:
   schedule:
     # Every 3 hours, so a fresh file is ready before each digest run (they start 75 minutes
     # before 00:00, 06:00, 12:00 and 18:00 UK time).
-    - cron: "40 */3 * * *"
+    - cron: "40 */3 * * *"   # backup; the digest's timer normally starts this job
   workflow_dispatch:
 
 permissions:
@@ -36,7 +42,7 @@ defaults:
 jobs:
   workday:
     runs-on: self-hosted
-    timeout-minutes: 45
+    timeout-minutes: 80   # Workday ~20 minutes, LinkedIn ~25 minutes
     steps:
       - uses: actions/checkout@v4
 
@@ -49,7 +55,7 @@ jobs:
           "$VPY" -m pip install -q -r requirements.txt
           echo "VPY=$VPY" >> "$GITHUB_ENV"
 
-      - name: Read the Workday careers sites
+      - name: Read the Workday careers sites and run the main LinkedIn searches
         run: '"$VPY" -m jobscraper.workday_local'
 
       - name: Save the postings
@@ -57,6 +63,7 @@ jobs:
           git config user.name "job-digest-bot"
           git config user.email "job-digest-bot@users.noreply.github.com"
           git add data/workday_jobs.json
+          [ -f data/linkedin_jobs.json ] && git add data/linkedin_jobs.json
           git diff --cached --quiet && exit 0
           git commit -m "Update Workday jobs [skip ci]"
           for i in 1 2 3 4; do

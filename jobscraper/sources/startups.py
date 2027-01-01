@@ -29,6 +29,7 @@ from .. import filters, institutions
 from ..http import session
 from ..models import Job, _company_key, _norm
 from . import careers
+from ..util import utc_today
 
 log = logging.getLogger(__name__)
 
@@ -199,7 +200,7 @@ def collect(cfg: dict, stats: dict, store: dict, startups: list[dict], today: da
             fetch=None) -> list[Opportunity]:
     """Graduate-friendly roles at the startups in startups.yaml, sorted with the clearest
     graduate roles first. `fetch(site)` returns Jobs (tests pass a fake)."""
-    today = today or date.today()
+    today = today or utc_today()
     scfg = cfg.get("startups", {}) or {}
     fetch = fetch or (lambda site: careers.fetch_site(site, cfg))
     boards = store.setdefault("boards", {})
@@ -315,7 +316,7 @@ def mark_first_seen(opps: list[Opportunity], seen: dict, now: str) -> set[str]:
 
 def forget_old(store: dict, listed: set[str], keep_days: int, today: date | None = None) -> None:
     """Drop first-seen dates of roles no longer listed, so the file doesn't grow forever."""
-    cutoff = ((today or date.today()) - timedelta(days=keep_days)).isoformat()
+    cutoff = ((today or utc_today()) - timedelta(days=keep_days)).isoformat()
     seen = store.get("first_seen", {})
     for key in [k for k, t in seen.items() if t < cutoff and k not in listed]:
         del seen[key]

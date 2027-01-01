@@ -168,3 +168,15 @@ def fetch_description(job: Job) -> str:
                 return BeautifulSoup(str(item.get("description") or ""), "html.parser").get_text(" ", strip=True) + " " + extra
     main = soup.select_one("main") or soup.body
     return main.get_text(" ", strip=True) if main else ""
+
+
+def canary(cfg: dict) -> tuple[bool, str]:
+    """D8: one known search at the start of a run; at least 5 usable jobs, or the reader is broken."""
+    s = session()
+    s.headers.update({"Origin": SITE, "Referer": SITE + "/", "Accept": "application/json, text/html;q=0.9"})
+    found = _search_api(s, "risk analyst", 1) or _search_html(s, "risk analyst", 1) or []
+    role = {"id": "canary", "title": "canary", "category": "", "tier": 2}
+    good = [j for j in (_to_job(raw, role) for raw in found) if j and j.title and j.company and j.url]
+    if len(good) >= 5:
+        return True, f"{len(good)} jobs"
+    return False, f"test search returned {len(good)} usable jobs (blocked or the page layout changed)"

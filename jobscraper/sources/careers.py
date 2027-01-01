@@ -7,7 +7,6 @@ from __future__ import annotations
 
 import json
 import logging
-import random
 import re
 import threading
 import time
@@ -19,6 +18,7 @@ from bs4 import BeautifulSoup
 
 from ..http import session
 from ..models import Job
+from ..util import utc_today
 
 log = logging.getLogger(__name__)
 SITES_FILE = Path(__file__).resolve().parent.parent.parent / "data" / "careers_sites.json"
@@ -130,7 +130,9 @@ def _greenhouse(s, site):
     r = s.get(f"https://boards-api.greenhouse.io/v1/boards/{site['id']}/jobs", params={"content": "true"}, timeout=60)
     r.raise_for_status()
     return [_job(site, j["title"], (j.get("location") or {}).get("name"), j["absolute_url"],
-                 _date(j.get("first_published") or j.get("updated_at")), _text(_unescape(j.get("content", ""))))
+                 # A10: only the first-published date. updated_at made an old ad that was edited look new;
+                 # without a first date the job is aged from when the scraper first saw it.
+                 _date(j.get("first_published")), _text(_unescape(j.get("content", ""))))
             for j in r.json().get("jobs", [])]
 
 
@@ -177,7 +179,7 @@ _WD_AGO = re.compile(r"(\d+)\+?\s+days?\s+ago", re.I)
 
 def _workday_posted(text: str) -> date | None:
     t = (text or "").lower()
-    today = date.today()
+    today = utc_today()
     if "today" in t:
         return today
     if "yesterday" in t:
@@ -204,7 +206,7 @@ def _workday(s, site, cfg):
         old = 0
         for p in postings:
             posted = _workday_posted(p.get("postedOn", ""))
-            if posted and (date.today() - posted).days > cfg["max_age_days"]:
+            if posted and (utc_today() - posted).days > cfg["max_age_days"]:
                 old += 1
                 continue
             if posted is None and p.get("postedOn"):
@@ -236,6 +238,63 @@ def _oracle(s, site, cfg):
 
 
 def fetch_description(job: Job) -> str:
+    """Full description for careers-site postings whose feed doesn't include it: Workday,
+    SmartRecruiters and Oracle (A3: their ads used to stay unread, so the experience, qualification
+    and sponsorship checks never ran on them)."""
+    if "smartrecruiters.com" in job.url:
+        return _smartrecruiters_description(job)
+    if "oraclecloud.com" in job.url:
+        return _oracle_description(job)
+    return _workday_description(job)
+
+
+def _smartrecruiters_description(job: Job, get=None) -> str:
+    m = re.match(r"https://jobs\.smartrecruiters\.com/([^/]+)/([^/?#]+)", job.url)
+    if not m:
+        return ""
+    company, posting = m.groups()
+    posting = posting.split("-", 1)[0]
+    get = get or (lambda url: session().get(url, timeout=60))
+    try:
+        r = get(f"https://api.smartrecruiters.com/v1/companies/{company}/postings/{posting}")
+        r.raise_for_status()
+        sections = (r.json().get("jobAd") or {}).get("sections") or {}
+    except (requests.RequestException, ValueError) as e:
+        log.info("SmartRecruiters description fetch failed for %s: %s", job.url, e)
+        return ""
+    order = ("companyDescription", "jobDescription", "qualifications", "additionalInformation")
+    return " ".join(_text(sections[k].get("text", "")) for k in order if isinstance(sections.get(k), dict)).strip()
+
+
+def _oracle_description(job: Job, get=None) -> str:
+    m = re.match(r"https://([^/]+)/hcmUI/CandidateExperience/[^/]+/sites/([^/]+)/job/([^/?#]+)", job.url)
+    if not m:
+        return ""
+    host, site_number, req_id = m.groups()
+    api = f"https://{host}/hcmRestApi/resources/latest/recruitingCEJobRequisitionDetails"
+    params = {"expand": "all", "onlyData": "true", "finder": f'ById;Id="{req_id}",siteNumber={site_number}'}
+    get = get or (lambda url, params: session().get(url, params=params, timeout=60))
+    try:
+        r = get(api, params)
+        r.raise_for_status()
+        items = r.json().get("items") or []
+    except (requests.RequestException, ValueError) as e:
+        log.info("Oracle description fetch failed for %s: %s", job.url, e)
+        return ""
+    if not items:
+        return ""
+    item = items[0]
+    parts = [item.get(k) or "" for k in ("ExternalDescriptionStr", "ExternalResponsibilitiesStr",
+                                          "ExternalQualificationsStr", "CorporateDescriptionStr")]
+    return " ".join(_text(p) for p in parts if p).strip()
+
+
+# Platforms whose feed lists every open posting, so a saved job missing from a successful read has
+# closed (A11). Workday (newest pages only) and Oracle (searched by keyword) don't qualify.
+FULL_FEED_PLATFORMS = {"greenhouse", "lever", "ashby", "smartrecruiters"}
+
+
+def _workday_description(job: Job) -> str:
     """Full description for Workday postings (the search results don't include it)."""
     m = re.match(r"https://([^.]+)\.(wd\d+)\.myworkdayjobs\.com/(.+?)(/job/.+)$", job.url)
     if not m:

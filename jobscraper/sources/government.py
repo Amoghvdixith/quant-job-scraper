@@ -18,6 +18,7 @@ from bs4 import BeautifulSoup
 from ..http import polite_get, session
 from ..models import Job
 from . import linkedin
+from ..util import utc_today
 
 log = logging.getLogger(__name__)
 
@@ -27,7 +28,7 @@ NHS_ADVERT = "https://www.jobs.nhs.uk/candidate/jobadvert/{ref}"
 
 def nhs_search(keyword: str, cfg: dict, stats: dict) -> list[Job]:
     s = session()
-    cutoff = date.today() - timedelta(days=cfg["max_age_days"])
+    cutoff = utc_today() - timedelta(days=cfg["max_age_days"])
     jobs: list[Job] = []
     for page in range(1, cfg.get("government", {}).get("nhs_max_pages", 15) + 1):
         r = polite_get(s, NHS_FEED, params={"keyword": keyword, "sort": "publicationDateDesc", "page": page},
