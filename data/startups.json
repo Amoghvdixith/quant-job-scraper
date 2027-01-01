@@ -22,6 +22,9 @@
   "Centerview Partners": {
    "checked": "2026-12-24"
   },
+  "Chaos Labs": {
+   "checked": "2027-01-01"
+  },
   "Chicago Trading Company": {
    "checked": "2026-11-12",
    "id": "chicagotrading",
@@ -78,6 +81,9 @@
   },
   "Lazard": {
    "checked": "2026-12-24"
+  },
+  "Lendable": {
+   "checked": "2027-01-01"
   },
   "Lightyear": {
    "checked": "2026-12-24"
@@ -254,6 +260,7 @@
   "data ai solution architect north america|quantexa|US": "2026-11-23T16:46:12",
   "data analyst fincrime reporting|ebury|": "2026-12-12T22:46:17",
   "data analyst regulatory reporting|ebury|": "2026-12-15T16:45:37",
+  "data analytics engineer|clearstreet|US": "2027-01-01T16:45:32",
   "data engineering consultant|baringa|": "2026-11-12T11:06:04",
   "data platform engineer inventory observability|quberesearchtechnologies|UK": "2026-11-12T11:06:04",
   "data protection officer 12 month ftc|gocardless|UK": "2026-12-12T22:46:17",
@@ -380,6 +387,7 @@
   "python engineer|lendable|UK": "2026-11-12T11:06:04",
   "qa automation engineer|sardine|": "2026-11-18T22:46:19",
   "quant developer early career|gauntlet|US": "2026-12-10T22:46:15",
+  "quant developer research engineering|chicagotrading|US": "2027-01-01T16:45:32",
   "quant developer|gauntlet|US": "2026-11-12T11:06:04",
   "quant researcher mft focus|wintermute|UK": "2026-11-12T11:06:04",
   "quant strategist|akunacapital|US": "2026-12-12T22:46:17",
@@ -425,6 +433,7 @@
   "security engineer cloud|rogo|US": "2026-11-12T11:06:04",
   "security engineer product|rogo|US": "2026-11-12T11:06:04",
   "security operations engineer|alpaca|": "2026-12-12T22:46:17",
+  "security operations engineer|clearstreet|US": "2027-01-01T16:45:32",
   "service support analyst it services|ebury|": "2026-11-13T11:05:45",
   "service support analyst|ebury|": "2026-11-12T11:06:04",
   "site reliability engineer|flowdesk|": "2026-11-12T11:06:04",
@@ -466,6 +475,7 @@
   "software engineer researcher experience|quberesearchtechnologies|": "2026-11-12T11:06:04",
   "software engineer risk|quberesearchtechnologies|UK": "2026-11-24T10:46:27",
   "software engineer securities finance|alpaca|": "2026-11-12T11:06:04",
+  "software engineer security engineering|plaid|US": "2027-01-01T16:45:32",
   "software engineer site reliability engineering|quberesearchtechnologies|": "2026-11-12T11:06:04",
   "software engineer site reliability engineering|quberesearchtechnologies|NL": "2026-11-12T11:06:04",
   "software engineer site reliability engineering|quberesearchtechnologies|UK": "2026-11-12T11:06:04",
@@ -482,6 +492,7 @@
   "specialist trading asset operations|bitpanda|": "2026-11-12T11:06:04",
   "sre engineer|ebury|": "2026-11-12T11:06:04",
   "storage operations engineer|quberesearchtechnologies|": "2026-12-12T22:46:17",
+  "strategic finance gtm revenue|plaid|US": "2027-01-01T16:45:32",
   "summer 2027 financial analyst class of 2028 portfolio valuation and fund advisory services san francisco|houlihanlokey|US": "2026-12-11T04:45:45",
   "summer 2027 financial analyst class of 2028 transaction advisory services financial due diligence new york|houlihanlokey|US": "2026-12-22T22:46:20",
   "summer 2028 financial analyst class of 2029 corporate valuation advisory services multiple locations|houlihanlokey|": "2026-12-01T16:45:48",
