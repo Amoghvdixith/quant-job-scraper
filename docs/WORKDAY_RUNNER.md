@@ -7,6 +7,11 @@ so a small job on your computer reads them and hands them to the digest.
 
 ## How it works
 
+Since 1 Jan 2027 the same job also runs the main LinkedIn searches (LinkedIn refuses most of
+GitHub's requests) and saves them to `data/linkedin_jobs.json`, and the digest's timer starts the job
+about an hour before each digest run, so both files are fresh for every email. The 3-hourly schedule
+below is now only a backup. A run takes about 45 minutes.
+
 1. Every 3 hours GitHub asks your computer to run **Workday from my computer**
    (`.github/workflows/workday-local.yml`).
 2. Your computer reads each Workday site's newest postings, keeps the ones whose title fits your

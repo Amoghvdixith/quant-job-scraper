@@ -6,6 +6,15 @@ entry-level quant / risk / valuation roles in `roles.yaml`, and emails an Excel
 file of matching jobs posted in the last 5 days. There is no website: it runs on
 GitHub Actions and the email is the only output.
 
+## January 2027 changes
+
+The 36 problems from the 25 Dec 2026 review and the two found on 30 Dec (LinkedIn blocking, Workday
+banks missing from the 18:00 email) are fixed or partly fixed; see [docs/FIXES_2027-01.md](docs/FIXES_2027-01.md).
+In short: stricter and more accurate rules (risk titles, seniority, student-only programmes,
+experience, sponsorship, qualifications, languages, salary), jobs ranked by a 0-100 score, an
+application tracker ("Log an application" workflow), your PC running the main LinkedIn searches, and
+tests that run on every push.
+
 ## What gets kept
 
 - **Role match:** the job title has to match one of the keywords in `roles.yaml`

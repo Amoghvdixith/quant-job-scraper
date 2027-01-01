@@ -54,6 +54,7 @@ jobs:
           GMAIL_USER: ${{ secrets.GMAIL_USER }}
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
           MAIL_TO: ${{ secrets.MAIL_TO }}
+          REED_API_KEY: ${{ secrets.REED_API_KEY }}
         run: |
           if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.send_email }}" = "false" ]; then
             python -m jobscraper.main --no-email
@@ -73,25 +74,25 @@ jobs:
       - name: Save which jobs were already emailed
         # always(): if the run fails after emailing, still save that the email went out,
         # otherwise the next run sends the same jobs again.
+        # D3: this run's files are set aside, the branch is reset to what is on GitHub now, and the
+        # files are put back merged (seen listings and applications combined, "emailed" kept from
+        # either side), so a push never throws away what another run or your PC saved meanwhile.
         if: always() && steps.due.outputs.due == 'true'
         run: |
           git config user.name "job-digest-bot"
           git config user.email "job-digest-bot@users.noreply.github.com"
-          git add data/jobs.json data/last_run.json data/sponsor_registers.json
-          [ -f data/sponsor_details.json ] && git add data/sponsor_details.json
-          [ -f data/uk_cos.json ] && git add data/uk_cos.json
-          [ -f data/hackathons.json ] && git add data/hackathons.json
-          [ -f data/startups.json ] && git add data/startups.json
-          [ -f data/last_email_utc ] && git add data/last_email_utc
-          [ -f data/descriptions.json ] && git add data/descriptions.json
-          [ -f data/seen_listings.json ] && git add data/seen_listings.json
-          [ -f data/health.json ] && git add data/health.json data/HEALTH.md
-          git diff --cached --quiet && exit 0
-          git commit -m "Update seen jobs [skip ci]"
+          python -m jobscraper.merge_state save /tmp/state
           for i in 1 2 3 4; do
-            # During a rebase "theirs" is this run's commit, so this run's state wins a conflict.
-            if git pull --rebase -X theirs origin main && git push origin HEAD:main; then exit 0; fi
-            git rebase --abort 2>/dev/null || true
+            git fetch -q origin main && git reset -q --hard FETCH_HEAD
+            python -m jobscraper.merge_state restore /tmp/state
+            git add data/jobs.json data/last_run.json data/sponsor_registers.json
+            for f in sponsor_details.json uk_cos.json hackathons.json startups.json last_email_utc \
+                     descriptions.json seen_listings.json applications.json health.json HEALTH.md; do
+              [ -f "data/$f" ] && git add "data/$f"
+            done
+            git diff --cached --quiet && exit 0
+            git commit -q -m "Update seen jobs [skip ci]"
+            if git push origin HEAD:main; then exit 0; fi
             sleep $((i * 10))
           done
           echo "::error::Could not save which jobs were emailed; the next run may resend them"
@@ -142,6 +143,18 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install pyyaml
+      - name: Wait until your PC should read Workday and LinkedIn
+        # Starts the "Workday from my computer" job about an hour before the next digest run, so its
+        # files are fresh for every email (they used to be too old for the 18:00 email).
+        run: |
+          git pull -q origin main || true
+          wait=$(python -m jobscraper.schedule wait-local)
+          echo "PC job in $((wait / 60)) minutes"
+          sleep "$wait"
+      - name: Start the job on your PC
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run workday-local.yml --ref main || echo "::warning::Could not start the PC job"
       - name: Wait until the next run is due
         run: |
           git pull -q origin main || true

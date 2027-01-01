@@ -1,0 +1,30 @@
+name: tests
+
+# D1: the tests and a lint check run on every push and pull request, so a broken change is caught
+# before a digest run fails. To make this required: Settings -> Branches -> add a rule for main ->
+# "Require status checks to pass" -> pick "tests".
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        # 3.12 is what the digest runs on; 3.14 is what the PC runner uses.
+        python-version: ["3.12", "3.14"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+      - run: pip install -r requirements.txt pytest==8.4.2 ruff==0.14.5
+      - run: ruff check jobscraper tests
+      - run: pytest -q

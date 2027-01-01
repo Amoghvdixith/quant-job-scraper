@@ -1,0 +1,67 @@
+name: Log an application
+
+# C7: records a job application in data/applications.json. Run it from the Actions tab (or the
+# GitHub phone app): paste the job link, pick the stage, and press Run workflow. Run it again with
+# the same link to move an application to a new stage (Interview, Rejected, Offer...).
+
+on:
+  workflow_dispatch:
+    inputs:
+      link:
+        description: "Job link (the listing or the employer's application page)"
+        required: true
+      stage:
+        description: "Stage"
+        type: choice
+        options: [Applied, Followed up, Assessment, Interview, Offer, Rejected, Withdrawn]
+        default: Applied
+      note:
+        description: "Note (optional), e.g. who referred you"
+        required: false
+      title:
+        description: "Job title (only needed if the job isn't in the scraper's list)"
+        required: false
+      company:
+        description: "Company (only needed if the job isn't in the scraper's list)"
+        required: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: applications
+  cancel-in-progress: false
+
+jobs:
+  log:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Record it
+        env:
+          LINK: ${{ inputs.link }}
+          STAGE: ${{ inputs.stage }}
+          NOTE: ${{ inputs.note }}
+          TITLE: ${{ inputs.title }}
+          COMPANY: ${{ inputs.company }}
+        run: python -m jobscraper.tracker add "$LINK" --stage "$STAGE" --note "$NOTE" --title "$TITLE" --company "$COMPANY"
+      - name: Save
+        run: |
+          git config user.name "job-digest-bot"
+          git config user.email "job-digest-bot@users.noreply.github.com"
+          cp data/applications.json /tmp/applications.json
+          for i in 1 2 3 4; do
+            git fetch -q origin main && git reset -q --hard FETCH_HEAD
+            mkdir -p /tmp/state && cp /tmp/applications.json /tmp/state/applications.json
+            python -m jobscraper.merge_state restore /tmp/state
+            git add data/applications.json
+            git diff --cached --quiet && exit 0
+            git commit -q -m "Log application [skip ci]"
+            if git push origin HEAD:main; then exit 0; fi
+            sleep $((i * 5))
+          done
+          exit 1
