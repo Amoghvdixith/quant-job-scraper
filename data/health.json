@@ -6,45 +6,6 @@
      "action": "not counted towards resting them; they are tried again next run",
      "area": "Careers sites",
      "kind": "problem",
-     "what": "51 sites failed in the same run (likely an outage or block at their hosting platform)"
-    }
-   ],
-   "sources": {
-    "Careers sites": {
-     "errors": 51,
-     "found": 4205
-    },
-    "Indeed": {
-     "errors": 0,
-     "found": 123
-    },
-    "LinkedIn": {
-     "errors": 1,
-     "found": 4974
-    },
-    "NHS Jobs": {
-     "errors": 0,
-     "found": 3532
-    },
-    "eFinancialCareers": {
-     "errors": 0,
-     "found": 4278
-    }
-   },
-   "summary": {
-    "emailed": true,
-    "jobs_in_email": 24,
-    "new_jobs": 24,
-    "raw_results": 17112
-   },
-   "utc": "2026-12-23T11:41:58+00:00"
-  },
-  {
-   "events": [
-    {
-     "action": "not counted towards resting them; they are tried again next run",
-     "area": "Careers sites",
-     "kind": "problem",
      "what": "50 sites failed in the same run (likely an outage or block at their hosting platform)"
     }
    ],
@@ -1629,6 +1590,58 @@
     "raw_results": 10720
    },
    "utc": "2027-01-02T05:56:15+00:00"
+  },
+  {
+   "events": [
+    {
+     "action": "used it anyway (ages still checked) and searched those banks on LinkedIn too",
+     "area": "Workday",
+     "kind": "fixed",
+     "what": "the file from your PC is 27 hours old"
+    },
+    {
+     "action": "the run carried on; if LinkedIn keeps refusing, the searches your PC runs (data/linkedin_jobs.json) are what keep its jobs coming",
+     "area": "LinkedIn",
+     "kind": "problem",
+     "what": "start-of-run check failed: test search returned 0 usable cards: refused (429)"
+    },
+    {
+     "action": "likely blocked or the site changed its page layout; the run carried on with the other sources. If it repeats next run, its scraper in jobscraper/sources needs a fix",
+     "area": "LinkedIn",
+     "kind": "problem",
+     "what": "found 30 jobs; it usually finds about 608"
+    }
+   ],
+   "sources": {
+    "Careers sites": {
+     "errors": 0,
+     "found": 4229
+    },
+    "Indeed": {
+     "errors": 0,
+     "found": 34
+    },
+    "LinkedIn": {
+     "errors": 5,
+     "found": 30,
+     "rate_limited": 20
+    },
+    "NHS Jobs": {
+     "errors": 0,
+     "found": 1783
+    },
+    "eFinancialCareers": {
+     "errors": 0,
+     "found": 4453
+    }
+   },
+   "summary": {
+    "emailed": true,
+    "jobs_in_email": 4,
+    "new_jobs": 4,
+    "raw_results": 10529
+   },
+   "utc": "2027-01-02T12:00:39+00:00"
   }
  ],
  "sites": {
